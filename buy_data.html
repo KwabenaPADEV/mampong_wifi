@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buy Hotspot Subscription</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f7fb;
+            padding: 20px;
+        }
+
+        .subscription-container {
+            width: 100%;
+            max-width: 440px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .header h2 {
+            color: #0b5ed7;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .package {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px;
+            border: 2px solid #dce3ec;
+            border-radius: 9px;
+            margin-bottom: 13px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .package:hover {
+            border-color: #0b5ed7;
+        }
+
+        .package.selected {
+            border-color: #0b5ed7;
+            background: #f0f6ff;
+        }
+
+        .package input {
+            margin-right: 10px;
+            accent-color: #0b5ed7;
+        }
+
+        .package-details {
+            display: flex;
+            align-items: center;
+        }
+
+        .package-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .package-duration {
+            font-size: 12px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        .package-price {
+            font-weight: bold;
+            color: #0b5ed7;
+            font-size: 18px;
+        }
+
+        .payment-summary {
+            background: #f0f6ff;
+            padding: 17px;
+            border-radius: 8px;
+            margin: 22px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-row span {
+            color: #555;
+        }
+
+        .summary-row strong {
+            color: #0b5ed7;
+            font-size: 21px;
+        }
+
+        .pay-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 7px;
+            background: #0b5ed7;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .pay-button:hover {
+            background: #094bb5;
+        }
+
+        .pay-button:disabled {
+            background: #8baedc;
+            cursor: not-allowed;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #0b5ed7;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="subscription-container">
+
+    <div class="header">
+        <h2>Buy Hotspot Subscription</h2>
+        <p>Select your preferred internet access package.</p>
+    </div>
+
+    <form id="subscriptionForm">
+
+        <div class="form-group">
+
+            <label class="package selected" id="package12Label">
+                <div class="package-details">
+                    <input
+                        type="radio"
+                        name="package"
+                        value="hotspot_12h"
+                        checked
+                    >
+
+                    <div>
+                        <div class="package-name">12-Hour Package</div>
+                        <div class="package-duration">
+                            Internet access for 12 hours
+                        </div>
+                    </div>
+                </div>
+
+                <div class="package-price">GH₵3.00</div>
+            </label>
+
+            <label class="package" id="package24Label">
+                <div class="package-details">
+                    <input
+                        type="radio"
+                        name="package"
+                        value="hotspot_24h"
+                    >
+
+                    <div>
+                        <div class="package-name">24-Hour Package</div>
+                        <div class="package-duration">
+                            Internet access for 24 hours
+                        </div>
+                    </div>
+                </div>
+
+                <div class="package-price">GH₵5.00</div>
+            </label>
+
+        </div>
+
+        <div class="payment-summary">
+            <div class="summary-row">
+                <span>Total Payment</span>
+                <strong id="displayAmount">GH₵3.00</strong>
+            </div>
+        </div>
+
+        <button
+            type="submit"
+            class="pay-button"
+            id="payButton"
+        >
+            Continue to Payment
+        </button>
+
+        <div
+            class="message"
+            id="message"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+    </form>
+
+    <a href="dashboard.html" class="back-link">
+        Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+    const SUPABASE_URL =
+        "https://rpbzpsxaozsqqfwjmlps.supabase.co";
+
+    const SUPABASE_KEY =
+        "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
+
+    const sessionToken =
+        sessionStorage.getItem("lerynova_session");
+
+    const form = document.getElementById("subscriptionForm");
+    const displayAmount = document.getElementById("displayAmount");
+    const payButton = document.getElementById("payButton");
+    const message = document.getElementById("message");
+
+    const packages = {
+        hotspot_12h: {
+            amount: 3,
+            duration: 12
+        },
+        hotspot_24h: {
+            amount: 5,
+            duration: 24
+        }
+    };
+
+    if (!sessionToken) {
+        window.location.replace("index.html");
+    }
+
+    function updatePackage() {
+        const selected = document.querySelector(
+            'input[name="package"]:checked'
+        );
+
+        if (!selected) return;
+
+        const packageInfo = packages[selected.value];
+
+        displayAmount.textContent =
+            "GH₵" + packageInfo.amount.toFixed(2);
+
+        document.getElementById("package12Label")
+            .classList.toggle(
+                "selected",
+                selected.value === "hotspot_12h"
+            );
+
+        document.getElementById("package24Label")
+            .classList.toggle(
+                "selected",
+                selected.value === "hotspot_24h"
+            );
+    }
+
+    document.querySelectorAll(
+        'input[name="package"]'
+    ).forEach(input => {
+        input.addEventListener("change", updatePackage);
+    });
+
+    form.addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const selected = document.querySelector(
+            'input[name="package"]:checked'
+        );
+
+        if (!selected) return;
+
+        payButton.disabled = true;
+        payButton.textContent = "Connecting to Paystack...";
+
+        message.style.color = "#555";
+        message.textContent = "Preparing your payment...";
+
+        try {
+            const response = await fetch(
+                `${SUPABASE_URL}/functions/v1/paystack-payment`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "apikey": SUPABASE_KEY,
+                        "Authorization": "Bearer " + sessionToken
+                    },
+
+                    body: JSON.stringify({
+                        action: "initialize",
+                        package_id: selected.value
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.authorization_url) {
+                throw new Error(
+                    result.error || "Unable to initialize payment."
+                );
+            }
+
+            window.location.href = result.authorization_url;
+
+        } catch (error) {
+            message.style.color = "red";
+            message.textContent = error.message;
+
+            payButton.disabled = false;
+            payButton.textContent = "Continue to Payment";
+        }
+    });
+
+    updatePackage();
+</script>
+
+</body>
+</html>

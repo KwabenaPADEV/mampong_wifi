@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Create an account or sign in">
+
+    <title>Account Access</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Supabase JavaScript Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Main JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <section class="signup-card">
+
+            <!-- BRANDING -->
+            <div class="brand-icon" aria-hidden="true">✦</div>
+
+            <p class="eyebrow">WELCOME</p>
+
+            <h1 id="formTitle">Create your account</h1>
+
+            <p class="subtitle" id="formSubtitle">
+                Enter your details to get started.
+            </p>
+
+            <!-- FORM SWITCHER -->
+            <div class="form-switcher">
+
+                <button
+                    type="button"
+                    id="showSignup"
+                    class="switch-button active"
+                    aria-pressed="true"
+                >
+                    Sign Up
+                </button>
+
+                <button
+                    type="button"
+                    id="showSignin"
+                    class="switch-button"
+                    aria-pressed="false"
+                >
+                    Sign In
+                </button>
+
+            </div>
+
+            <!-- ================================= -->
+            <!-- REGISTRATION FORM -->
+            <!-- ================================= -->
+
+            <form id="signupForm">
+
+                <label for="fullName">Full name</label>
+
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    minlength="2"
+                    required
+                >
+
+                <!-- EMAIL ADDRESS -->
+                <label for="email">Email address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <small class="hint">
+                    Your email will be used for payment transactions and receipts.
+                </small>
+
+                <!-- PHONE NUMBER -->
+                <label for="phone">Phone number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="0241234567"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    required
+                >
+
+                <small class="hint">
+                    Enter your Ghana phone number, e.g. 0241234567.
+                </small>
+
+                <!-- PASSWORD -->
+                <label for="password">Create password</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="togglePassword"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+                <small class="hint">
+                    Your password must contain at least 8 characters.
+                </small>
+
+                <!-- CONFIRM PASSWORD -->
+                <label for="confirmPassword">
+                    Confirm password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="toggleConfirmPassword"
+                        aria-label="Show confirm password"
+                        aria-pressed="false"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+                <!-- REGISTER BUTTON -->
+                <button
+                    type="submit"
+                    class="submit-button"
+                    id="submitButton"
+                >
+                    <span id="buttonText">Create account</span>
+                </button>
+
+                <!-- REGISTRATION MESSAGE -->
+                <p
+                    id="message"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+            <!-- ================================= -->
+            <!-- SIGN IN FORM -->
+            <!-- ================================= -->
+
+            <form id="signinForm" hidden>
+
+                <label for="signinPhone">Phone number</label>
+
+                <input
+                    type="tel"
+                    id="signinPhone"
+                    name="signinPhone"
+                    placeholder="0241234567"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    required
+                >
+
+                <small class="hint">
+                    Enter the phone number you registered with.
+                </small>
+
+                <!-- LOGIN PASSWORD -->
+                <label for="signinPassword">Password</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="signinPassword"
+                        name="signinPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="toggleSigninPassword"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+                <!-- SIGN IN BUTTON -->
+                <button
+                    type="submit"
+                    class="submit-button"
+                    id="signinButton"
+                >
+                    <span id="signinButtonText">Sign in</span>
+                </button>
+
+                <!-- LOGIN MESSAGE -->
+                <p
+                    id="signinMessage"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+            <a href="buy_data.html">Click here to buy data</a>
+
+            <!-- FOOTER -->
+            <p class="footer-note">
+                Your account details are handled securely.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
