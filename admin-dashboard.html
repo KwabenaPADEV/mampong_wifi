@@ -45,6 +45,65 @@ button {
     cursor: pointer;
 }
 
+/* AUTHENTICATION GATE */
+
+#authGate {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--background);
+}
+
+.auth-message {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 35px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 8px 30px rgba(0,0,0,.06);
+}
+
+.auth-message i {
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 17px;
+}
+
+.auth-message h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.auth-message p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.auth-loader {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #dce9f8;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    margin: 0 auto 18px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* APPLICATION */
+
+#appShell {
+    display: none;
+}
+
 .layout {
     min-height: 100vh;
 }
@@ -145,13 +204,13 @@ button {
 }
 
 .topbar {
-    height: 72px;
+    min-height: 72px;
     background: white;
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 30px;
+    padding: 12px 30px;
     position: sticky;
     top: 0;
     z-index: 50;
@@ -174,6 +233,17 @@ button {
     font-size: 12px;
 }
 
+.admin-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.admin-details small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
 .avatar {
     width: 36px;
     height: 36px;
@@ -183,6 +253,20 @@ button {
     display: grid;
     place-items: center;
     font-weight: 800;
+}
+
+.logout-button {
+    border: 1px solid #f2c9cc;
+    background: #fff0f1;
+    color: #c62836;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.logout-button:hover {
+    background: #ffe0e3;
 }
 
 .menu-toggle {
@@ -612,10 +696,25 @@ tbody tr:last-child td {
     }
 
     .topbar {
-        padding: 0 15px;
+        padding: 12px 15px;
+        align-items: flex-start;
     }
 
-    .admin-profile span {
+    .top-right {
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .admin-details {
+        display: none;
+    }
+
+    .logout-button {
+        padding: 8px;
+    }
+
+    .logout-button span {
         display: none;
     }
 
@@ -632,7 +731,20 @@ tbody tr:last-child td {
 
 <body>
 
-<div class="layout">
+<!-- AUTHENTICATION CHECK SCREEN -->
+<div id="authGate">
+    <div class="auth-message">
+        <div class="auth-loader" id="authLoader"></div>
+        <i class="fa-solid fa-shield-halved" id="authIcon" style="display:none;"></i>
+        <h2 id="authTitle">Verifying administrator access</h2>
+        <p id="authDescription">
+            Please wait while we securely verify your administrator session.
+        </p>
+    </div>
+</div>
+
+<!-- DASHBOARD APPLICATION: HIDDEN UNTIL AUTHENTICATED -->
+<div class="layout" id="appShell">
 
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
@@ -693,7 +805,6 @@ tbody tr:last-child td {
 
 </aside>
 
-
 <!-- MAIN CONTENT -->
 <main class="main">
 
@@ -706,18 +817,27 @@ tbody tr:last-child td {
         </div>
 
         <div class="top-right">
+
             <div class="router-status">
                 <span class="status-dot"></span>
                 <span>Router not connected</span>
             </div>
 
             <div class="admin-profile">
-                <div class="avatar">A</div>
-                <span>Administrator</span>
+                <div class="avatar" id="adminAvatar">A</div>
+                <div class="admin-details">
+                    <strong id="adminName">Administrator</strong>
+                    <small id="adminRole">Administrator</small>
+                </div>
             </div>
+
+            <button class="logout-button" id="logoutButton" type="button">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+
         </div>
     </header>
-
 
     <div class="content">
 
@@ -835,7 +955,6 @@ tbody tr:last-child td {
 
         </section>
 
-
         <!-- CUSTOMERS -->
         <section class="page" id="customers">
 
@@ -860,7 +979,6 @@ tbody tr:last-child td {
             </div>
 
         </section>
-
 
         <!-- PAYMENTS -->
         <section class="page" id="payments">
@@ -902,7 +1020,6 @@ tbody tr:last-child td {
             </div>
 
         </section>
-
 
         <!-- PACKAGES -->
         <section class="page" id="packages">
@@ -946,7 +1063,6 @@ tbody tr:last-child td {
 
         </section>
 
-
         <!-- HOTSPOT USERS -->
         <section class="page" id="hotspot">
 
@@ -987,7 +1103,6 @@ tbody tr:last-child td {
             </div>
 
         </section>
-
 
         <!-- MIKROTIK -->
         <section class="page" id="mikrotik">
@@ -1085,7 +1200,6 @@ tbody tr:last-child td {
                 </div>
             </div>
 
-
             <div class="two-columns">
 
                 <div class="panel">
@@ -1116,7 +1230,6 @@ tbody tr:last-child td {
             </div>
 
         </section>
-
 
         <!-- DEVICE SESSIONS -->
         <section class="page" id="devices">
@@ -1163,7 +1276,6 @@ tbody tr:last-child td {
             </div>
 
         </section>
-
 
         <!-- SETTINGS -->
         <section class="page" id="settings">
@@ -1214,7 +1326,6 @@ tbody tr:last-child td {
 
     </div>
 
-
     <footer class="footer">
         © 2026 Mampong WiFi. Powered by Lerynova Technologies.
     </footer>
@@ -1222,64 +1333,252 @@ tbody tr:last-child td {
 </main>
 </div>
 
-
 <script>
+"use strict";
+
+// ============================================
+// SUPABASE ADMIN AUTHENTICATION CONFIGURATION
+// ============================================
+
+const SUPABASE_URL =
+    "https://rpbzpsxaozsqqfwjmlps.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
+
+const ADMIN_AUTH_URL =
+    SUPABASE_URL + "/functions/v1/admin-auth";
+
+const LOGIN_PAGE = "admin-login.html";
+
+const TOKEN_KEY = "mampong_admin_token";
+const ADMIN_KEY = "mampong_admin";
+
+
+// ============================================
+// AUTHENTICATION SCREEN
+// ============================================
+
+const authGate = document.getElementById("authGate");
+const appShell = document.getElementById("appShell");
+
+const authTitle = document.getElementById("authTitle");
+const authDescription = document.getElementById("authDescription");
+const authLoader = document.getElementById("authLoader");
+const authIcon = document.getElementById("authIcon");
+
+function showAuthError(title, description) {
+
+    authLoader.style.display = "none";
+    authIcon.style.display = "block";
+
+    authTitle.textContent = title;
+    authDescription.textContent = description;
+
+}
+
+function redirectToLogin() {
+
+    sessionStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(ADMIN_KEY);
+
+    window.location.replace(LOGIN_PAGE);
+
+}
+
+
+// ============================================
+// VERIFY ADMINISTRATOR SESSION
+// ============================================
+
+async function verifyAdministratorSession() {
+
+    const token = sessionStorage.getItem(TOKEN_KEY);
+
+    if (!token) {
+        redirectToLogin();
+        return;
+    }
+
+    try {
+
+        const response = await fetch(ADMIN_AUTH_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "apikey": SUPABASE_PUBLISHABLE_KEY,
+                "Authorization": "Bearer " + token
+            },
+
+            body: JSON.stringify({
+                action: "verify"
+            })
+
+        });
+
+        let result;
+
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error("The authentication server returned an invalid response.");
+        }
+
+        if (!response.ok || !result.success || !result.administrator) {
+            redirectToLogin();
+            return;
+        }
+
+        const admin = result.administrator;
+
+        // Only active administrator roles are allowed.
+        if (
+            admin.status !== "active" ||
+            !["admin", "super_admin"].includes(admin.role)
+        ) {
+            redirectToLogin();
+            return;
+        }
+
+        // Save only the verified administrator profile.
+        sessionStorage.setItem(
+            ADMIN_KEY,
+            JSON.stringify({
+                id: admin.id,
+                full_name: admin.full_name,
+                email: admin.email,
+                role: admin.role
+            })
+        );
+
+        initializeDashboard(admin);
+
+    } catch (error) {
+
+        console.error("Administrator verification error:", error);
+
+        showAuthError(
+            "Unable to verify access",
+            "We could not contact the authentication server. Check your internet connection and reload this page."
+        );
+
+    }
+
+}
+
+
+// ============================================
+// INITIALIZE DASHBOARD AFTER VERIFICATION
+// ============================================
+
+function initializeDashboard(admin) {
+
+    const adminName = admin.full_name || "Administrator";
+    const adminRole = admin.role === "super_admin"
+        ? "Super Administrator"
+        : "Administrator";
+
+    document.getElementById("adminName").textContent = adminName;
+
+    document.getElementById("adminRole").textContent = adminRole;
+
+    document.getElementById("adminAvatar").textContent =
+        adminName.trim().charAt(0).toUpperCase() || "A";
+
+    // Reveal the dashboard only after successful verification.
+    authGate.style.display = "none";
+    appShell.style.display = "block";
+
+    initializeNavigation();
+
+}
+
+
+// ============================================
+// LOGOUT
+// ============================================
+
+document.getElementById("logoutButton").addEventListener(
+    "click",
+    function() {
+
+        const confirmed = window.confirm(
+            "Are you sure you want to log out of the administrator dashboard?"
+        );
+
+        if (!confirmed) return;
+
+        sessionStorage.removeItem(TOKEN_KEY);
+        sessionStorage.removeItem(ADMIN_KEY);
+
+        window.location.replace(LOGIN_PAGE);
+
+    }
+);
+
 
 // ============================================
 // SIDEBAR NAVIGATION
 // ============================================
 
-const navLinks = document.querySelectorAll(".nav-link");
-const pages = document.querySelectorAll(".page");
-const pageTitle = document.getElementById("pageTitle");
+function initializeNavigation() {
 
-const titles = {
-    overview: "Overview",
-    customers: "Customers",
-    payments: "Payments",
-    packages: "Internet Packages",
-    hotspot: "Hotspot Users",
-    mikrotik: "MikroTik RouterOS",
-    devices: "Device Sessions",
-    settings: "System Settings"
-};
+    const navLinks = document.querySelectorAll(".nav-link");
+    const pages = document.querySelectorAll(".page");
+    const pageTitle = document.getElementById("pageTitle");
 
-function showPage(pageName) {
+    const titles = {
+        overview: "Overview",
+        customers: "Customers",
+        payments: "Payments",
+        packages: "Internet Packages",
+        hotspot: "Hotspot Users",
+        mikrotik: "MikroTik RouterOS",
+        devices: "Device Sessions",
+        settings: "System Settings"
+    };
 
-    pages.forEach(page => {
-        page.classList.remove("active");
-    });
+    window.showPage = function(pageName) {
+
+        pages.forEach(page => {
+            page.classList.remove("active");
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove("active");
+        });
+
+        const selectedPage = document.getElementById(pageName);
+
+        if (!selectedPage) return;
+
+        selectedPage.classList.add("active");
+
+        const selectedLink = document.querySelector(
+            `.nav-link[data-page="${pageName}"]`
+        );
+
+        if (selectedLink) {
+            selectedLink.classList.add("active");
+        }
+
+        pageTitle.textContent = titles[pageName] || "Dashboard";
+
+        document.getElementById("sidebar").classList.remove("open");
+
+    };
 
     navLinks.forEach(link => {
-        link.classList.remove("active");
+
+        link.addEventListener("click", () => {
+            window.showPage(link.dataset.page);
+        });
+
     });
 
-    const selectedPage = document.getElementById(pageName);
-
-    if (!selectedPage) return;
-
-    selectedPage.classList.add("active");
-
-    const selectedLink = document.querySelector(
-        `.nav-link[data-page="${pageName}"]`
-    );
-
-    if (selectedLink) {
-        selectedLink.classList.add("active");
-    }
-
-    pageTitle.textContent = titles[pageName] || "Dashboard";
-
-    document.getElementById("sidebar").classList.remove("open");
 }
-
-navLinks.forEach(link => {
-
-    link.addEventListener("click", () => {
-        showPage(link.dataset.page);
-    });
-
-});
 
 
 // ============================================
@@ -1295,26 +1594,35 @@ document.getElementById("menuToggle").addEventListener(
 
 
 // ============================================
-// SEARCH PLACEHOLDER
+// CUSTOMER SEARCH PLACEHOLDER
 // ============================================
 
 const customerSearch = document.getElementById("customerSearch");
 
 if (customerSearch) {
+
     customerSearch.addEventListener("input", () => {
         // Customer search will be connected to Supabase later.
     });
+
 }
 
 
 // ============================================
-// PREVENT ACCIDENTAL FORM SUBMISSION
+// PREVENT ACCIDENTAL ROUTER FORM SUBMISSION
 // ============================================
 
 document.getElementById("routerForm").addEventListener(
     "submit",
     event => event.preventDefault()
 );
+
+
+// ============================================
+// START AUTHENTICATION CHECK
+// ============================================
+
+verifyAdministratorSession();
 
 </script>
 
