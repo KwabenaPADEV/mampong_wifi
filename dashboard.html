@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Your personal dashboard">
-    <title>Dashboard | My Account</title>
+    <meta name="description" content="Mampong WiFi customer dashboard">
+    <title>Dashboard | Mampong WiFi</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,24 +175,6 @@
             font-size: 18px;
         }
 
-        .notification::after {
-            content: "";
-            width: 7px;
-            height: 7px;
-            background: #ed5a5a;
-            border: 2px solid white;
-            border-radius: 50%;
-            position: absolute;
-            top: -3px;
-            right: -3px;
-        }
-
-        .user-menu {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
         .avatar {
             width: 37px;
             height: 37px;
@@ -202,6 +184,12 @@
             display: grid;
             place-items: center;
             font-weight: 800;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .user-info strong {
@@ -306,9 +294,20 @@
             font-size: 17px;
         }
 
-        .blue { background: #eaf3fd; color: #2677c4; }
-        .green { background: #e9f8f0; color: #21965b; }
-        .orange { background: #fff3e5; color: #df913b; }
+        .blue {
+            background: #eaf3fd;
+            color: #2677c4;
+        }
+
+        .green {
+            background: #e9f8f0;
+            color: #21965b;
+        }
+
+        .orange {
+            background: #fff3e5;
+            color: #df913b;
+        }
 
         .stat-card h3 {
             font-size: 21px;
@@ -318,6 +317,111 @@
         .stat-card p {
             color: #8a98a9;
             font-size: 11px;
+        }
+
+        /* SUBSCRIPTION SECTION */
+
+        .subscription-panel {
+            background: white;
+            border: 1px solid #e9eef4;
+            border-radius: 13px;
+            padding: 23px;
+            margin-bottom: 30px;
+        }
+
+        .subscription-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .subscription-icon {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            display: grid;
+            place-items: center;
+            background: #eaf3fd;
+            color: #1266b1;
+            border-radius: 14px;
+            font-size: 24px;
+        }
+
+        .subscription-details {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .subscription-details h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .subscription-details p {
+            font-size: 11px;
+            line-height: 1.7;
+            color: #8493a5;
+        }
+
+        .subscription-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 7px 11px;
+            background: #fff3e5;
+            color: #bd741f;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .package-options {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .package-option {
+            background: #f4f7fb;
+            border: 1px solid #e8edf3;
+            border-radius: 9px;
+            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .package-option strong {
+            color: #1266b1;
+            font-size: 14px;
+        }
+
+        .package-option span {
+            color: #8493a5;
+            font-size: 10px;
+        }
+
+        .buy-data-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 14px 22px;
+            background: #1266b1;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .buy-data-button:hover {
+            background: #094b85;
+            transform: translateY(-2px);
         }
 
         /* LOWER CONTENT */
@@ -492,8 +596,15 @@
             .notification {
                 display: none;
             }
-        }
 
+            .subscription-content {
+                align-items: flex-start;
+            }
+
+            .buy-data-button {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
@@ -506,9 +617,9 @@
 
         <div class="brand">
             <div class="brand-icon">
-                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-wifi"></i>
             </div>
-            MyDashboard
+            Mampong WiFi
         </div>
 
         <p class="nav-label">MAIN MENU</p>
@@ -535,6 +646,11 @@
                 Settings
             </a>
 
+            <a href="buy_data.html">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Buy Data
+            </a>
+
         </nav>
 
         <div class="sidebar-bottom">
@@ -554,11 +670,13 @@
         <header class="topbar">
 
             <div class="top-left">
+
                 <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
 
                 <span class="page-label">Dashboard Overview</span>
+
             </div>
 
             <div class="top-right">
@@ -598,14 +716,14 @@
                     </h1>
 
                     <p>
-                        Manage your account and stay updated with your activities.
+                        Manage your Mampong WiFi account and internet packages.
                         Everything you need is available here.
                     </p>
 
                 </div>
 
                 <div class="welcome-icon">
-                    <i class="fa-solid fa-chart-pie"></i>
+                    <i class="fa-solid fa-wifi"></i>
                 </div>
 
             </div>
@@ -632,7 +750,7 @@
                         </div>
                     </div>
 
-                    <h3>Active</h3>
+                    <h3>Registered</h3>
                     <p>Account status</p>
 
                 </div>
@@ -660,8 +778,67 @@
                         </div>
                     </div>
 
-                    <h3>Registered</h3>
-                    <p>Registration status</p>
+                    <h3>Protected</h3>
+                    <p>Customer account</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- INTERNET SUBSCRIPTION -->
+            <div class="section-heading">
+
+                <div>
+                    <h2>My Internet Subscription</h2>
+                    <p>Manage your internet access and purchase more data.</p>
+                </div>
+
+            </div>
+
+
+            <div class="subscription-panel">
+
+                <div class="subscription-content">
+
+                    <div class="subscription-icon">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+
+                    <div class="subscription-details">
+
+                        <h3>Internet Packages</h3>
+
+                        <p>
+                            Keep enjoying Mampong WiFi. Purchase a new package
+                            whenever your current access expires or runs out.
+                        </p>
+
+                        <span class="subscription-status">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            Subscription details not loaded
+                        </span>
+
+                        <div class="package-options">
+
+                            <div class="package-option">
+                                <strong>GH₵3.00</strong>
+                                <span>12 Hours</span>
+                            </div>
+
+                            <div class="package-option">
+                                <strong>GH₵5.00</strong>
+                                <span>24 Hours</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <a href="buy_data.html" class="buy-data-button">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Buy Data
+                    </a>
 
                 </div>
 
@@ -675,11 +852,13 @@
                 <div class="panel">
 
                     <div class="panel-heading">
+
                         <h3>My Account Information</h3>
 
                         <a href="profile.html">
                             View profile
                         </a>
+
                     </div>
 
                     <div class="profile-row">
@@ -732,8 +911,25 @@
                         </div>
 
                         <div>
-                            <strong>Account access</strong>
-                            <small>You accessed your dashboard.</small>
+                            <strong>Dashboard access</strong>
+                            <small>You accessed your customer dashboard.</small>
+                        </div>
+
+                    </div>
+
+                    <div class="activity">
+
+                        <div class="activity-icon">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+
+                        <div>
+                            <strong>Purchase internet package</strong>
+                            <small>
+                                <a href="buy_data.html" style="color:#1266b1;text-decoration:none;">
+                                    Buy another package
+                                </a>
+                            </small>
                         </div>
 
                     </div>
@@ -744,7 +940,7 @@
 
 
             <footer class="footer">
-                © <span id="year"></span> MyDashboard. All rights reserved.
+                © <span id="year"></span> Mampong WiFi. All rights reserved.
             </footer>
 
         </section>
@@ -754,10 +950,23 @@
 </div>
 
 
-<!-- DASHBOARD JAVASCRIPT -->
 <script>
 
-    // Current date and year
+    // ==========================================
+    // 1. CUSTOMER SESSION PROTECTION
+    // ==========================================
+
+    const savedUser = localStorage.getItem("loggedInUser");
+
+    if (!savedUser) {
+        window.location.replace("index.html");
+    }
+
+
+    // ==========================================
+    // 2. CURRENT DATE AND YEAR
+    // ==========================================
+
     const now = new Date();
 
     document.getElementById("currentDate").textContent =
@@ -771,7 +980,10 @@
         now.getFullYear();
 
 
-    // Mobile sidebar
+    // ==========================================
+    // 3. MOBILE SIDEBAR
+    // ==========================================
+
     const sidebar = document.getElementById("sidebar");
 
     document.getElementById("menuToggle").addEventListener("click", () => {
@@ -779,8 +991,9 @@
     });
 
 
-    // Load user details saved after sign-in
-    const savedUser = localStorage.getItem("loggedInUser");
+    // ==========================================
+    // 4. LOAD CUSTOMER INFORMATION
+    // ==========================================
 
     if (savedUser) {
 
@@ -800,16 +1013,26 @@
                 name.charAt(0).toUpperCase();
 
         } catch (error) {
-            console.error("Unable to load user information:", error);
+
+            console.error("Unable to load customer information:", error);
+
+            localStorage.removeItem("loggedInUser");
+
+            window.location.replace("index.html");
+
         }
 
     }
 
 
-    // Sign out
+    // ==========================================
+    // 5. SIGN OUT
+    // ==========================================
+
     document.getElementById("logoutButton").addEventListener("click", () => {
 
         localStorage.removeItem("loggedInUser");
+        sessionStorage.removeItem("lerynova_session");
 
     });
 
