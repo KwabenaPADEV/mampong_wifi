@@ -1,1 +1,423 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Verifying Payment | Mampong WiFi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #f3f6fb;
+            color: #172033;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            font-weight: bold;
+            background: #eaf2ff;
+            color: #0067b8;
+        }
+
+        .spinner {
+            width: 38px;
+            height: 38px;
+            border: 4px solid #dce8f5;
+            border-top-color: #0067b8;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        h1 {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #667085;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .details {
+            display: none;
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #f6f8fc;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid #e6eaf0;
+            font-size: 13px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row span:first-child {
+            color: #667085;
+        }
+
+        .detail-row span:last-child {
+            font-weight: bold;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .success {
+            color: #15803d !important;
+        }
+
+        .error {
+            color: #dc2626 !important;
+        }
+
+        button {
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 18px;
+            background: #0067b8;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #98a2b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="icon" id="statusIcon">
+            <div class="spinner"></div>
+        </div>
+
+        <h1 id="statusTitle">Verifying Your Payment</h1>
+
+        <p id="statusMessage">
+            Please wait while we securely confirm your payment with Paystack.
+            Do not close this page.
+        </p>
+
+        <section class="details" id="paymentDetails">
+
+            <div class="detail-row">
+                <span>Package</span>
+                <span id="packageName">-</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Amount paid</span>
+                <span id="amountPaid">-</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Duration</span>
+                <span id="duration">-</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Payment status</span>
+                <span id="paymentStatus">-</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Expiry date</span>
+                <span id="expiryDate">-</span>
+            </div>
+
+            <div class="detail-row">
+                <span>Reference</span>
+                <span id="paymentReference">-</span>
+            </div>
+
+        </section>
+
+        <button
+            type="button"
+            id="retryButton"
+            class="hidden"
+            onclick="verifyPayment()"
+        >
+            Retry Verification
+        </button>
+
+        <div class="footer">
+            Mampong WiFi · Secure Payment Verification
+        </div>
+
+    </main>
+
+<script>
+"use strict";
+
+// =====================================================
+// 1. SUPABASE CONFIGURATION
+// =====================================================
+
+const SUPABASE_FUNCTION_URL =
+    "https://rpbzpsxaozsqqfwjmlps.supabase.co/functions/v1/paystack-payment";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
+
+// =====================================================
+// 2. GET PAYSTACK PAYMENT REFERENCE
+// =====================================================
+
+const urlParams = new URLSearchParams(window.location.search);
+
+const paymentReference =
+    urlParams.get("reference") ||
+    urlParams.get("trxref") ||
+    "";
+
+// =====================================================
+// 3. PAGE ELEMENTS
+// =====================================================
+
+const statusIcon = document.getElementById("statusIcon");
+const statusTitle = document.getElementById("statusTitle");
+const statusMessage = document.getElementById("statusMessage");
+
+const paymentDetails = document.getElementById("paymentDetails");
+const retryButton = document.getElementById("retryButton");
+
+// =====================================================
+// 4. DISPLAY HELPERS
+// =====================================================
+
+function showLoading() {
+    statusIcon.innerHTML = '<div class="spinner"></div>';
+
+    statusTitle.textContent = "Verifying Your Payment";
+
+    statusMessage.textContent =
+        "Please wait while we securely confirm your payment with Paystack.";
+
+    statusMessage.className = "";
+
+    retryButton.classList.add("hidden");
+    paymentDetails.style.display = "none";
+}
+
+function showError(message) {
+    statusIcon.textContent = "!";
+    statusIcon.style.background = "#fee2e2";
+    statusIcon.style.color = "#dc2626";
+
+    statusTitle.textContent = "Payment Verification Failed";
+
+    statusMessage.textContent = message;
+    statusMessage.className = "error";
+
+    retryButton.classList.remove("hidden");
+    retryButton.disabled = false;
+    retryButton.textContent = "Retry Verification";
+}
+
+function formatDate(value) {
+    if (!value) return "-";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "-";
+
+    return date.toLocaleString("en-GH", {
+        dateStyle: "medium",
+        timeStyle: "short"
+    });
+}
+
+// =====================================================
+// 5. DISPLAY SUCCESSFUL PAYMENT
+// =====================================================
+
+function showSuccess(result) {
+    const payment = result.payment;
+    const subscription = result.subscription;
+
+    statusIcon.textContent = "✓";
+    statusIcon.style.background = "#dcfce7";
+    statusIcon.style.color = "#15803d";
+
+    statusTitle.textContent = "Payment Successful!";
+
+    statusMessage.textContent =
+        "Your payment has been verified and your Wi-Fi subscription has been activated.";
+
+    statusMessage.className = "success";
+
+    document.getElementById("packageName").textContent =
+        subscription.package_id === "hotspot_12h"
+            ? "12 Hours Hotspot Access"
+            : subscription.package_id === "hotspot_24h"
+                ? "24 Hours Hotspot Access"
+                : subscription.package_id;
+
+    document.getElementById("amountPaid").textContent =
+        "GH₵ " + Number(payment.amount).toFixed(2);
+
+    document.getElementById("duration").textContent =
+        subscription.duration_hours + " Hours";
+
+    document.getElementById("paymentStatus").textContent =
+        "Successful";
+
+    document.getElementById("paymentStatus").className =
+        "success";
+
+    document.getElementById("expiryDate").textContent =
+        formatDate(subscription.expires_at);
+
+    document.getElementById("paymentReference").textContent =
+        payment.reference;
+
+    paymentDetails.style.display = "block";
+
+    retryButton.classList.add("hidden");
+}
+
+// =====================================================
+// 6. VERIFY PAYMENT WITH SUPABASE
+// =====================================================
+
+async function verifyPayment() {
+    if (!paymentReference) {
+        showError(
+            "No payment reference was received. Please return to the hotspot portal and contact support if you have already paid."
+        );
+
+        retryButton.classList.add("hidden");
+        return;
+    }
+
+    showLoading();
+
+    retryButton.disabled = true;
+
+    try {
+        const response = await fetch(
+            SUPABASE_FUNCTION_URL,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_PUBLISHABLE_KEY
+                },
+
+                body: JSON.stringify({
+                    action: "verify_callback",
+                    reference: paymentReference
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.error ||
+                "We could not verify your payment. Please try again."
+            );
+        }
+
+        if (
+            !result.payment ||
+            !result.subscription ||
+            result.payment.status !== "successful" ||
+            result.subscription.status !== "active"
+        ) {
+            throw new Error(
+                "Payment confirmation is incomplete. Please retry verification."
+            );
+        }
+
+        showSuccess(result);
+
+    } catch (error) {
+        console.error("Payment verification error:", error);
+
+        showError(
+            error.message ||
+            "Unable to verify your payment. Please check your internet connection and retry."
+        );
+    }
+}
+
+// =====================================================
+// 7. START VERIFICATION AUTOMATICALLY
+// =====================================================
+
+verifyPayment();
+
+</script>
+
+</body>
+</html>
+
