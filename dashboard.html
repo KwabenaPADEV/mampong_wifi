@@ -10,600 +10,506 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin:0; padding:0; box-sizing:border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: #f4f7fb;
-            color: #243247;
+            font-family:'Inter',sans-serif;
+            background:#f4f7fb;
+            color:#243247;
         }
 
-        button {
-            font-family: inherit;
-            cursor: pointer;
-        }
+        button { font-family:inherit; cursor:pointer; }
 
-        .layout {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* SIDEBAR */
+        .layout { display:flex; min-height:100vh; }
 
         .sidebar {
-            width: 250px;
-            background: #102d50;
-            color: white;
-            padding: 25px 18px;
-            display: flex;
-            flex-direction: column;
-            transition: 0.3s;
+            width:250px;
+            background:#102d50;
+            color:white;
+            padding:25px 18px;
+            display:flex;
+            flex-direction:column;
+            transition:.3s;
+            flex-shrink:0;
         }
 
         .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 5px 10px 35px;
-            font-size: 20px;
-            font-weight: 800;
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:5px 10px 35px;
+            font-size:20px;
+            font-weight:800;
         }
 
         .brand-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: white;
-            color: #1266b1;
-            display: grid;
-            place-items: center;
+            width:38px;
+            height:38px;
+            border-radius:10px;
+            background:white;
+            color:#1266b1;
+            display:grid;
+            place-items:center;
         }
 
         .nav-label {
-            color: #93a9c1;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            padding: 0 12px;
-            margin-bottom: 13px;
+            color:#93a9c1;
+            font-size:10px;
+            font-weight:700;
+            letter-spacing:1.5px;
+            padding:0 12px;
+            margin-bottom:13px;
         }
 
-        .nav-links {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
+        .nav-links { display:flex; flex-direction:column; gap:7px; }
 
         .nav-links a {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            padding: 13px 14px;
-            color: #c5d4e5;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 500;
-            border-radius: 9px;
-            transition: 0.2s;
+            display:flex;
+            align-items:center;
+            gap:13px;
+            padding:13px 14px;
+            color:#c5d4e5;
+            text-decoration:none;
+            font-size:13px;
+            font-weight:500;
+            border-radius:9px;
+            transition:.2s;
         }
 
         .nav-links a:hover,
         .nav-links a.active {
-            background: #1b4b78;
-            color: white;
+            background:#1b4b78;
+            color:white;
         }
 
-        .nav-links a.active {
-            border-left: 3px solid #56adff;
-        }
+        .nav-links a.active { border-left:3px solid #56adff; }
+        .nav-links i { width:18px; font-size:15px; }
 
-        .nav-links i {
-            width: 18px;
-            font-size: 15px;
-        }
-
-        .sidebar-bottom {
-            margin-top: auto;
-            padding-top: 30px;
-        }
+        .sidebar-bottom { margin-top:auto; padding-top:30px; }
 
         .logout-link {
-            border: 1px solid #345474;
-            border-radius: 9px;
-            padding: 13px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #ffd4d4;
-            font-size: 13px;
-            text-decoration: none;
+            border:1px solid #345474;
+            border-radius:9px;
+            padding:13px;
+            display:flex;
+            align-items:center;
+            gap:12px;
+            color:#ffd4d4;
+            font-size:13px;
+            text-decoration:none;
         }
 
-        /* MAIN CONTENT */
-
-        .main {
-            flex: 1;
-            min-width: 0;
-        }
+        .main { flex:1; min-width:0; }
 
         .topbar {
-            height: 75px;
-            background: white;
-            border-bottom: 1px solid #e8edf3;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 35px;
+            height:75px;
+            background:white;
+            border-bottom:1px solid #e8edf3;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:0 35px;
         }
 
-        .top-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+        .top-left { display:flex; align-items:center; gap:15px; }
 
         .menu-toggle {
-            border: none;
-            background: transparent;
-            font-size: 20px;
-            color: #42566e;
-            display: none;
+            border:none;
+            background:transparent;
+            font-size:20px;
+            color:#42566e;
+            display:none;
         }
 
-        .page-label {
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .top-right {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
-
-        .notification {
-            position: relative;
-            color: #66778a;
-            font-size: 18px;
-        }
+        .page-label { font-size:14px; font-weight:700; }
+        .top-right { display:flex; align-items:center; gap:22px; }
+        .notification { color:#66778a; font-size:18px; }
 
         .avatar {
-            width: 37px;
-            height: 37px;
-            border-radius: 50%;
-            background: #e5f1fd;
-            color: #1266b1;
-            display: grid;
-            place-items: center;
-            font-weight: 800;
+            width:37px;
+            height:37px;
+            border-radius:50%;
+            background:#e5f1fd;
+            color:#1266b1;
+            display:grid;
+            place-items:center;
+            font-weight:800;
         }
 
-        .user-menu {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .user-info strong {
-            display: block;
-            font-size: 12px;
-        }
-
-        .user-info small {
-            color: #8a99aa;
-            font-size: 10px;
-        }
-
-        /* CONTENT AREA */
+        .user-menu { display:flex; align-items:center; gap:10px; }
+        .user-info strong { display:block; font-size:12px; }
+        .user-info small { color:#8a99aa; font-size:10px; }
 
         .content {
-            padding: 35px;
-            max-width: 1450px;
-            margin: auto;
+            padding:35px;
+            max-width:1450px;
+            margin:auto;
         }
 
         .welcome {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            background: linear-gradient(115deg, #1266b1, #164a7d);
-            border-radius: 16px;
-            padding: 32px;
-            color: white;
-            margin-bottom: 28px;
-            overflow: hidden;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:20px;
+            background:linear-gradient(115deg,#1266b1,#164a7d);
+            border-radius:16px;
+            padding:32px;
+            color:white;
+            margin-bottom:28px;
+            overflow:hidden;
         }
 
         .welcome-text small {
-            color: #c8e2fb;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
+            color:#c8e2fb;
+            font-size:11px;
+            font-weight:700;
+            letter-spacing:1.5px;
         }
 
-        .welcome h1 {
-            font-size: 27px;
-            margin: 12px 0 8px;
-        }
-
-        .welcome p {
-            font-size: 13px;
-            color: #d9eafa;
-            line-height: 1.7;
-        }
-
-        .welcome-icon {
-            font-size: 80px;
-            color: rgba(255,255,255,0.15);
-            padding-right: 20px;
-        }
+        .welcome h1 { font-size:27px; margin:12px 0 8px; }
+        .welcome p { font-size:13px; color:#d9eafa; line-height:1.7; }
+        .welcome-icon { font-size:80px; color:rgba(255,255,255,.15); padding-right:20px; }
 
         .section-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 17px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin-bottom:17px;
         }
 
-        .section-heading h2 {
-            font-size: 17px;
-        }
-
-        .section-heading p {
-            color: #8493a5;
-            font-size: 11px;
-            margin-top: 5px;
-        }
+        .section-heading h2 { font-size:17px; }
+        .section-heading p { color:#8493a5; font-size:11px; margin-top:5px; }
 
         .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-bottom: 30px;
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:18px;
+            margin-bottom:30px;
         }
 
         .stat-card {
-            background: white;
-            border: 1px solid #e9eef4;
-            border-radius: 13px;
-            padding: 22px;
+            background:white;
+            border:1px solid #e9eef4;
+            border-radius:13px;
+            padding:22px;
         }
 
         .stat-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 19px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin-bottom:19px;
         }
 
         .stat-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 11px;
-            display: grid;
-            place-items: center;
-            font-size: 17px;
+            width:42px;
+            height:42px;
+            border-radius:11px;
+            display:grid;
+            place-items:center;
+            font-size:17px;
         }
 
-        .blue {
-            background: #eaf3fd;
-            color: #2677c4;
-        }
+        .blue { background:#eaf3fd; color:#2677c4; }
+        .green { background:#e9f8f0; color:#21965b; }
+        .orange { background:#fff3e5; color:#df913b; }
 
-        .green {
-            background: #e9f8f0;
-            color: #21965b;
-        }
-
-        .orange {
-            background: #fff3e5;
-            color: #df913b;
-        }
-
-        .stat-card h3 {
-            font-size: 21px;
-            margin-bottom: 5px;
-        }
-
-        .stat-card p {
-            color: #8a98a9;
-            font-size: 11px;
-        }
-
-        /* SUBSCRIPTION SECTION */
+        .stat-card h3 { font-size:21px; margin-bottom:5px; }
+        .stat-card p { color:#8a98a9; font-size:11px; }
 
         .subscription-panel {
-            background: white;
-            border: 1px solid #e9eef4;
-            border-radius: 13px;
-            padding: 23px;
-            margin-bottom: 30px;
+            background:white;
+            border:1px solid #e9eef4;
+            border-radius:13px;
+            padding:23px;
+            margin-bottom:30px;
         }
 
         .subscription-content {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
+            display:flex;
+            align-items:center;
+            gap:20px;
+            flex-wrap:wrap;
         }
 
         .subscription-icon {
-            width: 58px;
-            height: 58px;
-            min-width: 58px;
-            display: grid;
-            place-items: center;
-            background: #eaf3fd;
-            color: #1266b1;
-            border-radius: 14px;
-            font-size: 24px;
+            width:58px;
+            height:58px;
+            min-width:58px;
+            display:grid;
+            place-items:center;
+            background:#eaf3fd;
+            color:#1266b1;
+            border-radius:14px;
+            font-size:24px;
         }
 
-        .subscription-details {
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .subscription-details h3 {
-            font-size: 15px;
-            margin-bottom: 7px;
-        }
+        .subscription-details { flex:1; min-width:200px; }
+        .subscription-details h3 { font-size:15px; margin-bottom:7px; }
 
         .subscription-details p {
-            font-size: 11px;
-            line-height: 1.7;
-            color: #8493a5;
+            font-size:11px;
+            line-height:1.7;
+            color:#8493a5;
         }
 
         .subscription-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 12px;
-            padding: 7px 11px;
-            background: #fff3e5;
-            color: #bd741f;
-            border-radius: 20px;
-            font-size: 10px;
-            font-weight: 700;
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            margin-top:12px;
+            padding:7px 11px;
+            background:#fff3e5;
+            color:#bd741f;
+            border-radius:20px;
+            font-size:10px;
+            font-weight:700;
+        }
+
+        .subscription-status.active {
+            background:#e7f8ee;
+            color:#16834a;
+        }
+
+        .subscription-status.expired {
+            background:#fff0f0;
+            color:#c0392b;
+        }
+
+        .subscription-status.scheduled {
+            background:#eaf3fd;
+            color:#2677c4;
+        }
+
+        .subscription-status.loading {
+            background:#edf1f5;
+            color:#64748b;
+        }
+
+        .subscription-meta {
+            display:grid;
+            grid-template-columns:repeat(2,minmax(120px,1fr));
+            gap:12px;
+            margin-top:17px;
+            max-width:520px;
+        }
+
+        .meta-item {
+            background:#f4f7fb;
+            padding:12px;
+            border-radius:9px;
+        }
+
+        .meta-item span {
+            display:block;
+            color:#8493a5;
+            font-size:10px;
+            margin-bottom:6px;
+        }
+
+        .meta-item strong {
+            display:block;
+            font-size:13px;
+            color:#243247;
+            overflow-wrap:anywhere;
         }
 
         .package-options {
-            display: flex;
-            gap: 12px;
-            margin-top: 15px;
-            flex-wrap: wrap;
+            display:flex;
+            gap:12px;
+            margin-top:15px;
+            flex-wrap:wrap;
         }
 
         .package-option {
-            background: #f4f7fb;
-            border: 1px solid #e8edf3;
-            border-radius: 9px;
-            padding: 10px 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
+            background:#f4f7fb;
+            border:1px solid #e8edf3;
+            border-radius:9px;
+            padding:10px 15px;
+            display:flex;
+            flex-direction:column;
+            gap:4px;
         }
 
-        .package-option strong {
-            color: #1266b1;
-            font-size: 14px;
-        }
-
-        .package-option span {
-            color: #8493a5;
-            font-size: 10px;
-        }
+        .package-option strong { color:#1266b1; font-size:14px; }
+        .package-option span { color:#8493a5; font-size:10px; }
 
         .buy-data-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 14px 22px;
-            background: #1266b1;
-            color: white;
-            text-decoration: none;
-            border-radius: 9px;
-            font-size: 12px;
-            font-weight: 700;
-            transition: 0.2s;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:9px;
+            padding:14px 22px;
+            background:#1266b1;
+            color:white;
+            text-decoration:none;
+            border-radius:9px;
+            font-size:12px;
+            font-weight:700;
+            transition:.2s;
         }
 
-        .buy-data-button:hover {
-            background: #094b85;
-            transform: translateY(-2px);
-        }
-
-        /* LOWER CONTENT */
+        .buy-data-button:hover { background:#094b85; transform:translateY(-2px); }
 
         .lower-grid {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 20px;
+            display:grid;
+            grid-template-columns:1.4fr 1fr;
+            gap:20px;
         }
 
         .panel {
-            background: white;
-            border: 1px solid #e9eef4;
-            border-radius: 13px;
-            padding: 23px;
+            background:white;
+            border:1px solid #e9eef4;
+            border-radius:13px;
+            padding:23px;
+            min-width:0;
         }
 
         .panel-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 22px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin-bottom:22px;
         }
 
-        .panel-heading h3 {
-            font-size: 14px;
-        }
+        .panel-heading h3 { font-size:14px; }
 
         .panel-heading a {
-            color: #1266b1;
-            font-size: 11px;
-            text-decoration: none;
+            color:#1266b1;
+            font-size:11px;
+            text-decoration:none;
         }
 
         .profile-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 14px 0;
-            border-bottom: 1px solid #edf1f5;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:12px;
+            padding:14px 0;
+            border-bottom:1px solid #edf1f5;
         }
 
-        .profile-row:last-child {
-            border-bottom: none;
-        }
-
-        .profile-row span {
-            color: #8794a5;
-            font-size: 12px;
-        }
+        .profile-row:last-child { border-bottom:none; }
+        .profile-row span { color:#8794a5; font-size:12px; }
 
         .profile-row strong {
-            font-size: 12px;
-            text-align: right;
-            word-break: break-word;
+            font-size:12px;
+            text-align:right;
+            word-break:break-word;
         }
 
         .status {
-            background: #e7f8ee;
-            color: #16834a;
-            border-radius: 20px;
-            padding: 6px 10px;
-            font-size: 10px;
-            font-weight: 700;
+            background:#e7f8ee;
+            color:#16834a;
+            border-radius:20px;
+            padding:6px 10px;
+            font-size:10px;
+            font-weight:700;
         }
 
         .activity {
-            display: flex;
-            gap: 13px;
-            padding: 13px 0;
-            border-bottom: 1px solid #edf1f5;
+            display:flex;
+            gap:13px;
+            padding:13px 0;
+            border-bottom:1px solid #edf1f5;
         }
 
-        .activity:last-child {
-            border: none;
-        }
+        .activity:last-child { border:none; }
 
         .activity-icon {
-            min-width: 34px;
-            height: 34px;
-            display: grid;
-            place-items: center;
-            background: #eaf3fd;
-            color: #2677c4;
-            border-radius: 9px;
+            min-width:34px;
+            height:34px;
+            display:grid;
+            place-items:center;
+            background:#eaf3fd;
+            color:#2677c4;
+            border-radius:9px;
         }
 
-        .activity strong {
-            font-size: 11px;
-            display: block;
-            margin-bottom: 5px;
+        .activity-content { min-width:0; }
+        .activity strong { font-size:11px; display:block; margin-bottom:5px; }
+        .activity small { color:#8a98a9; font-size:10px; line-height:1.6; display:block; overflow-wrap:anywhere; }
+
+        .activity-status {
+            display:inline-block;
+            margin-top:6px;
+            font-size:9px;
+            font-weight:700;
+            padding:4px 8px;
+            border-radius:15px;
+            background:#edf1f5;
+            color:#64748b;
         }
 
-        .activity small {
-            color: #8a98a9;
-            font-size: 10px;
+        .activity-status.successful { background:#e7f8ee; color:#16834a; }
+        .activity-status.failed { background:#fff0f0; color:#c0392b; }
+
+        .empty-state, .loading-state {
+            color:#8493a5;
+            font-size:11px;
+            line-height:1.7;
+            padding:15px 0;
+        }
+
+        .error-message {
+            display:none;
+            background:#fff0f0;
+            color:#b42318;
+            border:1px solid #f4c7c3;
+            padding:13px 15px;
+            border-radius:9px;
+            font-size:12px;
+            margin-bottom:20px;
+            line-height:1.6;
+        }
+
+        .refresh-button {
+            border:1px solid #dce5ee;
+            background:white;
+            color:#1266b1;
+            padding:8px 11px;
+            border-radius:8px;
+            font-size:11px;
+            font-weight:600;
         }
 
         .footer {
-            text-align: center;
-            color: #98a5b4;
-            font-size: 10px;
-            padding: 35px 10px 15px;
+            text-align:center;
+            color:#98a5b4;
+            font-size:10px;
+            padding:35px 10px 15px;
         }
 
-        /* RESPONSIVE */
-
-        @media (max-width: 1000px) {
-            .sidebar {
-                width: 215px;
-            }
-
-            .content {
-                padding: 25px;
-            }
-
-            .lower-grid {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width:1000px) {
+            .sidebar { width:215px; }
+            .content { padding:25px; }
+            .lower-grid { grid-template-columns:1fr; }
         }
 
-        @media (max-width: 700px) {
+        @media (max-width:700px) {
             .sidebar {
-                position: fixed;
-                z-index: 20;
-                left: -260px;
-                top: 0;
-                bottom: 0;
-                width: 250px;
+                position:fixed;
+                z-index:20;
+                left:-260px;
+                top:0;
+                bottom:0;
+                width:250px;
             }
 
-            .sidebar.open {
-                left: 0;
-            }
-
-            .menu-toggle {
-                display: block;
-            }
-
-            .topbar {
-                padding: 0 18px;
-                height: 65px;
-            }
-
-            .content {
-                padding: 20px 15px;
-            }
-
-            .welcome {
-                padding: 24px 20px;
-            }
-
-            .welcome h1 {
-                font-size: 22px;
-            }
-
-            .welcome-icon {
-                font-size: 50px;
-                padding: 0;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .user-info {
-                display: none;
-            }
-
-            .notification {
-                display: none;
-            }
-
-            .subscription-content {
-                align-items: flex-start;
-            }
-
-            .buy-data-button {
-                width: 100%;
-            }
+            .sidebar.open { left:0; }
+            .menu-toggle { display:block; }
+            .topbar { padding:0 18px; height:65px; }
+            .content { padding:20px 15px; }
+            .welcome { padding:24px 20px; }
+            .welcome h1 { font-size:22px; }
+            .welcome-icon { font-size:50px; padding:0; }
+            .stats-grid { grid-template-columns:1fr; gap:12px; }
+            .user-info, .notification { display:none; }
+            .subscription-content { align-items:flex-start; }
+            .buy-data-button { width:100%; }
         }
     </style>
 </head>
@@ -612,193 +518,110 @@
 
 <div class="layout">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
-
         <div class="brand">
-            <div class="brand-icon">
-                <i class="fa-solid fa-wifi"></i>
-            </div>
+            <div class="brand-icon"><i class="fa-solid fa-wifi"></i></div>
             Mampong WiFi
         </div>
 
         <p class="nav-label">MAIN MENU</p>
 
         <nav class="nav-links">
-
-            <a href="dashboard.html" class="active">
-                <i class="fa-solid fa-house"></i>
-                Dashboard
-            </a>
-
-            <a href="profile.html">
-                <i class="fa-solid fa-user"></i>
-                My Profile
-            </a>
-
-            <a href="activity.html">
-                <i class="fa-solid fa-clock-rotate-left"></i>
-                My Activities
-            </a>
-
-            <a href="settings.html">
-                <i class="fa-solid fa-gear"></i>
-                Settings
-            </a>
-
-            <a href="buy_data.html">
-                <i class="fa-solid fa-cart-shopping"></i>
-                Buy Data
-            </a>
-
+            <a href="dashboard.html" class="active"><i class="fa-solid fa-house"></i>Dashboard</a>
+            <a href="profile.html"><i class="fa-solid fa-user"></i>My Profile</a>
+            <a href="activity.html"><i class="fa-solid fa-clock-rotate-left"></i>My Activities</a>
+            <a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a>
+            <a href="buy_data.html"><i class="fa-solid fa-cart-shopping"></i>Buy Data</a>
         </nav>
 
         <div class="sidebar-bottom">
             <a href="index.html" class="logout-link" id="logoutButton">
-                <i class="fa-solid fa-right-from-bracket"></i>
-                Sign Out
+                <i class="fa-solid fa-right-from-bracket"></i>Sign Out
             </a>
         </div>
-
     </aside>
 
-
-    <!-- MAIN -->
     <main class="main">
 
-        <!-- TOPBAR -->
         <header class="topbar">
-
             <div class="top-left">
-
                 <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
-
                 <span class="page-label">Dashboard Overview</span>
-
             </div>
 
             <div class="top-right">
-
-                <div class="notification">
-                    <i class="fa-regular fa-bell"></i>
-                </div>
-
+                <div class="notification"><i class="fa-regular fa-bell"></i></div>
                 <div class="user-menu">
-
                     <div class="avatar" id="userInitial">U</div>
-
                     <div class="user-info">
-                        <strong id="topUserName">Registered User</strong>
+                        <strong id="topUserName">Loading...</strong>
                         <small>My Account</small>
                     </div>
-
                 </div>
-
             </div>
-
         </header>
 
-
-        <!-- PAGE CONTENT -->
         <section class="content">
 
-            <!-- WELCOME -->
+            <div id="errorMessage" class="error-message"></div>
+
             <div class="welcome">
-
                 <div class="welcome-text">
-
                     <small>PERSONAL DASHBOARD</small>
-
-                    <h1>
-                        Welcome back, <span id="welcomeName">User</span>!
-                    </h1>
-
-                    <p>
-                        Manage your Mampong WiFi account and internet packages.
-                        Everything you need is available here.
-                    </p>
-
+                    <h1>Welcome back, <span id="welcomeName">User</span>!</h1>
+                    <p>Manage your Mampong WiFi account and internet packages. Everything you need is available here.</p>
                 </div>
-
-                <div class="welcome-icon">
-                    <i class="fa-solid fa-wifi"></i>
-                </div>
-
+                <div class="welcome-icon"><i class="fa-solid fa-wifi"></i></div>
             </div>
 
-
-            <!-- STATISTICS -->
             <div class="section-heading">
-
                 <div>
                     <h2>Account Overview</h2>
                     <p>A quick summary of your account.</p>
                 </div>
-
+                <button class="refresh-button" id="refreshButton">
+                    <i class="fa-solid fa-rotate"></i> Refresh
+                </button>
             </div>
-
 
             <div class="stats-grid">
 
                 <div class="stat-card">
-
                     <div class="stat-top">
-                        <div class="stat-icon blue">
-                            <i class="fa-solid fa-user-check"></i>
-                        </div>
+                        <div class="stat-icon blue"><i class="fa-solid fa-user-check"></i></div>
                     </div>
-
-                    <h3>Registered</h3>
+                    <h3 id="accountStatus">Registered</h3>
                     <p>Account status</p>
-
                 </div>
 
-
                 <div class="stat-card">
-
                     <div class="stat-top">
-                        <div class="stat-icon green">
-                            <i class="fa-solid fa-calendar-check"></i>
-                        </div>
+                        <div class="stat-icon green"><i class="fa-solid fa-calendar-check"></i></div>
                     </div>
-
                     <h3 id="currentDate">Today</h3>
                     <p>Current date</p>
-
                 </div>
-
 
                 <div class="stat-card">
-
                     <div class="stat-top">
-                        <div class="stat-icon orange">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
+                        <div class="stat-icon orange"><i class="fa-solid fa-shield-halved"></i></div>
                     </div>
-
-                    <h3>Protected</h3>
-                    <p>Customer account</p>
-
+                    <h3 id="subscriptionSummary">Checking...</h3>
+                    <p>Internet subscription</p>
                 </div>
 
             </div>
 
-
-            <!-- INTERNET SUBSCRIPTION -->
             <div class="section-heading">
-
                 <div>
                     <h2>My Internet Subscription</h2>
-                    <p>Manage your internet access and purchase more data.</p>
+                    <p>View your current internet access and purchase more data.</p>
                 </div>
-
             </div>
 
-
             <div class="subscription-panel">
-
                 <div class="subscription-content">
 
                     <div class="subscription-icon">
@@ -807,63 +630,78 @@
 
                     <div class="subscription-details">
 
-                        <h3>Internet Packages</h3>
+                        <h3 id="subscriptionTitle">Loading subscription...</h3>
 
-                        <p>
-                            Keep enjoying Mampong WiFi. Purchase a new package
-                            whenever your current access expires or runs out.
+                        <p id="subscriptionDescription">
+                            Retrieving your subscription information.
                         </p>
 
-                        <span class="subscription-status">
-                            <i class="fa-solid fa-circle-exclamation"></i>
-                            Subscription details not loaded
+                        <span class="subscription-status loading" id="subscriptionStatus">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            Loading subscription
                         </span>
 
-                        <div class="package-options">
+                        <div class="subscription-meta">
 
+                            <div class="meta-item">
+                                <span>Package</span>
+                                <strong id="packageName">--</strong>
+                            </div>
+
+                            <div class="meta-item">
+                                <span>Amount paid</span>
+                                <strong id="packageAmount">--</strong>
+                            </div>
+
+                            <div class="meta-item">
+                                <span>Expires</span>
+                                <strong id="subscriptionExpiry">--</strong>
+                            </div>
+
+                            <div class="meta-item">
+                                <span>Time remaining</span>
+                                <strong id="timeRemaining">--</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="package-options">
                             <div class="package-option">
                                 <strong>GH₵3.00</strong>
                                 <span>12 Hours</span>
                             </div>
-
                             <div class="package-option">
                                 <strong>GH₵5.00</strong>
                                 <span>24 Hours</span>
                             </div>
-
                         </div>
 
                     </div>
 
                     <a href="buy_data.html" class="buy-data-button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        Buy Data
+                        <i class="fa-solid fa-cart-shopping"></i>Buy Data
                     </a>
 
                 </div>
-
             </div>
 
-
-            <!-- LOWER CONTENT -->
             <div class="lower-grid">
 
-                <!-- PROFILE INFORMATION -->
                 <div class="panel">
 
                     <div class="panel-heading">
-
                         <h3>My Account Information</h3>
-
-                        <a href="profile.html">
-                            View profile
-                        </a>
-
+                        <a href="profile.html">View profile</a>
                     </div>
 
                     <div class="profile-row">
                         <span>Full name</span>
-                        <strong id="profileName">Registered User</strong>
+                        <strong id="profileName">Loading...</strong>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>Email address</span>
+                        <strong id="profileEmail">Not available</strong>
                     </div>
 
                     <div class="profile-row">
@@ -883,158 +721,562 @@
 
                 </div>
 
-
-                <!-- RECENT ACTIVITY -->
                 <div class="panel">
 
                     <div class="panel-heading">
-                        <h3>Recent Activity</h3>
+                        <h3>Recent Payments</h3>
+                        <a href="activity.html">View all</a>
                     </div>
 
-                    <div class="activity">
-
-                        <div class="activity-icon">
-                            <i class="fa-solid fa-user-plus"></i>
+                    <div id="recentActivity">
+                        <div class="loading-state">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            Loading your payment history...
                         </div>
-
-                        <div>
-                            <strong>Account registration</strong>
-                            <small>Your account was created successfully.</small>
-                        </div>
-
-                    </div>
-
-                    <div class="activity">
-
-                        <div class="activity-icon">
-                            <i class="fa-solid fa-right-to-bracket"></i>
-                        </div>
-
-                        <div>
-                            <strong>Dashboard access</strong>
-                            <small>You accessed your customer dashboard.</small>
-                        </div>
-
-                    </div>
-
-                    <div class="activity">
-
-                        <div class="activity-icon">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </div>
-
-                        <div>
-                            <strong>Purchase internet package</strong>
-                            <small>
-                                <a href="buy_data.html" style="color:#1266b1;text-decoration:none;">
-                                    Buy another package
-                                </a>
-                            </small>
-                        </div>
-
                     </div>
 
                 </div>
 
             </div>
 
-
             <footer class="footer">
                 © <span id="year"></span> Mampong WiFi. All rights reserved.
             </footer>
 
         </section>
-
     </main>
-
 </div>
 
-
 <script>
+"use strict";
 
-    // ==========================================
-    // 1. CUSTOMER SESSION PROTECTION
-    // ==========================================
+// ==========================================
+// 1. SUPABASE CONFIGURATION
+// ==========================================
 
-    const savedUser = localStorage.getItem("loggedInUser");
+const SUPABASE_URL = "https://rpbzpsxaozsqqfwjmlps.supabase.co";
 
-    if (!savedUser) {
-        window.location.replace("index.html");
-    }
+const SUPABASE_KEY = "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
 
-
-    // ==========================================
-    // 2. CURRENT DATE AND YEAR
-    // ==========================================
-
-    const now = new Date();
-
-    document.getElementById("currentDate").textContent =
-        now.toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        });
-
-    document.getElementById("year").textContent =
-        now.getFullYear();
+const EDGE_FUNCTION_URL =
+    `${SUPABASE_URL}/functions/v1/paystack-payment`;
 
 
-    // ==========================================
-    // 3. MOBILE SIDEBAR
-    // ==========================================
+// ==========================================
+// 2. SESSION PROTECTION
+// ==========================================
 
-    const sidebar = document.getElementById("sidebar");
+const accountToken = sessionStorage.getItem("lerynova_session");
 
-    document.getElementById("menuToggle").addEventListener("click", () => {
-        sidebar.classList.toggle("open");
+if (!accountToken) {
+    window.location.replace("index.html");
+}
+
+let savedUser = null;
+
+try {
+    savedUser = JSON.parse(
+        sessionStorage.getItem("loggedInUser") || "null"
+    );
+} catch (error) {
+    console.error("Unable to read saved customer profile:", error);
+}
+
+
+// ==========================================
+// 3. GENERAL PAGE ELEMENTS
+// ==========================================
+
+const element = (id) => document.getElementById(id);
+
+element("year").textContent = new Date().getFullYear();
+
+element("currentDate").textContent =
+    new Date().toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
     });
 
 
-    // ==========================================
-    // 4. LOAD CUSTOMER INFORMATION
-    // ==========================================
+// ==========================================
+// 4. MOBILE SIDEBAR
+// ==========================================
 
-    if (savedUser) {
+const sidebar = element("sidebar");
 
-        try {
+element("menuToggle").addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+});
 
-            const user = JSON.parse(savedUser);
 
-            const name = user.full_name || "User";
-            const phone = user.phone || "Not available";
+// ==========================================
+// 5. CUSTOMER INFORMATION
+// ==========================================
 
-            document.getElementById("welcomeName").textContent = name;
-            document.getElementById("topUserName").textContent = name;
-            document.getElementById("profileName").textContent = name;
-            document.getElementById("profilePhone").textContent = phone;
+function displayCustomer(customer) {
 
-            document.getElementById("userInitial").textContent =
-                name.charAt(0).toUpperCase();
+    const name = customer?.full_name || savedUser?.full_name || "User";
+    const phone = customer?.phone || savedUser?.phone || "Not available";
+    const email = customer?.email || savedUser?.email || "Not available";
 
-        } catch (error) {
+    element("welcomeName").textContent = name;
+    element("topUserName").textContent = name;
+    element("profileName").textContent = name;
+    element("profilePhone").textContent = phone;
+    element("profileEmail").textContent = email;
 
-            console.error("Unable to load customer information:", error);
+    element("userInitial").textContent =
+        name.trim().charAt(0).toUpperCase() || "U";
+}
 
-            localStorage.removeItem("loggedInUser");
 
-            window.location.replace("index.html");
+// ==========================================
+// 6. FORMAT HELPERS
+// ==========================================
 
+function formatMoney(amount) {
+
+    if (amount === null || amount === undefined || amount === "") {
+        return "Not available";
+    }
+
+    const numericAmount = Number(amount);
+
+    if (!Number.isFinite(numericAmount)) {
+        return "Not available";
+    }
+
+    return "GH₵" + numericAmount.toFixed(2);
+}
+
+
+function formatDate(dateValue) {
+
+    if (!dateValue) return "Not available";
+
+    const date = new Date(dateValue);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Not available";
+    }
+
+    return date.toLocaleString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+
+function getPackageName(subscription) {
+
+    if (!subscription) return "No subscription";
+
+    const packageId = String(subscription.package_id || "").toLowerCase();
+
+    if (packageId.includes("12h")) return "12-Hour Package";
+    if (packageId.includes("24h")) return "24-Hour Package";
+
+    if (subscription.duration_hours) {
+        return `${subscription.duration_hours}-Hour Package`;
+    }
+
+    return subscription.package_name || packageId || "Internet Package";
+}
+
+
+function formatRemaining(seconds) {
+
+    seconds = Math.max(0, Math.floor(Number(seconds) || 0));
+
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+
+    return `${hours}h ${minutes}m ${secs}s`;
+}
+
+
+// ==========================================
+// 7. SUBSCRIPTION COUNTDOWN
+// ==========================================
+
+let countdownInterval = null;
+let remainingSeconds = 0;
+
+function startCountdown(seconds) {
+
+    if (countdownInterval) {
+        clearInterval(countdownInterval);
+    }
+
+    remainingSeconds = Math.max(0, Number(seconds) || 0);
+
+    function updateCountdown() {
+
+        element("timeRemaining").textContent =
+            formatRemaining(remainingSeconds);
+
+        if (remainingSeconds <= 0) {
+
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+
+            element("timeRemaining").textContent = "Expired";
+
+            element("subscriptionStatus").className =
+                "subscription-status expired";
+
+            element("subscriptionStatus").innerHTML =
+                '<i class="fa-solid fa-circle-exclamation"></i> Expired';
+
+            element("subscriptionSummary").textContent = "Expired";
+
+            return;
         }
 
+        remainingSeconds--;
     }
 
+    updateCountdown();
 
-    // ==========================================
-    // 5. SIGN OUT
-    // ==========================================
+    countdownInterval = setInterval(updateCountdown, 1000);
+}
 
-    document.getElementById("logoutButton").addEventListener("click", () => {
 
-        localStorage.removeItem("loggedInUser");
-        sessionStorage.removeItem("lerynova_session");
+// ==========================================
+// 8. DISPLAY SUBSCRIPTION
+// ==========================================
 
+function displaySubscription(subscription) {
+
+    if (!subscription) {
+
+        if (countdownInterval) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+        }
+
+        element("subscriptionTitle").textContent = "No subscription found";
+
+        element("subscriptionDescription").textContent =
+            "You do not currently have a recorded internet subscription. Purchase a package to get started.";
+
+        element("subscriptionStatus").className =
+            "subscription-status expired";
+
+        element("subscriptionStatus").innerHTML =
+            '<i class="fa-solid fa-circle-exclamation"></i> No active subscription';
+
+        element("packageName").textContent = "None";
+        element("packageAmount").textContent = "GH₵0.00";
+        element("subscriptionExpiry").textContent = "Not available";
+        element("timeRemaining").textContent = "Not available";
+        element("subscriptionSummary").textContent = "No active plan";
+
+        return;
+    }
+
+    const packageName = getPackageName(subscription);
+    const amount = formatMoney(subscription.amount_ghs);
+    const expires = formatDate(subscription.expires_at);
+
+    const status = String(subscription.status || "unknown").toLowerCase();
+
+    element("subscriptionTitle").textContent = packageName;
+
+    element("subscriptionDescription").textContent =
+        "Your subscription information is retrieved from your Mampong WiFi account.";
+
+    element("packageName").textContent = packageName;
+    element("packageAmount").textContent = amount;
+    element("subscriptionExpiry").textContent = expires;
+
+    const statusElement = element("subscriptionStatus");
+
+    if (status === "active") {
+
+        statusElement.className = "subscription-status active";
+
+        statusElement.innerHTML =
+            '<i class="fa-solid fa-circle-check"></i> Active subscription';
+
+        element("subscriptionSummary").textContent = "Active";
+
+    } else if (status === "expired") {
+
+        statusElement.className = "subscription-status expired";
+
+        statusElement.innerHTML =
+            '<i class="fa-solid fa-circle-exclamation"></i> Expired';
+
+        element("subscriptionSummary").textContent = "Expired";
+
+    } else if (status === "scheduled") {
+
+        statusElement.className = "subscription-status scheduled";
+
+        statusElement.innerHTML =
+            '<i class="fa-solid fa-clock"></i> Scheduled';
+
+        element("subscriptionSummary").textContent = "Scheduled";
+
+    } else {
+
+        statusElement.className = "subscription-status";
+
+        statusElement.textContent =
+            status.charAt(0).toUpperCase() + status.slice(1);
+
+        element("subscriptionSummary").textContent =
+            status.charAt(0).toUpperCase() + status.slice(1);
+    }
+
+    if (status === "active") {
+
+        startCountdown(subscription.remaining_seconds);
+
+    } else if (status === "scheduled") {
+
+        element("timeRemaining").textContent = "Not started";
+
+    } else {
+
+        element("timeRemaining").textContent = "Expired or unavailable";
+
+    }
+}
+
+
+// ==========================================
+// 9. RECENT PAYMENT HISTORY
+// ==========================================
+
+function displayRecentPayments(payments) {
+
+    const container = element("recentActivity");
+
+    container.replaceChildren();
+
+    if (!Array.isArray(payments) || payments.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty-state";
+        empty.textContent =
+            "No payment records are available yet. Your successful purchases will appear here.";
+
+        container.appendChild(empty);
+        return;
+    }
+
+    payments.forEach(payment => {
+
+        const activity = document.createElement("div");
+        activity.className = "activity";
+
+        const icon = document.createElement("div");
+        icon.className = "activity-icon";
+
+        const iconElement = document.createElement("i");
+        iconElement.className = "fa-solid fa-cart-shopping";
+
+        icon.appendChild(iconElement);
+
+        const content = document.createElement("div");
+        content.className = "activity-content";
+
+        const title = document.createElement("strong");
+
+        title.textContent =
+            payment.package_name ||
+            payment.package_id ||
+            "Internet package purchase";
+
+        const details = document.createElement("small");
+
+        details.textContent =
+            `${formatMoney(payment.amount_ghs)} • ${formatDate(
+                payment.paid_at || payment.verified_at
+            )}`;
+
+        const reference = document.createElement("small");
+
+        reference.textContent =
+            "Reference: " + (payment.reference || "Not available");
+
+        const status = document.createElement("span");
+
+        const paymentStatus = String(payment.status || "unknown").toLowerCase();
+
+        status.className = "activity-status";
+
+        if (paymentStatus === "successful") {
+            status.classList.add("successful");
+        } else if (
+            paymentStatus === "failed" ||
+            paymentStatus === "abandoned"
+        ) {
+            status.classList.add("failed");
+        }
+
+        status.textContent =
+            paymentStatus.charAt(0).toUpperCase() + paymentStatus.slice(1);
+
+        content.appendChild(title);
+        content.appendChild(details);
+        content.appendChild(reference);
+        content.appendChild(status);
+
+        activity.appendChild(icon);
+        activity.appendChild(content);
+
+        container.appendChild(activity);
     });
+}
+
+
+// ==========================================
+// 10. LOAD DASHBOARD FROM SUPABASE
+// ==========================================
+
+async function loadDashboard() {
+
+    const errorBox = element("errorMessage");
+
+    errorBox.style.display = "none";
+
+    element("refreshButton").disabled = true;
+    element("refreshButton").innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Loading';
+
+    try {
+
+        const response = await fetch(EDGE_FUNCTION_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${accountToken}`,
+                "apikey": SUPABASE_KEY
+            },
+
+            body: JSON.stringify({
+                action: "dashboard"
+            })
+
+        });
+
+        let result;
+
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error("The server returned an invalid response.");
+        }
+
+        if (response.status === 401 || response.status === 403) {
+
+            sessionStorage.removeItem("lerynova_session");
+            sessionStorage.removeItem("loggedInUser");
+
+            window.location.replace("index.html");
+            return;
+        }
+
+        if (!response.ok || result.success === false) {
+
+            throw new Error(
+                result.error ||
+                result.message ||
+                `Dashboard request failed (${response.status}).`
+            );
+        }
+
+        displayCustomer(result.customer || {});
+
+        displaySubscription(result.subscription || null);
+
+        displayRecentPayments(result.recent_payments || []);
+
+        element("accountStatus").textContent = "Registered";
+
+    } catch (error) {
+
+        console.error("Dashboard loading error:", error);
+
+        errorBox.textContent =
+            "Unable to retrieve your latest account information. " +
+            (error.message || "Please try again.");
+
+        errorBox.style.display = "block";
+
+        element("subscriptionTitle").textContent =
+            "Unable to load subscription";
+
+        element("subscriptionDescription").textContent =
+            "Please refresh the dashboard to try again.";
+
+        element("subscriptionStatus").className =
+            "subscription-status";
+
+        element("subscriptionStatus").textContent =
+            "Information unavailable";
+
+        element("recentActivity").textContent =
+            "Unable to load payment history.";
+
+    } finally {
+
+        element("refreshButton").disabled = false;
+
+        element("refreshButton").innerHTML =
+            '<i class="fa-solid fa-rotate"></i> Refresh';
+    }
+}
+
+
+// ==========================================
+// 11. REFRESH BUTTON
+// ==========================================
+
+element("refreshButton").addEventListener("click", loadDashboard);
+
+
+// ==========================================
+// 12. SIGN OUT
+// ==========================================
+
+element("logoutButton").addEventListener("click", function() {
+
+    sessionStorage.removeItem("loggedInUser");
+    sessionStorage.removeItem("lerynova_session");
+
+    if (countdownInterval) {
+        clearInterval(countdownInterval);
+    }
+
+    window.location.replace("index.html");
+});
+
+
+// ==========================================
+// 13. INITIALIZE DASHBOARD
+// ==========================================
+
+if (accountToken) {
+
+    if (savedUser) {
+        displayCustomer(savedUser);
+    }
+
+    loadDashboard();
+
+}
 
 </script>
 
