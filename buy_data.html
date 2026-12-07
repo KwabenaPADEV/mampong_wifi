@@ -19,18 +19,18 @@
     <style>
 
 :root {
-    --navy: #10243a;
-    --navy-light: #1c354d;
-    --green: #16a875;
-    --green-dark: #10885e;
-    --green-soft: #eaf8f1;
-    --text: #202c38;
-    --muted: #788694;
-    --border: #e8edf1;
-    --background: #f5f7f9;
+    --navy: #101d32;
+    --navy-light: #1c2c45;
+    --green: #159b65;
+    --green-dark: #087b4c;
+    --green-soft: #eaf7f0;
+    --text: #202a38;
+    --muted: #727e8c;
+    --border: #e9edf1;
+    --background: #f1f4f7;
     --white: #ffffff;
-    --danger: #c0392b;
-    --shadow: 0 15px 35px rgba(16,36,58,.07);
+    --danger: #dc2626;
+    --shadow: 0 20px 55px rgba(16,29,50,.08);
 }
 
 * {
@@ -46,12 +46,38 @@ html {
 body {
     min-height: 100vh;
     font-family: "DM Sans", sans-serif;
-    background: var(--background);
     color: var(--text);
+    background: var(--background);
     -webkit-font-smoothing: antialiased;
+    position: relative;
 }
 
-button, input {
+/* BACKGROUND DECORATION */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border: 65px solid rgba(16,29,50,.035);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    top: -260px;
+    left: -220px;
+}
+
+body::after {
+    bottom: -300px;
+    right: -230px;
+}
+
+button,
+input {
     font-family: inherit;
 }
 
@@ -59,16 +85,17 @@ button {
     cursor: pointer;
 }
 
-/* =========================
-   NAVIGATION
-========================= */
+/* NAVIGATION */
 
 .topbar {
     width: 100%;
-    background: var(--white);
+    background: rgba(255,255,255,.96);
     color: var(--navy);
-    padding: 16px 25px;
+    padding: 15px 25px;
     border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 12px rgba(16,29,50,.025);
+    position: relative;
+    z-index: 2;
 }
 
 .topbar-inner {
@@ -87,17 +114,21 @@ button {
 }
 
 .brand-icon {
-    width: 43px;
-    height: 43px;
+    width: 45px;
+    height: 45px;
     flex-shrink: 0;
-    border-radius: 12px;
+    border-radius: 14px;
     background: var(--navy);
     color: white;
     display: grid;
     place-items: center;
-    font-size: 19px;
-    font-weight: 800;
-    box-shadow: none;
+    box-shadow: 0 8px 20px rgba(16,29,50,.16);
+}
+
+.brand-icon svg {
+    width: 25px;
+    height: 25px;
+    display: block;
 }
 
 .brand-name {
@@ -111,7 +142,7 @@ button {
 .brand-subtitle {
     color: var(--muted);
     font-size: 9px;
-    font-weight: 600;
+    font-weight: 700;
     margin-top: 4px;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -121,10 +152,11 @@ button {
     color: var(--navy);
     text-decoration: none;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 10px 14px;
+    border-radius: 10px;
+    padding: 11px 15px;
+    background: white;
     transition: .2s ease;
     white-space: nowrap;
 }
@@ -133,32 +165,34 @@ button {
     background: var(--navy);
     color: white;
     border-color: var(--navy);
+    transform: translateY(-1px);
 }
 
-/* =========================
-   MAIN CONTENT
-========================= */
+/* MAIN CONTENT */
 
 .main {
     width: 100%;
     max-width: 930px;
     margin: 0 auto;
-    padding: 55px 25px 45px;
+    padding: 52px 25px 45px;
+    position: relative;
+    z-index: 1;
 }
 
 .intro {
     text-align: center;
     max-width: 570px;
-    margin: 0 auto 35px;
+    margin: 0 auto 30px;
 }
 
 .eyebrow {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 7px 13px;
+    padding: 8px 14px;
     background: var(--green-soft);
     color: var(--green-dark);
+    border: 1px solid #d9eee2;
     border-radius: 30px;
     font-size: 10px;
     font-weight: 800;
@@ -178,46 +212,44 @@ h1 {
 
 .intro p {
     color: var(--muted);
-    font-size: 14px;
-    margin-top: 11px;
+    font-size: 13px;
+    margin-top: 12px;
     line-height: 1.8;
 }
 
-/* =========================
-   CUSTOMER ACCOUNT STRIP
-========================= */
+/* CUSTOMER ACCOUNT */
 
 .account-strip {
     max-width: 690px;
-    margin: 0 auto 32px;
+    margin: 0 auto 31px;
     background: white;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 17px;
+    border-radius: 15px;
+    padding: 16px 19px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    box-shadow: none;
+    box-shadow: 0 5px 18px rgba(16,29,50,.035);
 }
 
 .account-info {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 12px;
     min-width: 0;
 }
 
 .account-avatar {
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
     flex-shrink: 0;
-    border-radius: 50%;
+    border-radius: 13px;
     background: var(--green-soft);
     color: var(--green-dark);
     display: grid;
     place-items: center;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 800;
 }
 
@@ -230,7 +262,7 @@ h1 {
     color: var(--navy);
     font-size: 12px;
     font-weight: 800;
-    margin-top: 3px;
+    margin-top: 4px;
     overflow-wrap: anywhere;
 }
 
@@ -239,15 +271,16 @@ h1 {
     font-size: 10px;
     font-weight: 800;
     white-space: nowrap;
+    background: var(--green-soft);
+    border-radius: 30px;
+    padding: 8px 11px;
 }
 
-/* =========================
-   PACKAGE SECTION
-========================= */
+/* PACKAGE SECTION */
 
 .section-heading {
     max-width: 690px;
-    margin: 0 auto 17px;
+    margin: 0 auto 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -256,7 +289,7 @@ h1 {
 
 .section-heading h2 {
     font-family: "Manrope", sans-serif;
-    font-size: 15px;
+    font-size: 14px;
     color: var(--navy);
     font-weight: 800;
 }
@@ -269,7 +302,7 @@ h1 {
 .packages {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 20px;
     max-width: 690px;
     margin: 0 auto;
 }
@@ -280,29 +313,29 @@ h1 {
     flex-direction: column;
     background: white;
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: none;
-    transition: .25s ease;
+    border-radius: 17px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(16,29,50,.035);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
     cursor: pointer;
     outline: none;
 }
 
 .package-card:hover {
     transform: translateY(-4px);
-    border-color: #b5dfce;
-    box-shadow: var(--shadow);
+    border-color: #b9dfce;
+    box-shadow: 0 15px 35px rgba(16,29,50,.08);
 }
 
 .package-card:focus-visible {
-    outline: 3px solid rgba(22,168,117,.25);
+    outline: 3px solid rgba(21,155,101,.25);
     outline-offset: 3px;
 }
 
 .package-card.selected {
     border: 2px solid var(--green);
-    padding: 23px;
-    box-shadow: 0 8px 30px rgba(22,168,117,.10);
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(21,155,101,.11);
 }
 
 .package-card.popular {
@@ -319,11 +352,11 @@ h1 {
     right: 0;
     background: var(--green);
     color: white;
-    padding: 7px 12px;
-    border-radius: 0 0 0 10px;
+    padding: 8px 13px;
+    border-radius: 0 0 0 11px;
     font-size: 9px;
     font-weight: 800;
-    letter-spacing: .5px;
+    letter-spacing: .6px;
 }
 
 .package-top {
@@ -335,14 +368,14 @@ h1 {
 }
 
 .package-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
     background: #edf2f7;
     color: var(--navy);
     display: grid;
     place-items: center;
-    font-size: 19px;
+    font-size: 21px;
 }
 
 .package-card.popular .package-icon {
@@ -351,8 +384,8 @@ h1 {
 }
 
 .radio-indicator {
-    width: 19px;
-    height: 19px;
+    width: 20px;
+    height: 20px;
     border: 2px solid #dce3e9;
     border-radius: 50%;
     display: grid;
@@ -366,32 +399,32 @@ h1 {
 
 .selected .radio-indicator::after {
     content: "";
-    width: 9px;
-    height: 9px;
+    width: 10px;
+    height: 10px;
     background: var(--green);
     border-radius: 50%;
 }
 
 .package-name {
     color: var(--navy);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
     font-family: "Manrope", sans-serif;
-    letter-spacing: .2px;
+    letter-spacing: -.2px;
 }
 
 .package-description {
     color: var(--muted);
     font-size: 11px;
-    margin-top: 6px;
-    line-height: 1.6;
+    margin-top: 7px;
+    line-height: 1.7;
 }
 
 .package-price {
     display: flex;
     align-items: baseline;
     gap: 5px;
-    margin: 24px 0 10px;
+    margin: 25px 0 12px;
 }
 
 .currency {
@@ -402,7 +435,7 @@ h1 {
 
 .price {
     font-family: "Manrope", sans-serif;
-    font-size: 43px;
+    font-size: 44px;
     font-weight: 800;
     color: var(--navy);
     letter-spacing: -2px;
@@ -414,6 +447,7 @@ h1 {
     font-size: 11px;
     font-weight: 800;
     background: var(--green-soft);
+    border: 1px solid #d9eee2;
     border-radius: 8px;
     display: inline-block;
     padding: 9px 12px;
@@ -424,21 +458,19 @@ h1 {
     color: var(--muted);
     font-size: 11px;
     margin-top: 18px;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
-/* =========================
-   CUSTOM PURCHASE
-========================= */
+/* CUSTOM PURCHASE */
 
 .custom-section {
     background: white;
-    border: 1px solid #dce9e3;
-    border-radius: 16px;
-    padding: 24px;
-    margin: 27px auto 0;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 25px;
+    margin: 26px auto 0;
     max-width: 690px;
-    box-shadow: none;
+    box-shadow: 0 6px 22px rgba(16,29,50,.035);
 }
 
 .custom-header {
@@ -459,7 +491,8 @@ h1 {
 .coming-soon {
     background: #fff5e7;
     color: #a66b17;
-    padding: 6px 10px;
+    border: 1px solid #f4e6c9;
+    padding: 7px 11px;
     border-radius: 20px;
     font-size: 9px;
     font-weight: 800;
@@ -469,7 +502,7 @@ h1 {
 .custom-description {
     color: var(--muted);
     font-size: 11px;
-    line-height: 1.7;
+    line-height: 1.8;
     margin-bottom: 19px;
 }
 
@@ -491,7 +524,7 @@ h1 {
     display: flex;
     align-items: center;
     border: 1px solid #dce3e9;
-    border-radius: 10px;
+    border-radius: 11px;
     overflow: hidden;
     background: white;
     transition: .2s ease;
@@ -499,11 +532,11 @@ h1 {
 
 .amount-input:focus-within {
     border-color: var(--green);
-    box-shadow: 0 0 0 3px rgba(22,168,117,.10);
+    box-shadow: 0 0 0 3px rgba(21,155,101,.10);
 }
 
 .amount-input span {
-    height: 47px;
+    height: 48px;
     padding: 0 14px;
     display: flex;
     align-items: center;
@@ -517,24 +550,24 @@ h1 {
 .amount-input input {
     width: 100%;
     min-width: 0;
-    height: 47px;
+    height: 48px;
     border: none;
     outline: none;
     background: white;
     padding: 0 13px;
     color: var(--navy);
     font-weight: 800;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .duration-preview {
-    min-height: 47px;
+    min-height: 48px;
     border: 1px solid var(--border);
-    background: #f6f8fa;
-    border-radius: 10px;
+    background: #f8fafb;
+    border-radius: 11px;
     padding: 12px;
     color: var(--navy);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -544,26 +577,24 @@ h1 {
     color: #98702e;
     background: #fff9ec;
     border: 1px solid #f5e8c8;
-    padding: 13px 15px;
-    border-radius: 10px;
+    padding: 14px 15px;
+    border-radius: 11px;
     margin-top: 18px;
     font-size: 10px;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
-/* =========================
-   CHECKOUT PANEL
-========================= */
+/* CHECKOUT */
 
 .checkout-panel {
     max-width: 690px;
     margin: 25px auto 0;
     background: white;
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 23px;
+    border-radius: 16px;
+    padding: 25px;
     color: var(--text);
-    box-shadow: none;
+    box-shadow: 0 9px 30px rgba(16,29,50,.055);
 }
 
 .checkout-summary {
@@ -571,7 +602,7 @@ h1 {
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    padding-bottom: 18px;
+    padding-bottom: 19px;
     border-bottom: 1px solid var(--border);
 }
 
@@ -597,9 +628,10 @@ h1 {
 
 .checkout-button {
     width: 100%;
-    margin-top: 18px;
+    min-height: 51px;
+    margin-top: 19px;
     border: 1px solid var(--green);
-    border-radius: 9px;
+    border-radius: 11px;
     background: var(--green);
     color: white;
     padding: 15px 20px;
@@ -610,16 +642,18 @@ h1 {
     align-items: center;
     justify-content: center;
     gap: 10px;
+    box-shadow: 0 7px 17px rgba(21,155,101,.16);
 }
 
 .checkout-button:hover:not(:disabled) {
     background: var(--green-dark);
     border-color: var(--green-dark);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(21,155,101,.2);
 }
 
 .checkout-button:focus-visible {
-    outline: 3px solid rgba(22,168,117,.25);
+    outline: 3px solid rgba(21,155,101,.25);
     outline-offset: 3px;
 }
 
@@ -627,18 +661,17 @@ h1 {
     opacity: .55;
     cursor: not-allowed;
     transform: none;
+    box-shadow: none;
 }
 
 .checkout-caption {
     text-align: center;
     color: var(--muted);
     font-size: 10px;
-    margin-top: 12px;
+    margin-top: 13px;
 }
 
-/* =========================
-   PAYMENT MESSAGES
-========================= */
+/* PAYMENT MESSAGES */
 
 .message {
     display: none;
@@ -670,59 +703,59 @@ h1 {
     border: 1px solid #d3e5fa;
 }
 
-/* =========================
-   TRUST / BENEFITS
-========================= */
+/* BENEFITS */
 
 .benefits {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 25px;
-    margin: 30px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 27px auto 0;
     max-width: 690px;
 }
 
 .benefit {
     text-align: center;
-    padding: 0;
-    background: transparent;
-    border: none;
-    border-radius: 0;
+    padding: 16px 10px;
+    background: rgba(255,255,255,.85);
+    border: 1px solid var(--border);
+    border-radius: 12px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
 }
 
 .benefit-icon {
-    font-size: 15px;
-    margin: 0;
+    font-size: 17px;
+    margin-bottom: 2px;
 }
 
 .benefit strong {
     display: block;
-    color: #697888;
+    color: var(--navy);
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .benefit span {
-    display: none;
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.5;
 }
 
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 footer {
     text-align: center;
-    padding: 23px 20px;
+    padding: 25px 20px;
     background: white;
     border-top: 1px solid var(--border);
     color: var(--muted);
     font-size: 11px;
-    line-height: 1.7;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
 }
 
 footer strong {
@@ -730,9 +763,7 @@ footer strong {
     font-weight: 800;
 }
 
-/* =========================
-   PAYMENT SPINNER
-========================= */
+/* PAYMENT SPINNER */
 
 .spinner {
     width: 16px;
@@ -750,18 +781,15 @@ footer strong {
     }
 }
 
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
+/* RESPONSIVE */
 
 @media (max-width: 650px) {
-
     .main {
         padding: 40px 18px 38px;
     }
 
     .intro {
-        margin-bottom: 29px;
+        margin-bottom: 27px;
     }
 
     h1 {
@@ -770,19 +798,19 @@ footer strong {
     }
 
     .intro p {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .packages {
-        gap: 16px;
+        gap: 15px;
     }
 
     .package-card {
-        padding: 22px;
+        padding: 21px;
     }
 
     .package-card.selected {
-        padding: 21px;
+        padding: 20px;
     }
 
     .custom-section {
@@ -790,19 +818,19 @@ footer strong {
     }
 
     .checkout-panel {
-        padding: 20px;
+        padding: 21px;
     }
 
     .account-strip {
-        padding: 13px;
+        padding: 14px;
     }
 
     .benefits {
-        gap: 17px;
+        gap: 10px;
     }
 
     .topbar {
-        padding: 14px 18px;
+        padding: 13px 18px;
     }
 
     .brand-name {
@@ -810,8 +838,8 @@ footer strong {
     }
 
     .brand-icon {
-        width: 39px;
-        height: 39px;
+        width: 41px;
+        height: 41px;
     }
 
     .back-link {
@@ -821,36 +849,35 @@ footer strong {
 }
 
 @media (max-width: 480px) {
-
     .main {
-        padding: 35px 16px 35px;
+        padding: 34px 16px 35px;
     }
 
     .intro {
-        margin-bottom: 27px;
+        margin-bottom: 25px;
     }
 
     h1 {
-        font-size: 28px;
+        font-size: 27px;
     }
 
     .packages {
         grid-template-columns: 1fr;
         max-width: 380px;
-        gap: 17px;
+        gap: 16px;
     }
 
     .package-card {
-        border-radius: 13px;
-        padding: 23px;
-    }
-
-    .package-card.selected {
+        border-radius: 15px;
         padding: 22px;
     }
 
+    .package-card.selected {
+        padding: 21px;
+    }
+
     .package-top {
-        margin-bottom: 18px;
+        margin-bottom: 17px;
     }
 
     .price {
@@ -859,13 +886,13 @@ footer strong {
 
     .custom-section,
     .checkout-panel {
-        border-radius: 13px;
+        border-radius: 14px;
         padding: 19px;
     }
 
     .custom-input-row {
         grid-template-columns: 1fr;
-        gap: 17px;
+        gap: 16px;
     }
 
     .checkout-summary {
@@ -877,15 +904,16 @@ footer strong {
     }
 
     .account-strip {
-        align-items: flex-start;
+        align-items: center;
     }
 
     .secure-label {
         font-size: 9px;
+        padding: 7px 9px;
     }
 
     .section-heading h2 {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .section-heading span {
@@ -893,17 +921,60 @@ footer strong {
     }
 
     .benefits {
-        gap: 14px;
+        grid-template-columns: 1fr;
+        gap: 9px;
     }
 
-    .benefit strong {
-        font-size: 9px;
+    .benefit {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 12px 15px;
+    }
+
+    .benefit-icon {
+        width: 25px;
+        margin: 0;
+    }
+
+    .benefit span {
+        display: none;
     }
 
     .popular-label {
         font-size: 8px;
     }
 }
+
+@media (max-width: 350px) {
+    .brand-name {
+        font-size: 11px;
+    }
+
+    .brand-subtitle {
+        font-size: 8px;
+        letter-spacing: .7px;
+    }
+
+    .back-link {
+        font-size: 9px;
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .account-name {
+        font-size: 11px;
+    }
+
+    .secure-label {
+        font-size: 8px;
+    }
+}
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -914,7 +985,41 @@ footer strong {
         animation: none !important;
     }
 }
-    </style>
+
+/* PRINT */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    body::before,
+    body::after {
+        display: none;
+    }
+
+    .topbar {
+        box-shadow: none;
+    }
+
+    .back-link,
+    .checkout-button {
+        display: none !important;
+    }
+
+    .main {
+        padding-top: 20px;
+    }
+
+    .package-card,
+    .custom-section,
+    .checkout-panel,
+    .account-strip {
+        box-shadow: none;
+    }
+}
+
+     </style>
 </head>
 
 <body>
