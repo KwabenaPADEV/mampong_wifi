@@ -590,10 +590,6 @@ select:focus {
     color: var(--green);
 }
 
-.mobile-footer {
-    display: none;
-}
-
 /* RESPONSIVE */
 
 @media (max-width: 850px) {
@@ -779,10 +775,10 @@ select:focus {
 
                 <p class="eyebrow">WELCOME</p>
 
-                <h1 id="formTitle">Create your account</h1>
+                <h1 id="formTitle">Welcome back</h1>
 
                 <p class="subtitle" id="formSubtitle">
-                    Join Asante Mampong WiFi and enjoy convenient internet access.
+                    Sign in with your registered phone number and password.
                 </p>
 
             </div>
@@ -804,32 +800,105 @@ select:focus {
             </div>
 
 
-            <!-- FORM SWITCHER -->
+            <!-- FORM SWITCHER: SIGN IN FIRST -->
 
             <div class="form-switcher">
 
                 <button
                     type="button"
-                    id="showSignup"
+                    id="showSignin"
                     class="switch-button active"
                     aria-pressed="true">
-                    <i class="fa-solid fa-user-plus"></i> Sign Up
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
                 </button>
 
                 <button
                     type="button"
-                    id="showSignin"
+                    id="showSignup"
                     class="switch-button"
                     aria-pressed="false">
-                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                    <i class="fa-solid fa-user-plus"></i> Sign Up
                 </button>
 
             </div>
 
 
-            <!-- REGISTRATION FORM -->
+            <!-- SIGN IN FORM: DEFAULT FIRST -->
 
-            <form id="signupForm">
+            <form id="signinForm">
+
+                <div class="form-group">
+                    <label for="signinPhone">Phone number</label>
+
+                    <input
+                        type="tel"
+                        id="signinPhone"
+                        name="signinPhone"
+                        placeholder="0241234567"
+                        autocomplete="tel"
+                        inputmode="tel"
+                        required>
+
+                    <small class="hint">
+                        Enter the phone number you registered with.
+                    </small>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="signinPassword">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="signinPassword"
+                            name="signinPassword"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            maxlength="128"
+                            required>
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-toggle="signinPassword"
+                            aria-label="Show password"
+                            aria-pressed="false">
+                            Show
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <div class="signin-options">
+
+                    <div class="remember">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+
+                    <a href="forgot-password.html" class="forgot-link">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <button type="submit" class="submit-button" id="signinButton">
+                    <span id="signinButtonText">Sign in</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <p id="signinMessage" class="message" role="status" aria-live="polite"></p>
+
+            </form>
+
+
+            <!-- REGISTRATION FORM: SECOND -->
+
+            <form id="signupForm" hidden>
 
                 <div class="form-grid">
 
@@ -953,79 +1022,6 @@ select:focus {
             </form>
 
 
-            <!-- SIGN IN FORM -->
-
-            <form id="signinForm" hidden>
-
-                <div class="form-group">
-                    <label for="signinPhone">Phone number</label>
-
-                    <input
-                        type="tel"
-                        id="signinPhone"
-                        name="signinPhone"
-                        placeholder="0241234567"
-                        autocomplete="tel"
-                        inputmode="tel"
-                        required>
-
-                    <small class="hint">
-                        Enter the phone number you registered with.
-                    </small>
-                </div>
-
-
-                <div class="form-group">
-                    <label for="signinPassword">Password</label>
-
-                    <div class="password-wrapper">
-
-                        <input
-                            type="password"
-                            id="signinPassword"
-                            name="signinPassword"
-                            placeholder="Enter your password"
-                            autocomplete="current-password"
-                            maxlength="128"
-                            required>
-
-                        <button
-                            type="button"
-                            class="password-toggle"
-                            data-toggle="signinPassword"
-                            aria-label="Show password"
-                            aria-pressed="false">
-                            Show
-                        </button>
-
-                    </div>
-                </div>
-
-
-                <div class="signin-options">
-
-                    <div class="remember">
-                        <input type="checkbox" id="rememberMe">
-                        <label for="rememberMe">Remember me</label>
-                    </div>
-
-                    <a href="forgot-password.html" class="forgot-link">
-                        Forgot password?
-                    </a>
-
-                </div>
-
-
-                <button type="submit" class="submit-button" id="signinButton">
-                    <span id="signinButtonText">Sign in</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                </button>
-
-                <p id="signinMessage" class="message" role="status" aria-live="polite"></p>
-
-            </form>
-
-
             <a href="buy_data.html" class="buy-data">
                 <i class="fa-solid fa-wifi"></i>
                 Click here to buy data
@@ -1086,7 +1082,6 @@ document.getElementById("year").textContent =
 function showMessage(element, message, type = "info") {
 
     element.textContent = message;
-
     element.className = "message show " + type;
 
 }
@@ -1523,10 +1518,8 @@ signinForm.addEventListener("submit", async event => {
         );
 
 
-        // Optional remember-me behaviour:
-        // The authenticated session remains in sessionStorage,
-        // so it is cleared when the browser tab/session ends.
-        // The checkbox does not store passwords or tokens permanently.
+        // Remember-me is intentionally not used to store passwords
+        // or authentication tokens permanently.
 
 
         showMessage(
@@ -1618,7 +1611,7 @@ function setSeasonalTheme() {
 
     }
 
-    // Easter
+    // Easter (fixed seasonal window as in the original design)
     else if (month === 4 && day <= 20) {
 
         season = {
