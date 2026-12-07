@@ -357,32 +357,209 @@ tbody tr:last-child td{border-bottom:0}
 </section>
 
 <!-- MIKROTIK -->
+
+<!-- MIKROTIK ROUTER MANAGEMENT -->
 <section class="page" id="mikrotik">
-    <div class="page-heading"><div><h1>MikroTik RouterOS Integration</h1><p>Configure and monitor your hotspot router.</p></div><span class="status status-pending">Not connected</span></div>
-    <div class="warning-box"><i class="fa-solid fa-triangle-exclamation"></i> Your router is not currently connected to this system. The settings below are a configuration interface only. Router communication will be implemented through a secure server-side Edge Function.</div>
+
+    <div class="page-heading">
+        <div>
+            <h1>MikroTik Router Management</h1>
+            <p>Manage your Mampong WiFi router through the secure Supabase agent.</p>
+        </div>
+        <button class="btn" id="refreshRoutersBtn" type="button">
+            <i class="fa-solid fa-rotate"></i> Refresh Routers
+        </button>
+    </div>
+
+    <div class="info-box">
+        <i class="fa-solid fa-shield-halved"></i>
+        <strong>Secure Router-Agent Integration</strong><br>
+        Your MikroTik router communicates with Supabase directly.
+        Router API passwords and API ports are not required.
+    </div>
+
+    <div class="error-box" id="mikrotikError"></div>
+
+    <!-- ROUTER LIST -->
     <div class="panel">
-        <div class="panel-header"><h3><i class="fa-solid fa-server"></i> Router Configuration</h3><span class="status status-neutral">Configuration pending</span></div>
+        <div class="panel-header">
+            <h3><i class="fa-solid fa-server"></i> Registered Routers</h3>
+            <span class="status status-neutral" id="routerCount">Loading...</span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Router Name</th>
+                        <th>Model</th>
+                        <th>RouterOS Version</th>
+                        <th>Status</th>
+                        <th>Last Seen</th>
+                    </tr>
+                </thead>
+                <tbody id="routersTable">
+                    <tr>
+                        <td colspan="5" class="loading-row">
+                            Loading registered routers...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ROUTER SELECTION -->
+    <div class="panel">
+        <div class="panel-header">
+            <h3><i class="fa-solid fa-network-wired"></i> Selected Router</h3>
+        </div>
+
         <div class="panel-body">
-            <form id="routerForm">
+            <div class="form-group">
+                <label>Select Registered Router</label>
+                <select id="selectedRouter" style="width:100%;padding:12px;border:1px solid #dce3ed;border-radius:7px;">
+                    <option value="">Loading routers...</option>
+                </select>
+            </div>
+
+            <div class="router-status" id="selectedRouterStatus">
+                <span class="status-dot"></span>
+                <span>Select a router to manage it.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CREATE HOTSPOT USER -->
+    <div class="panel">
+        <div class="panel-header">
+            <h3><i class="fa-solid fa-user-plus"></i> Create Hotspot User</h3>
+        </div>
+
+        <div class="panel-body">
+            <form id="createHotspotUserForm">
                 <div class="form-grid">
-                    <div class="form-group"><label>Router Name</label><input type="text" value="Mampong WiFi Main Router" name="router_name" required></div>
-                    <div class="form-group"><label>Router Model</label><input type="text" value="MikroTik hEX S (RB760iGS)" readonly></div>
-                    <div class="form-group"><label>Router IP Address</label><input type="text" placeholder="Example: 192.168.88.1" name="router_ip" required></div>
-                    <div class="form-group"><label>RouterOS API Port</label><select name="api_port"><option value="8728">8728 - API</option><option value="8729">8729 - API-SSL</option></select></div>
-                    <div class="form-group"><label>Router API Username</label><input type="text" placeholder="Enter API username" name="api_username" autocomplete="off"></div>
-                    <div class="form-group"><label>Router API Password</label><input type="password" placeholder="Enter API password" name="api_password" autocomplete="new-password"></div>
-                    <div class="form-group full"><label>Router Location / Description</label><input type="text" placeholder="Main Mampong WiFi access point" name="router_description"></div>
+
+                    <div class="form-group">
+                        <label>Hotspot Username</label>
+                        <input
+                            type="text"
+                            id="createHotspotUsername"
+                            placeholder="Example: agenttest1"
+                            maxlength="64"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hotspot Password</label>
+                        <input
+                            type="password"
+                            id="createHotspotPassword"
+                            placeholder="Enter a secure password"
+                            maxlength="128"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Hotspot Profile</label>
+                        <input type="text" value="default" readonly>
+                        <p class="help">
+                            New users will be assigned to your existing MikroTik
+                            Hotspot profile named default.
+                        </p>
+                    </div>
+
                 </div>
-                <div class="info-box"><strong>Security notice:</strong> Router credentials must be sent directly to a protected backend endpoint and stored as server-side secrets. This page currently does not transmit or save them.</div>
-                <button type="button" class="btn" disabled style="opacity:.5"><i class="fa-solid fa-floppy-disk"></i> Save Router Configuration</button>
-                <button type="button" class="btn btn-light" disabled style="opacity:.5"><i class="fa-solid fa-plug"></i> Test Connection</button>
+
+                <button class="btn" type="submit">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Queue User Creation
+                </button>
             </form>
         </div>
     </div>
-    <div class="two-columns">
-        <div class="panel"><div class="panel-header"><h3>Router Connection Status</h3></div><div class="panel-body"><div class="router-status"><span class="status-dot"></span><strong>Waiting for router configuration</strong></div><p class="help">Router information will be displayed here after successful server-side connection.</p></div></div>
-        <div class="panel"><div class="panel-header"><h3>Router Information</h3></div><div class="panel-body"><p class="help">Router model: MikroTik hEX S</p><p class="help">RouterOS version: Not detected</p><p class="help">API connection: Not configured</p><p class="help">Hotspot service: Not verified</p></div></div>
+
+    <!-- USER MANAGEMENT -->
+    <div class="panel">
+        <div class="panel-header">
+            <h3><i class="fa-solid fa-users-gear"></i> Hotspot User Management</h3>
+        </div>
+
+        <div class="panel-body">
+            <div class="form-group">
+                <label>Hotspot Username</label>
+                <input
+                    type="text"
+                    id="manageHotspotUsername"
+                    placeholder="Enter the exact Hotspot username"
+                    maxlength="64"
+                >
+            </div>
+
+            <div class="toolbar">
+                <button class="btn btn-danger" id="disableHotspotUserBtn" type="button">
+                    <i class="fa-solid fa-user-slash"></i>
+                    Disable User
+                </button>
+
+                <button class="btn btn-light" id="disconnectHotspotUserBtn" type="button">
+                    <i class="fa-solid fa-plug-circle-xmark"></i>
+                    Disconnect Session
+                </button>
+            </div>
+
+            <p class="help">
+                Disabling prevents the account from being used.
+                Disconnecting terminates an active session without deleting the account.
+            </p>
+        </div>
     </div>
+
+    <!-- ROUTER SYNCHRONIZATION -->
+    <div class="panel">
+        <div class="panel-header">
+            <h3><i class="fa-solid fa-arrows-rotate"></i> Router Synchronization</h3>
+        </div>
+
+        <div class="panel-body">
+            <p class="help" style="margin-bottom:15px">
+                Request the router to report its system information,
+                resource usage and Hotspot statistics.
+            </p>
+
+            <button class="btn" id="syncRouterBtn" type="button">
+                <i class="fa-solid fa-rotate"></i>
+                Request Router Synchronization
+            </button>
+        </div>
+    </div>
+
+    <!-- COMMAND RESPONSE -->
+    <div class="panel">
+        <div class="panel-header">
+            <h3><i class="fa-solid fa-terminal"></i> Command Submission</h3>
+        </div>
+
+        <div class="panel-body">
+            <div id="mikrotikCommandMessage" class="info-box">
+                No commands submitted during this session.
+            </div>
+
+            <p class="help">
+                Queued commands are retrieved when your MikroTik agent next polls
+                Supabase. Execution results are returned by the router.
+            </p>
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <strong>Important:</strong> Queueing a command does not mean it has
+        already executed. The router must poll Supabase using the
+        <code>mampong-agent</code> script.
+    </div>
+
 </section>
 
 <!-- DEVICE SESSIONS -->
