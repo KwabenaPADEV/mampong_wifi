@@ -2,366 +2,1454 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="Purchase affordable internet packages with Asante Mampong WiFi.">
+<title>Buy Data | Asante Mampong WiFi</title>
 
-    <title>Buy Hotspot Subscription</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+:root {
+    --navy: #10243a;
+    --navy-light: #1d3852;
+    --green: #16a875;
+    --green-dark: #10885e;
+    --green-soft: #eaf8f1;
+    --text: #253342;
+    --muted: #82909e;
+    --border: #e8edf2;
+    --background: #f4f7fa;
+    --white: #ffffff;
+    --shadow: 0 15px 45px rgba(16,36,58,.07);
+}
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f4f7fb;
-            padding: 20px;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .subscription-container {
-            width: 100%;
-            max-width: 440px;
-            background: #fff;
-            padding: 30px;
-            border-radius: 14px;
-            box-shadow: 0 5px 25px rgba(0,0,0,.08);
-        }
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
 
-        .header {
-            text-align: center;
-            margin-bottom: 28px;
-        }
+button, input { font-family: inherit; }
+button { cursor: pointer; }
 
-        .header h2 {
-            color: #0b5ed7;
-            margin-bottom: 10px;
-        }
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 
-        .header p {
-            color: #777;
-            font-size: 14px;
-            line-height: 1.5;
-        }
+/* NAVIGATION */
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+.navbar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
 
-        .package {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 17px;
-            border: 2px solid #dce3ec;
-            border-radius: 9px;
-            margin-bottom: 13px;
-            cursor: pointer;
-            transition: .2s;
-        }
+.navbar-inner {
+    max-width: 1120px;
+    margin: auto;
+    padding: 17px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
 
-        .package:hover {
-            border-color: #0b5ed7;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
-        .package.selected {
-            border-color: #0b5ed7;
-            background: #f0f6ff;
-        }
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: var(--navy);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 18px;
+}
 
-        .package input {
-            margin-right: 10px;
-            accent-color: #0b5ed7;
-        }
+.brand-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -.4px;
+}
 
-        .package-details {
-            display: flex;
-            align-items: center;
-        }
+.brand-name span { color: var(--green); }
 
-        .package-name {
-            font-weight: bold;
-            color: #333;
-        }
+.brand-tagline {
+    margin-top: 3px;
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
 
-        .package-duration {
-            font-size: 12px;
-            color: #777;
-            margin-top: 5px;
-        }
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
 
-        .package-price {
-            font-weight: bold;
-            color: #0b5ed7;
-            font-size: 18px;
-        }
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 700;
+}
 
-        .payment-summary {
-            background: #f0f6ff;
-            padding: 17px;
-            border-radius: 8px;
-            margin: 22px 0;
-        }
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #20b879;
+    box-shadow: 0 0 0 4px #e7f7ef;
+}
 
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+.dashboard-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    transition: .2s;
+}
 
-        .summary-row span {
-            color: #555;
-        }
+.dashboard-link:hover {
+    border-color: var(--green);
+    color: var(--green-dark);
+}
 
-        .summary-row strong {
-            color: #0b5ed7;
-            font-size: 21px;
-        }
+/* MAIN */
 
-        .pay-button {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 7px;
-            background: #0b5ed7;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+.main-content {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 55px 25px 55px;
+    flex: 1;
+}
 
-        .pay-button:hover {
-            background: #094bb5;
-        }
+.intro {
+    text-align: center;
+    max-width: 590px;
+    margin: 0 auto 38px;
+}
 
-        .pay-button:disabled {
-            background: #8baedc;
-            cursor: not-allowed;
-        }
+.intro-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
 
-        .message {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 14px;
-            line-height: 1.5;
-        }
+.intro h1 {
+    margin-top: 17px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 36px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -1.4px;
+    color: var(--navy);
+}
 
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 22px;
-            color: #0b5ed7;
-            text-decoration: none;
-            font-size: 14px;
-        }
-    </style>
+.intro p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* PACKAGE SECTION */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.package-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: .25s ease;
+}
+
+.package-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.package-card.selected {
+    border: 2px solid var(--green);
+    box-shadow: 0 10px 30px rgba(22,168,117,.10);
+}
+
+.package-card.featured {
+    border-color: #bce8d4;
+}
+
+.recommended {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 8px 13px;
+    background: var(--green);
+    color: white;
+    border-radius: 0 0 0 11px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.package-top {
+    padding: 25px 24px 20px;
+}
+
+.package-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.package-name {
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+.package-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #edf3f8;
+    color: var(--navy);
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.featured .package-icon,
+.custom-card .package-icon {
+    background: var(--green-soft);
+    color: var(--green-dark);
+}
+
+.package-price {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-top: 24px;
+}
+
+.currency {
+    font-size: 16px;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.price {
+    font-family: 'Manrope', sans-serif;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: -2px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.price-caption {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.duration-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 13px;
+    background: #f5f8fa;
+    border-radius: 11px;
+}
+
+.duration-icon {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: white;
+    color: var(--green-dark);
+    border-radius: 10px;
+}
+
+.duration-info span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .7px;
+}
+
+.duration-info strong {
+    display: block;
+    margin-top: 4px;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.divider {
+    border-top: 1px solid var(--border);
+    margin: 0 24px;
+}
+
+.features {
+    list-style: none;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    flex: 1;
+}
+
+.features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #637181;
+    font-size: 11px;
+}
+
+.features i {
+    color: var(--green);
+    font-size: 12px;
+}
+
+.package-action {
+    padding: 0 24px 24px;
+}
+
+.buy-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: white;
+    border: 1px solid #dce4eb;
+    border-radius: 9px;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.buy-button:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+}
+
+.featured .buy-button,
+.custom-card .buy-button {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+}
+
+.featured .buy-button:hover,
+.custom-card .buy-button:hover {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+}
+
+.buy-button:focus-visible {
+    outline: 3px solid rgba(22,168,117,.25);
+    outline-offset: 3px;
+}
+
+/* CUSTOM PACKAGE */
+
+.custom-card {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    border-color: #dcebe3;
+}
+
+.custom-card .package-top {
+    padding-bottom: 23px;
+}
+
+.custom-description {
+    max-width: 590px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.custom-input-area {
+    margin-top: 21px;
+}
+
+.custom-input-area label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.amount-wrapper {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid #dce4eb;
+    border-radius: 10px;
+    background: white;
+    transition: .2s;
+}
+
+.amount-wrapper:focus-within {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(22,168,117,.10);
+}
+
+.amount-currency {
+    height: 49px;
+    padding: 0 16px;
+    display: grid;
+    place-items: center;
+    background: #f3f7f5;
+    border-right: 1px solid var(--border);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.amount-wrapper input {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    border: 0;
+    outline: none;
+    background: white;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.hint {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.error {
+    display: none;
+    margin-top: 8px;
+    color: #bd3d32;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.error.show { display: block; }
+
+.preview {
+    margin-top: 17px;
+    padding: 16px;
+    background: var(--green-soft);
+    border: 1px solid #d7eee2;
+    border-radius: 11px;
+}
+
+.preview-label {
+    color: var(--green-dark);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+.preview-duration {
+    margin-top: 6px;
+    color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.preview-note {
+    margin-top: 4px;
+    color: #648171;
+    font-size: 10px;
+}
+
+/* SELECTION */
+
+.selection-notice {
+    display: none;
+    margin-top: 20px;
+    padding: 16px 18px;
+    background: var(--green-soft);
+    border: 1px solid #d7eee2;
+    border-radius: 11px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.selection-notice.show { display: flex; }
+
+.selection-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.selection-info > i {
+    color: var(--green-dark);
+    font-size: 18px;
+}
+
+.selection-info strong {
+    display: block;
+    color: var(--navy);
+    font-size: 12px;
+}
+
+.selection-info span {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* CHECKOUT PLACEHOLDER */
+
+.checkout-message {
+    display: none;
+    margin-top: 15px;
+    padding: 14px 16px;
+    background: #fff8e9;
+    border: 1px solid #f0dfb7;
+    border-radius: 10px;
+    color: #85601e;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.checkout-message.show { display: block; }
+
+/* INFORMATION */
+
+.info-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 27px;
+    padding: 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.info-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #edf3f8;
+    color: var(--navy);
+}
+
+.info-content strong {
+    display: block;
+    color: var(--navy);
+    font-size: 11px;
+}
+
+.info-content p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* TRUST */
+
+.trust-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6d7b89;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.trust-item i { color: var(--green); }
+
+/* FOOTER */
+
+.footer {
+    padding: 23px 20px;
+    text-align: center;
+    background: white;
+    border-top: 1px solid var(--border);
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.footer strong { color: var(--navy); }
+
+.footer small {
+    display: block;
+    margin-top: 7px;
+    color: #a1acb7;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    .navbar-inner { padding: 14px 18px; }
+    .main-content { padding: 42px 18px; }
+    .intro h1 { font-size: 30px; }
+    .packages-grid { gap: 15px; }
+    .package-top { padding: 21px 19px 17px; }
+    .features { padding: 18px 19px; }
+    .package-action { padding: 0 19px 20px; }
+    .divider { margin: 0 19px; }
+    .price { font-size: 41px; }
+}
+
+@media(max-width: 480px) {
+    .brand-name { font-size: 12px; }
+    .brand-icon { width: 39px; height: 39px; }
+    .connection-status { display: none; }
+    .main-content { padding: 36px 15px; }
+    .intro h1 { font-size: 27px; }
+    .intro p { font-size: 12px; }
+    .packages-grid {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+        margin: auto;
+    }
+    .package-top { padding: 23px 22px 19px; }
+    .features { padding: 19px 22px; }
+    .package-action { padding: 0 22px 22px; }
+    .divider { margin: 0 22px; }
+    .custom-card { grid-column: auto; }
+    .trust-row { gap: 15px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
 </head>
 
 <body>
+<div class="page-wrapper">
 
-<div class="subscription-container">
+<header class="navbar">
+    <div class="navbar-inner">
 
-    <div class="header">
-        <h2>Buy Hotspot Subscription</h2>
-        <p>Select your preferred internet access package.</p>
-    </div>
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-wifi"></i>
+            </div>
 
-    <form id="subscriptionForm">
-
-        <div class="form-group">
-
-            <label class="package selected" id="package12Label">
-                <div class="package-details">
-                    <input
-                        type="radio"
-                        name="package"
-                        value="hotspot_12h"
-                        checked
-                    >
-
-                    <div>
-                        <div class="package-name">12-Hour Package</div>
-                        <div class="package-duration">
-                            Internet access for 12 hours
-                        </div>
-                    </div>
-                </div>
-
-                <div class="package-price">GH₵3.00</div>
-            </label>
-
-            <label class="package" id="package24Label">
-                <div class="package-details">
-                    <input
-                        type="radio"
-                        name="package"
-                        value="hotspot_24h"
-                    >
-
-                    <div>
-                        <div class="package-name">24-Hour Package</div>
-                        <div class="package-duration">
-                            Internet access for 24 hours
-                        </div>
-                    </div>
-                </div>
-
-                <div class="package-price">GH₵5.00</div>
-            </label>
-
-        </div>
-
-        <div class="payment-summary">
-            <div class="summary-row">
-                <span>Total Payment</span>
-                <strong id="displayAmount">GH₵3.00</strong>
+            <div>
+                <div class="brand-name">ASANTE MAMPONG <span>WiFi</span></div>
+                <div class="brand-tagline">Stay Connected. Stay Ahead.</div>
             </div>
         </div>
 
-        <button
-            type="submit"
-            class="pay-button"
-            id="payButton"
-        >
-            Continue to Payment
-        </button>
+        <div class="nav-actions">
+            <div class="connection-status">
+                <span class="status-dot"></span>
+                WiFi Packages
+            </div>
 
-        <div
-            class="message"
-            id="message"
-            role="status"
-            aria-live="polite"
-        ></div>
+            <a href="dashboard.html" class="dashboard-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                My Dashboard
+            </a>
+        </div>
 
-    </form>
+    </div>
+</header>
 
-    <a href="dashboard.html" class="back-link">
-        Back to Dashboard
-    </a>
+
+<main class="main-content">
+
+    <section class="intro">
+
+        <div class="intro-label">
+            <i class="fa-solid fa-bolt"></i>
+            EASY INTERNET ACCESS
+        </div>
+
+        <h1>Choose Your WiFi Plan</h1>
+
+        <p>
+            Stay connected with affordable internet packages.
+            Select the plan that works best for you and enjoy
+            a reliable connection with Asante Mampong WiFi.
+        </p>
+
+    </section>
+
+
+    <section>
+
+        <div class="section-heading">
+            <div>
+                <h2>Available Packages</h2>
+                <p>Select a package to continue.</p>
+            </div>
+        </div>
+
+
+        <div class="packages-grid">
+
+            <!-- 12-HOUR PACKAGE -->
+            <article class="package-card" data-plan="hotspot_12h">
+
+                <div class="package-top">
+
+                    <div class="package-topline">
+                        <span class="package-name">BASIC PACKAGE</span>
+
+                        <div class="package-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                    </div>
+
+                    <div class="package-price">
+                        <span class="currency">GH₵</span>
+                        <span class="price">3</span>
+                    </div>
+
+                    <p class="price-caption">Affordable everyday connectivity</p>
+
+                    <div class="duration-box">
+                        <div class="duration-icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+
+                        <div class="duration-info">
+                            <span>INTERNET ACCESS</span>
+                            <strong>12 Hours</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="divider"></div>
+
+                <ul class="features">
+                    <li><i class="fa-solid fa-circle-check"></i>12 hours of internet access</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Affordable connectivity</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Secure Paystack payment</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Digital payment receipt</li>
+                </ul>
+
+                <div class="package-action">
+                    <button type="button" class="buy-button" data-select="hotspot_12h">
+                        Choose Package
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- 24-HOUR PACKAGE -->
+            <article class="package-card featured" data-plan="hotspot_24h">
+
+                <div class="recommended">BEST VALUE</div>
+
+                <div class="package-top">
+
+                    <div class="package-topline">
+                        <span class="package-name">FULL-DAY PACKAGE</span>
+
+                        <div class="package-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="package-price">
+                        <span class="currency">GH₵</span>
+                        <span class="price">5</span>
+                    </div>
+
+                    <p class="price-caption">More time to stay connected</p>
+
+                    <div class="duration-box">
+                        <div class="duration-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+
+                        <div class="duration-info">
+                            <span>INTERNET ACCESS</span>
+                            <strong>24 Hours</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="divider"></div>
+
+                <ul class="features">
+                    <li><i class="fa-solid fa-circle-check"></i>24 hours of internet access</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Better value for money</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Secure Paystack payment</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Digital payment receipt</li>
+                </ul>
+
+                <div class="package-action">
+                    <button type="button" class="buy-button" data-select="hotspot_24h">
+                        Choose Package
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- CUSTOM PACKAGE -->
+            <article class="package-card custom-card" data-plan="amw_custom">
+
+                <div class="package-top">
+
+                    <div class="package-topline">
+                        <span class="package-name">CUSTOM PURCHASE</span>
+
+                        <div class="package-icon">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                    </div>
+
+                    <p class="custom-description">
+                        Choose your own spending amount. Your internet
+                        access duration will be calculated using the
+                        custom pricing schedule.
+                    </p>
+
+                    <div class="custom-input-area">
+
+                        <label for="customAmount">ENTER YOUR AMOUNT</label>
+
+                        <div class="amount-wrapper">
+                            <span class="amount-currency">GH₵</span>
+
+                            <input
+                                type="number"
+                                id="customAmount"
+                                min="3"
+                                max="1000000"
+                                step="1"
+                                value="3"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                placeholder="Enter amount"
+                                aria-describedby="customHint customError"
+                            >
+                        </div>
+
+                        <p class="hint" id="customHint">
+                            Minimum purchase: GH₵3. Whole Ghana cedi amounts only.
+                        </p>
+
+                        <p class="error" id="customError" role="alert"></p>
+
+                    </div>
+
+                    <div class="preview" aria-live="polite">
+                        <div class="preview-label">YOUR INTERNET ACCESS DURATION</div>
+                        <div class="preview-duration" id="customDuration">12 Hours</div>
+                        <div class="preview-note" id="customPreviewNote">
+                            GH₵3 gives you 12 hours of access.
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="divider"></div>
+
+                <ul class="features">
+                    <li><i class="fa-solid fa-circle-check"></i>Choose your spending amount</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Automatic duration preview</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Secure payment process</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Digital payment receipt</li>
+                </ul>
+
+                <div class="package-action">
+                    <button type="button" class="buy-button" id="customBuyButton">
+                        Choose Custom Amount
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- SELECTED PACKAGE -->
+        <div class="selection-notice" id="selectionNotice" aria-live="polite">
+
+            <div class="selection-info">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <div>
+                    <strong id="selectedTitle">Package selected</strong>
+                    <span id="selectedDescription"></span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="checkout-message" id="checkoutMessage" role="status">
+            Your package has been selected. Payment checkout has not yet been connected to this page.
+        </div>
+
+
+        <!-- INFORMATION -->
+        <div class="info-panel">
+
+            <div class="info-icon">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+
+            <div class="info-content">
+                <strong>Important package information</strong>
+
+                <p>
+                    Your access duration is measured continuously from
+                    the subscription start time. It does not pause when
+                    you disconnect from WiFi.
+                </p>
+
+                <p>
+                    If you purchase another package while an existing
+                    subscription is active, the new package should follow
+                    the renewal policy configured by the service.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- TRUST -->
+        <div class="trust-row">
+
+            <div class="trust-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Payments
+            </div>
+
+            <div class="trust-item">
+                <i class="fa-solid fa-bolt"></i>
+                Easy Activation
+            </div>
+
+            <div class="trust-item">
+                <i class="fa-solid fa-wifi"></i>
+                Reliable Connectivity
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <p>Powered by <strong>Asante Mampong WiFi</strong></p>
+
+    <small>
+        © <span id="year"></span> Asante Mampong WiFi. All rights reserved.
+    </small>
+</footer>
 
 </div>
 
+
 <script>
-    const SUPABASE_URL =
-        "https://rpbzpsxaozsqqfwjmlps.supabase.co";
+"use strict";
 
-    const SUPABASE_KEY =
-        "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
+/* =========================================
+   CONFIGURATION
+========================================= */
 
-    const sessionToken =
-        sessionStorage.getItem("lerynova_session");
+const CONFIG = {
+    minimumCustomAmount: 3,
+    maximumCustomAmount: 1000000
+};
 
-    const form = document.getElementById("subscriptionForm");
-    const displayAmount = document.getElementById("displayAmount");
-    const payButton = document.getElementById("payButton");
-    const message = document.getElementById("message");
 
-    const packages = {
-        hotspot_12h: {
-            amount: 3,
-            duration: 12
-        },
-        hotspot_24h: {
-            amount: 5,
-            duration: 24
-        }
+/* =========================================
+   STANDARD PACKAGES
+   IDs match the existing backend package IDs.
+========================================= */
+
+const PACKAGES = {
+    hotspot_12h: {
+        id: "hotspot_12h",
+        name: "12-Hour Package",
+        amount: 3,
+        durationHours: 12,
+        isCustom: false
+    },
+
+    hotspot_24h: {
+        id: "hotspot_24h",
+        name: "24-Hour Package",
+        amount: 5,
+        durationHours: 24,
+        isCustom: false
+    }
+};
+
+
+/* =========================================
+   CUSTOM PRICING SCHEDULE
+========================================= */
+
+function calculateCustomHours(amount) {
+
+    const pricing = {
+        3: 12,
+        4: 18,
+        5: 24,
+        6: 28,
+        7: 34,
+        8: 38,
+        9: 42,
+        10: 48
     };
 
-    if (!sessionToken) {
-        window.location.replace("index.html");
+    if (pricing[amount] !== undefined) {
+        return pricing[amount];
     }
 
-    function updatePackage() {
-        const selected = document.querySelector(
-            'input[name="package"]:checked'
-        );
-
-        if (!selected) return;
-
-        const packageInfo = packages[selected.value];
-
-        displayAmount.textContent =
-            "GH₵" + packageInfo.amount.toFixed(2);
-
-        document.getElementById("package12Label")
-            .classList.toggle(
-                "selected",
-                selected.value === "hotspot_12h"
-            );
-
-        document.getElementById("package24Label")
-            .classList.toggle(
-                "selected",
-                selected.value === "hotspot_24h"
-            );
+    if (amount > 10) {
+        return 48 + ((amount - 10) * 4);
     }
 
-    document.querySelectorAll(
-        'input[name="package"]'
-    ).forEach(input => {
-        input.addEventListener("change", updatePackage);
+    return null;
+}
+
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const cards = document.querySelectorAll(".package-card");
+const packageButtons = document.querySelectorAll("[data-select]");
+
+const customInput = document.getElementById("customAmount");
+const customDuration = document.getElementById("customDuration");
+const customPreviewNote = document.getElementById("customPreviewNote");
+const customError = document.getElementById("customError");
+const customBuyButton = document.getElementById("customBuyButton");
+
+const selectionNotice = document.getElementById("selectionNotice");
+const selectedTitle = document.getElementById("selectedTitle");
+const selectedDescription = document.getElementById("selectedDescription");
+const checkoutMessage = document.getElementById("checkoutMessage");
+
+let selectedPackage = null;
+
+
+/* =========================================
+   HELPERS
+========================================= */
+
+function money(amount) {
+    return Number(amount).toFixed(2);
+}
+
+function showError(message) {
+    customError.textContent = message;
+    customError.classList.add("show");
+}
+
+function clearError() {
+    customError.textContent = "";
+    customError.classList.remove("show");
+}
+
+function resetButtons() {
+
+    packageButtons.forEach(button => {
+        button.innerHTML =
+            'Choose Package <i class="fa-solid fa-arrow-right"></i>';
     });
 
-    form.addEventListener("submit", async function(e) {
-        e.preventDefault();
+    customBuyButton.innerHTML =
+        'Choose Custom Amount <i class="fa-solid fa-arrow-right"></i>';
+}
 
-        const selected = document.querySelector(
-            'input[name="package"]:checked'
+
+/* =========================================
+   CUSTOM AMOUNT VALIDATION
+========================================= */
+
+function validateCustomAmount() {
+
+    const raw = customInput.value.trim();
+
+    if (!raw) {
+        return {
+            valid: false,
+            message: "Please enter an amount."
+        };
+    }
+
+    const amount = Number(raw);
+
+    if (!Number.isSafeInteger(amount)) {
+        return {
+            valid: false,
+            message: "Please enter a whole Ghana cedi amount."
+        };
+    }
+
+    if (amount < CONFIG.minimumCustomAmount) {
+        return {
+            valid: false,
+            message: "The minimum purchase is GH₵3."
+        };
+    }
+
+    if (amount > CONFIG.maximumCustomAmount) {
+        return {
+            valid: false,
+            message: "The entered amount is too high."
+        };
+    }
+
+    const hours = calculateCustomHours(amount);
+
+    if (!Number.isSafeInteger(hours) || hours <= 0) {
+        return {
+            valid: false,
+            message: "Unable to calculate the selected duration."
+        };
+    }
+
+    return {
+        valid: true,
+        amount,
+        durationHours: hours
+    };
+}
+
+
+/* =========================================
+   LIVE CUSTOM PREVIEW
+========================================= */
+
+function updateCustomPreview() {
+
+    const result = validateCustomAmount();
+
+    if (!result.valid) {
+        customDuration.textContent = "--";
+        customPreviewNote.textContent =
+            "Enter a valid amount to see your duration.";
+
+        showError(result.message);
+        return;
+    }
+
+    clearError();
+
+    customDuration.textContent =
+        result.durationHours + " Hours";
+
+    customPreviewNote.textContent =
+        `GH₵${result.amount} gives you ${result.durationHours} hours of access.`;
+}
+
+
+/* =========================================
+   PACKAGE SELECTION
+========================================= */
+
+function selectPackage(pkg) {
+
+    if (!pkg) return;
+
+    selectedPackage = Object.freeze({
+        id: pkg.id,
+        name: pkg.name,
+        amount: pkg.amount,
+        durationHours: pkg.durationHours,
+        isCustom: pkg.isCustom
+    });
+
+    cards.forEach(card => {
+        card.classList.remove("selected");
+    });
+
+    const selectedCard = document.querySelector(
+        `[data-plan="${selectedPackage.id}"]`
+    );
+
+    if (selectedCard) {
+        selectedCard.classList.add("selected");
+    }
+
+    resetButtons();
+
+    if (selectedPackage.isCustom) {
+        customBuyButton.innerHTML =
+            'Selected <i class="fa-solid fa-check"></i>';
+    } else {
+        const button = document.querySelector(
+            `[data-select="${selectedPackage.id}"]`
         );
 
-        if (!selected) return;
-
-        payButton.disabled = true;
-        payButton.textContent = "Connecting to Paystack...";
-
-        message.style.color = "#555";
-        message.textContent = "Preparing your payment...";
-
-        try {
-            const response = await fetch(
-                `${SUPABASE_URL}/functions/v1/paystack-payment`,
-                {
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json",
-                        "apikey": SUPABASE_KEY,
-                        "Authorization": "Bearer " + sessionToken
-                    },
-
-                    body: JSON.stringify({
-                        action: "initialize",
-                        package_id: selected.value
-                    })
-                }
-            );
-
-            const result = await response.json();
-
-            if (!response.ok || !result.authorization_url) {
-                throw new Error(
-                    result.error || "Unable to initialize payment."
-                );
-            }
-
-            window.location.href = result.authorization_url;
-
-        } catch (error) {
-            message.style.color = "red";
-            message.textContent = error.message;
-
-            payButton.disabled = false;
-            payButton.textContent = "Continue to Payment";
+        if (button) {
+            button.innerHTML =
+                'Selected <i class="fa-solid fa-check"></i>';
         }
+    }
+
+    selectedTitle.textContent =
+        selectedPackage.name + " selected";
+
+    selectedDescription.textContent =
+        `GH₵${money(selectedPackage.amount)} · ${selectedPackage.durationHours} hours of access`;
+
+    selectionNotice.classList.add("show");
+
+    checkoutMessage.classList.add("show");
+
+    /*
+     * Checkout integration event.
+     * This is only a package selection event.
+     * It does not initialize or verify payment.
+     */
+
+    window.dispatchEvent(
+        new CustomEvent("amw:package-selected", {
+            detail: { ...selectedPackage }
+        })
+    );
+
+    selectionNotice.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+
+/* =========================================
+   STANDARD PACKAGE BUTTONS
+========================================= */
+
+packageButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const id = button.dataset.select;
+        const pkg = PACKAGES[id];
+
+        if (!pkg) {
+            return;
+        }
+
+        selectPackage({
+            ...pkg,
+            isCustom: false
+        });
+
     });
 
-    updatePackage();
-</script>
+});
 
+
+/* =========================================
+   CUSTOM AMOUNT INPUT
+========================================= */
+
+customInput.addEventListener("input", () => {
+
+    updateCustomPreview();
+
+    if (selectedPackage && selectedPackage.isCustom) {
+
+        selectedPackage = null;
+
+        cards.forEach(card => {
+            card.classList.remove("selected");
+        });
+
+        resetButtons();
+
+        selectionNotice.classList.remove("show");
+        checkoutMessage.classList.remove("show");
+    }
+
+});
+
+
+/* =========================================
+   CUSTOM PURCHASE
+========================================= */
+
+customBuyButton.addEventListener("click", () => {
+
+    const result = validateCustomAmount();
+
+    if (!result.valid) {
+        showError(result.message);
+        customInput.focus();
+        return;
+    }
+
+    clearError();
+
+    selectPackage({
+        id: "amw_custom",
+        name: "Custom WiFi Package",
+        amount: result.amount,
+        durationHours: result.durationHours,
+        isCustom: true
+    });
+
+});
+
+
+/* =========================================
+   CHECKOUT INTEGRATION
+========================================= */
+
+/*
+ * Listen for selected packages using:
+ *
+ * window.addEventListener("amw:package-selected", event => {
+ *     const purchase = event.detail;
+ *     console.log(purchase);
+ * });
+ *
+ * Standard package IDs:
+ * hotspot_12h
+ * hotspot_24h
+ *
+ * Custom package ID:
+ * amw_custom
+ *
+ * IMPORTANT:
+ * The payment initialization and server-side validation
+ * must be connected before this page can accept payment.
+ *
+ * Never activate a subscription based on this browser event.
+ * Your Supabase Edge Function must validate and verify payment.
+ */
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+updateCustomPreview();
+
+</script>
 </body>
 </html>
