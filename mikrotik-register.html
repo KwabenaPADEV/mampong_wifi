@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mampong WiFi | Register MikroTik Router</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f3f6fb;
+    padding: 35px 16px;
+    color: #172033;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.header {
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 18px 0 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5dce7;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 13px 17px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.primary {
+    background: #0067b8;
+    color: white;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.secondary {
+    background: #e8f1fb;
+    color: #0067b8;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    padding: 13px;
+    border-radius: 7px;
+    margin-top: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.token-box {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #f0c36d;
+    background: #fffbeb;
+    border-radius: 8px;
+}
+
+.token {
+    margin: 12px 0;
+    padding: 12px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    word-break: break-all;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.warning {
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.status {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.back {
+    color: #0067b8;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>MikroTik Router Registration</h1>
+        <p>
+            Register your Mampong WiFi hEX S router
+            securely with Supabase.
+        </p>
+    </div>
+
+    <div class="card">
+
+        <h2>Register Router</h2>
+
+        <form id="registerForm">
+
+            <label for="routerName">Router Name</label>
+
+            <input
+                type="text"
+                id="routerName"
+                value="Mampong WiFi hEX S"
+                maxlength="100"
+                required
+            >
+
+            <button
+                type="submit"
+                class="primary"
+                id="registerButton"
+            >
+                Register MikroTik Router
+            </button>
+
+        </form>
+
+        <div id="message" class="message"></div>
+
+        <div id="tokenBox" class="token-box">
+
+            <h3>Router Registered Successfully</h3>
+
+            <p class="warning">
+                IMPORTANT: This secret token is displayed only once.
+                Copy it and store it securely. Do not share it.
+            </p>
+
+            <div id="routerDetails"></div>
+
+            <div class="token" id="routerToken"></div>
+
+            <button
+                type="button"
+                class="secondary"
+                id="copyTokenButton"
+            >
+                Copy Router Token
+            </button>
+
+            <p class="status" id="copyStatus"></p>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h3>Connection information</h3>
+
+        <p style="color:#64748b;line-height:1.7;margin-top:10px">
+            Router model: MikroTik hEX S<br>
+            RouterOS: Version 7<br>
+            Communication: Secure HTTPS<br>
+            Authentication: Unique router token
+        </p>
+    </div>
+
+    <a href="admin-dashboard.html" class="back">
+        ← Return to Administrator Dashboard
+    </a>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+    "https://rpbzpsxaozsqqfwjmlps.supabase.co";
+
+const PUBLISHABLE_KEY =
+    "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
+
+const CONTROL_URL =
+    SUPABASE_URL + "/functions/v1/mikrotik-control";
+
+const TOKEN_KEY = "mampong_admin_token";
+
+const form = document.getElementById("registerForm");
+const button = document.getElementById("registerButton");
+const message = document.getElementById("message");
+const tokenBox = document.getElementById("tokenBox");
+
+let generatedToken = "";
+
+function redirectToLogin() {
+    sessionStorage.removeItem("mampong_admin_token");
+    sessionStorage.removeItem("mampong_admin");
+
+    window.location.href = "admin-login.html";
+}
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+function getAdminToken() {
+    return sessionStorage.getItem(TOKEN_KEY);
+}
+
+async function registerRouter(event) {
+    event.preventDefault();
+
+    const adminToken = getAdminToken();
+
+    if (!adminToken) {
+        showMessage(
+            "Administrator session not found. Please log in first.",
+            "error"
+        );
+        return;
+    }
+
+    const routerName =
+        document.getElementById("routerName").value.trim();
+
+    if (!routerName) {
+        showMessage("Enter a router name.", "error");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Registering...";
+    message.className = "message";
+    tokenBox.style.display = "none";
+
+    try {
+        const response = await fetch(CONTROL_URL, {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "apikey": PUBLISHABLE_KEY,
+                "Authorization": "Bearer " + adminToken
+            },
+
+            body: JSON.stringify({
+                action: "register_router",
+                router_name: routerName
+            })
+        });
+
+        const result = await response.json();
+
+        if (response.status === 401) {
+            redirectToLogin();
+            return;
+        }
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Router registration failed."
+            );
+        }
+
+        generatedToken = result.router_token;
+
+        document.getElementById("routerDetails").textContent =
+            "Router ID: " + result.router.id;
+
+        document.getElementById("routerToken").textContent =
+            generatedToken;
+
+        tokenBox.style.display = "block";
+
+        showMessage(
+            "Your MikroTik router has been registered successfully.",
+            "success"
+        );
+
+        button.textContent = "Router Registered";
+
+    } catch (error) {
+        showMessage(
+            error.message || "Unable to contact Supabase.",
+            "error"
+        );
+
+        button.disabled = false;
+        button.textContent = "Register MikroTik Router";
+    }
+}
+
+document.getElementById("copyTokenButton")
+.addEventListener("click", async function() {
+
+    if (!generatedToken) return;
+
+    try {
+        await navigator.clipboard.writeText(generatedToken);
+
+        document.getElementById("copyStatus").textContent =
+            "Token copied. Store it securely.";
+
+    } catch {
+        document.getElementById("copyStatus").textContent =
+            "Automatic copying failed. Select and copy the token manually.";
+    }
+});
+
+form.addEventListener("submit", registerRouter);
+</script>
+
+</body>
+</html>
