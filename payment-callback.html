@@ -2,215 +2,980 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d32">
+<meta name="robots" content="noindex, nofollow">
 
-    <meta name="robots" content="noindex, nofollow">
+<title>Payment Receipt | Mampong WiFi</title>
 
-    <title>Verifying Payment | Mampong WiFi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: #f3f6fb;
-            color: #172033;
-        }
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-        .container {
-            width: 100%;
-            max-width: 460px;
-            background: #ffffff;
-            padding: 35px 25px;
-            border-radius: 16px;
-            text-align: center;
-            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.08);
-        }
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
 
-        .icon {
-            width: 75px;
-            height: 75px;
-            margin: 0 auto 22px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 35px;
-            font-weight: bold;
-            background: #eaf2ff;
-            color: #0067b8;
-        }
+<style>
+:root {
+    --navy: #101d32;
+    --navy-light: #1c2c45;
+    --green: #159b65;
+    --green-dark: #087b4c;
+    --green-soft: #eaf7f0;
+    --text: #202a38;
+    --secondary: #727e8c;
+    --muted: #9ca6b2;
+    --border: #e9edf1;
+    --background: #f1f4f7;
+    --white: #ffffff;
+    --red: #dc2626;
+}
 
-        .spinner {
-            width: 38px;
-            height: 38px;
-            border: 4px solid #dce8f5;
-            border-top-color: #0067b8;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--background);
+    -webkit-font-smoothing: antialiased;
+}
 
-        h1 {
-            font-size: 23px;
-            margin-bottom: 12px;
-        }
+.page-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 18px;
+    position: relative;
+    overflow: hidden;
+}
 
-        p {
-            color: #667085;
-            font-size: 14px;
-            line-height: 1.7;
-            margin-bottom: 18px;
-        }
+.background-circle {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border: 65px solid rgba(16,29,50,0.035);
+    border-radius: 50%;
+    pointer-events: none;
+}
 
-        .details {
-            display: none;
-            margin-top: 22px;
-            padding: 18px;
-            border-radius: 10px;
-            background: #f6f8fc;
-            text-align: left;
-        }
+.circle-one {
+    top: -260px;
+    left: -220px;
+}
 
-        .detail-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 9px 0;
-            border-bottom: 1px solid #e6eaf0;
-            font-size: 13px;
-        }
+.circle-two {
+    bottom: -300px;
+    right: -230px;
+}
 
-        .detail-row:last-child {
-            border-bottom: none;
-        }
+.content-wrapper {
+    width: 100%;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+}
 
-        .detail-row span:first-child {
-            color: #667085;
-        }
+/* BRAND */
 
-        .detail-row span:last-child {
-            font-weight: bold;
-            text-align: right;
-            overflow-wrap: anywhere;
-        }
+.brand-header {
+    text-align: center;
+    margin-bottom: 27px;
+}
 
-        .success {
-            color: #15803d !important;
-        }
+.brand-symbol {
+    width: 57px;
+    height: 57px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--navy);
+    color: white;
+    border-radius: 17px;
+    box-shadow: 0 9px 22px rgba(16,29,50,0.16);
+}
 
-        .error {
-            color: #dc2626 !important;
-        }
+.brand-symbol i {
+    font-size: 25px;
+}
 
-        button {
-            width: 100%;
-            border: none;
-            border-radius: 8px;
-            padding: 14px;
-            margin-top: 18px;
-            background: #0067b8;
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+.brand-header h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: var(--navy);
+}
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+.brand-header h1 span {
+    color: var(--green);
+}
 
-        .hidden {
-            display: none !important;
-        }
+.brand-subtitle {
+    margin-top: 6px;
+    color: var(--secondary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
 
-        .footer {
-            margin-top: 25px;
-            font-size: 12px;
-            color: #98a2b3;
-        }
-    </style>
+/* RECEIPT */
+
+.receipt {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow:
+        0 3px 10px rgba(16,29,50,0.025),
+        0 20px 55px rgba(16,29,50,0.08);
+    position: relative;
+}
+
+.receipt-accent {
+    height: 5px;
+    background: linear-gradient(90deg, #087b4c, #20b77b);
+}
+
+/* LOADING */
+
+.verification-panel {
+    padding: 48px 28px;
+    text-align: center;
+}
+
+.loading-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf2ff;
+    color: #0067b8;
+}
+
+.spinner {
+    width: 37px;
+    height: 37px;
+    border: 4px solid #dce8f5;
+    border-top-color: #0067b8;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.verification-panel h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.verification-panel p {
+    margin-top: 10px;
+    color: var(--secondary);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* SUCCESS HEADER */
+
+.receipt-content {
+    display: none;
+}
+
+.receipt-header {
+    padding: 35px 30px 29px;
+    text-align: center;
+}
+
+.success-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin: 0 auto 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--green-soft);
+    border: 5px solid #f5fbf7;
+    color: var(--green);
+}
+
+.success-icon i {
+    font-size: 27px;
+}
+
+.receipt-header h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.8px;
+}
+
+.receipt-header p {
+    margin-top: 9px;
+    color: var(--secondary);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 16px;
+    padding: 8px 14px;
+    background: var(--green-soft);
+    border: 1px solid #d9eee2;
+    color: var(--green-dark);
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+/* AMOUNT */
+
+.amount-section {
+    padding: 23px 25px 25px;
+    background: #f8fafb;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.amount-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--secondary);
+    letter-spacing: 1.6px;
+}
+
+.amount-value {
+    display: block;
+    margin-top: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 37px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--navy);
+    overflow-wrap: anywhere;
+}
+
+.amount-caption {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--secondary);
+}
+
+/* DETAILS */
+
+.receipt-details {
+    padding: 28px 29px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 21px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.section-heading i {
+    color: var(--green);
+}
+
+.details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.detail-label {
+    color: var(--secondary);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.detail-value {
+    max-width: 65%;
+    text-align: right;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.detail-value.reference {
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: .2px;
+}
+
+/* DIVIDER */
+
+.dashed-divider {
+    margin: 26px 0;
+    border-top: 1px dashed #d9dfe6;
+}
+
+/* PAYMENT INFORMATION */
+
+.payment-section {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    background: #f8fafb;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.payment-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #eaf0f7;
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.payment-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.payment-information strong {
+    display: block;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.payment-information span {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    color: var(--secondary);
+}
+
+.payment-check {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* BARCODE */
+
+.barcode-section {
+    padding: 26px 25px 29px;
+    text-align: center;
+    background: #fcfdfd;
+    border-top: 1px dashed #d9dfe6;
+}
+
+.barcode-title {
+    font-size: 10px;
+    color: var(--secondary);
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.barcode-container {
+    width: 100%;
+    max-width: 275px;
+    margin: 17px auto 0;
+}
+
+.barcode {
+    display: block;
+    width: 100%;
+    height: 67px;
+}
+
+.barcode-number {
+    margin-top: 8px;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--navy);
+    overflow-wrap: anywhere;
+}
+
+.barcode-caption {
+    margin-top: 12px;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+/* CUSTOMER MESSAGE */
+
+.receipt-message {
+    margin-top: 19px;
+    padding: 14px 15px;
+    background: #f0f8f4;
+    border-radius: 11px;
+    text-align: center;
+}
+
+.receipt-message p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #426b56;
+}
+
+.receipt-message i {
+    margin-right: 5px;
+    color: var(--green);
+}
+
+/* BUTTONS */
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 19px;
+}
+
+.action-button {
+    flex: 1;
+    min-height: 48px;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    transition: .2s ease;
+}
+
+.print-button {
+    background: var(--navy);
+    color: white;
+}
+
+.print-button:hover {
+    background: var(--navy-light);
+    transform: translateY(-2px);
+}
+
+.home-button {
+    background: white;
+    color: var(--navy);
+    border: 1px solid #dce2e9;
+}
+
+.home-button:hover {
+    background: #f7f9fb;
+}
+
+/* ERROR */
+
+.error-panel {
+    padding: 43px 28px;
+    text-align: center;
+}
+
+.error-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fee2e2;
+    color: var(--red);
+    font-size: 27px;
+}
+
+.error-panel h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    color: var(--navy);
+}
+
+.error-panel p {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--secondary);
+}
+
+.error-button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--navy);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+.page-footer {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.security-note {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #647282;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.security-note i {
+    color: var(--green);
+}
+
+.footer-brand {
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--secondary);
+}
+
+.footer-brand strong {
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.copyright {
+    display: block;
+    margin-top: 6px;
+    color: #a2aab4;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 480px) {
+    .page-container {
+        padding: 30px 14px;
+    }
+
+    .content-wrapper {
+        max-width: 400px;
+    }
+
+    .receipt-header {
+        padding: 29px 22px 25px;
+    }
+
+    .receipt-details {
+        padding: 24px 22px;
+    }
+
+    .amount-value {
+        font-size: 32px;
+    }
+
+    .barcode-section {
+        padding: 23px 18px 25px;
+    }
+}
+
+@media(max-width: 350px) {
+    .detail-value {
+        font-size: 11px;
+    }
+
+    .receipt-details {
+        padding: 21px 17px;
+    }
+
+    .action-buttons {
+        gap: 7px;
+    }
+
+    .action-button {
+        font-size: 10px;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    .page-container {
+        min-height: auto;
+        padding: 0;
+        display: block;
+    }
+
+    .background-circle,
+    .page-footer,
+    .action-buttons {
+        display: none !important;
+    }
+
+    .content-wrapper {
+        max-width: 430px;
+        margin: 0 auto;
+    }
+
+    .brand-header {
+        margin-bottom: 18px;
+    }
+
+    .receipt {
+        box-shadow: none;
+        border: 1px solid #e5e5e5;
+    }
+
+    .receipt,
+    .receipt * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .receipt-message {
+        margin-top: 12px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <main class="container">
+<main class="page-container">
 
-        <div class="icon" id="statusIcon">
-            <div class="spinner"></div>
-        </div>
+    <div class="background-circle circle-one"></div>
+    <div class="background-circle circle-two"></div>
 
-        <h1 id="statusTitle">Verifying Your Payment</h1>
+    <div class="content-wrapper">
 
-        <p id="statusMessage">
-            Please wait while we securely confirm your payment with Paystack.
-            Do not close this page.
-        </p>
+        <!-- BRAND -->
 
-        <section class="details" id="paymentDetails">
-
-            <div class="detail-row">
-                <span>Package</span>
-                <span id="packageName">-</span>
+        <header class="brand-header">
+            <div class="brand-symbol">
+                <i class="fa-solid fa-wifi"></i>
             </div>
 
-            <div class="detail-row">
-                <span>Amount paid</span>
-                <span id="amountPaid">-</span>
+            <h1>ASANTE MAMPONG <span>WiFi</span></h1>
+
+            <p class="brand-subtitle">
+                Stay Connected. Stay Ahead.
+            </p>
+        </header>
+
+        <!-- RECEIPT CARD -->
+
+        <section class="receipt">
+
+            <div class="receipt-accent"></div>
+
+            <!-- VERIFYING -->
+
+            <div class="verification-panel" id="loadingPanel">
+
+                <div class="loading-icon">
+                    <div class="spinner"></div>
+                </div>
+
+                <h2>Verifying Your Payment</h2>
+
+                <p>
+                    Please wait while we securely confirm your
+                    transaction with Paystack. Do not close this page.
+                </p>
+
             </div>
 
-            <div class="detail-row">
-                <span>Duration</span>
-                <span id="duration">-</span>
+            <!-- ERROR -->
+
+            <div class="error-panel hidden" id="errorPanel">
+
+                <div class="error-icon">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                </div>
+
+                <h2 id="errorTitle">Verification Unsuccessful</h2>
+
+                <p id="errorMessage">
+                    We could not verify your payment at this time.
+                </p>
+
+                <button
+                    type="button"
+                    class="error-button"
+                    id="retryButton"
+                    onclick="verifyPayment()">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Retry Verification
+                </button>
+
             </div>
 
-            <div class="detail-row">
-                <span>Payment status</span>
-                <span id="paymentStatus">-</span>
-            </div>
+            <!-- SUCCESSFUL RECEIPT -->
 
-            <div class="detail-row">
-                <span>Expiry date</span>
-                <span id="expiryDate">-</span>
-            </div>
+            <div class="receipt-content" id="receiptContent">
 
-            <div class="detail-row">
-                <span>Reference</span>
-                <span id="paymentReference">-</span>
+                <div class="receipt-header">
+
+                    <div class="success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <h2>Payment Successful!</h2>
+
+                    <p>
+                        Thank you for choosing Asante Mampong WiFi.
+                        Your payment has been verified successfully.
+                    </p>
+
+                    <div class="status-pill">
+                        <i class="fa-solid fa-circle-check"></i>
+                        TRANSACTION COMPLETED
+                    </div>
+
+                </div>
+
+                <!-- AMOUNT -->
+
+                <div class="amount-section">
+
+                    <span class="amount-label">
+                        TOTAL AMOUNT PAID
+                    </span>
+
+                    <strong class="amount-value" id="amountPaid">
+                        GH₵0.00
+                    </strong>
+
+                    <p class="amount-caption">
+                        Payment received successfully
+                    </p>
+
+                </div>
+
+                <!-- TRANSACTION DETAILS -->
+
+                <div class="receipt-details">
+
+                    <h3 class="section-heading">
+                        <i class="fa-solid fa-receipt"></i>
+                        TRANSACTION DETAILS
+                    </h3>
+
+                    <div class="details-list">
+
+                        <div class="detail-row">
+                            <span class="detail-label">Receipt Reference</span>
+                            <strong class="detail-value reference" id="receiptReference">—</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span class="detail-label">WiFi Package</span>
+                            <strong class="detail-value" id="packageName">—</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span class="detail-label">Payment Reference</span>
+                            <strong class="detail-value reference" id="paymentReference">—</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span class="detail-label">Subscription Duration</span>
+                            <strong class="detail-value" id="duration">—</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span class="detail-label">Subscription Started</span>
+                            <strong class="detail-value" id="startDate">—</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span class="detail-label">Expiry Date</span>
+                            <strong class="detail-value" id="expiryDate">—</strong>
+                        </div>
+
+                        <div class="detail-row">
+                            <span class="detail-label">Payment Status</span>
+                            <strong class="detail-value success" id="paymentStatus">Successful</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="dashed-divider"></div>
+
+                    <!-- PAYMENT METHOD -->
+
+                    <div class="payment-section">
+
+                        <div class="payment-icon">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+
+                        <div class="payment-information">
+                            <strong>Secure Digital Payment</strong>
+                            <span>Processed securely through Paystack</span>
+                        </div>
+
+                        <div class="payment-check">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BARCODE -->
+
+                <div class="barcode-section">
+
+                    <p class="barcode-title">
+                        TRANSACTION IDENTIFICATION
+                    </p>
+
+                    <div class="barcode-container">
+
+                        <svg
+                            id="barcode"
+                            class="barcode"
+                            xmlns="http://www.w3.org/2000/svg">
+                        </svg>
+
+                        <div class="barcode-number" id="barcodeNumber">
+                            —
+                        </div>
+
+                    </div>
+
+                    <p class="barcode-caption">
+                        KEEP THIS RECEIPT FOR YOUR RECORDS
+                    </p>
+
+                </div>
+
             </div>
 
         </section>
 
-        <button
-            type="button"
-            id="retryButton"
-            class="hidden"
-            onclick="verifyPayment()"
-        >
-            Retry Verification
-        </button>
+        <!-- CUSTOMER MESSAGE -->
 
-        <div class="footer">
-            Mampong WiFi · Secure Payment Verification
+        <div class="receipt-message hidden" id="receiptMessage">
+
+            <p>
+                <i class="fa-solid fa-wifi"></i>
+                Thank you for connecting with us.
+                Enjoy your Mampong WiFi experience!
+            </p>
+
         </div>
 
-    </main>
+        <!-- ACTION BUTTONS -->
+
+        <div class="action-buttons hidden" id="actionButtons">
+
+            <button
+                type="button"
+                class="action-button print-button"
+                onclick="window.print()">
+
+                <i class="fa-solid fa-print"></i>
+                Print / Save PDF
+
+            </button>
+
+            <button
+                type="button"
+                class="action-button home-button"
+                onclick="window.location.href='login.html'">
+
+                <i class="fa-solid fa-house"></i>
+                WiFi Login
+
+            </button>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            <div class="security-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Transaction Verification
+            </div>
+
+            <p class="footer-brand">
+                Powered by <strong>Asante Mampong WiFi</strong>
+            </p>
+
+            <span class="copyright">
+                © <span id="year"></span>
+                Asante Mampong WiFi. All rights reserved.
+            </span>
+
+        </footer>
+
+    </div>
+
+</main>
 
 <script>
 "use strict";
@@ -226,7 +991,7 @@ const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
 
 // =====================================================
-// 2. GET PAYSTACK PAYMENT REFERENCE
+// 2. GET PAYSTACK REFERENCE
 // =====================================================
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -240,52 +1005,44 @@ const paymentReference =
 // 3. PAGE ELEMENTS
 // =====================================================
 
-const statusIcon = document.getElementById("statusIcon");
-const statusTitle = document.getElementById("statusTitle");
-const statusMessage = document.getElementById("statusMessage");
+const loadingPanel = document.getElementById("loadingPanel");
+const errorPanel = document.getElementById("errorPanel");
+const receiptContent = document.getElementById("receiptContent");
 
-const paymentDetails = document.getElementById("paymentDetails");
+const receiptMessage = document.getElementById("receiptMessage");
+const actionButtons = document.getElementById("actionButtons");
+
 const retryButton = document.getElementById("retryButton");
 
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
 // =====================================================
-// 4. DISPLAY HELPERS
+// 4. PACKAGE INFORMATION
 // =====================================================
 
-function showLoading() {
-    statusIcon.innerHTML = '<div class="spinner"></div>';
+const PACKAGE_NAMES = {
+    hotspot_12h: "12 Hours Hotspot Access",
+    hotspot_24h: "24 Hours Hotspot Access"
+};
 
-    statusTitle.textContent = "Verifying Your Payment";
-
-    statusMessage.textContent =
-        "Please wait while we securely confirm your payment with Paystack.";
-
-    statusMessage.className = "";
-
-    retryButton.classList.add("hidden");
-    paymentDetails.style.display = "none";
+function getPackageName(packageId) {
+    return PACKAGE_NAMES[packageId] || packageId || "WiFi Subscription";
 }
 
-function showError(message) {
-    statusIcon.textContent = "!";
-    statusIcon.style.background = "#fee2e2";
-    statusIcon.style.color = "#dc2626";
-
-    statusTitle.textContent = "Payment Verification Failed";
-
-    statusMessage.textContent = message;
-    statusMessage.className = "error";
-
-    retryButton.classList.remove("hidden");
-    retryButton.disabled = false;
-    retryButton.textContent = "Retry Verification";
-}
+// =====================================================
+// 5. FORMATTING HELPERS
+// =====================================================
 
 function formatDate(value) {
-    if (!value) return "-";
+
+    if (!value) return "Not available";
 
     const date = new Date(value);
 
-    if (Number.isNaN(date.getTime())) return "-";
+    if (Number.isNaN(date.getTime())) {
+        return "Not available";
+    }
 
     return date.toLocaleString("en-GH", {
         dateStyle: "medium",
@@ -293,74 +1050,190 @@ function formatDate(value) {
     });
 }
 
+function formatAmount(amount, currency) {
+
+    const numericAmount = Number(amount);
+
+    if (!Number.isFinite(numericAmount)) {
+        return "Amount unavailable";
+    }
+
+    const actualCurrency = currency || "GHS";
+
+    try {
+        return new Intl.NumberFormat("en-GH", {
+            style: "currency",
+            currency: actualCurrency
+        }).format(numericAmount);
+
+    } catch (error) {
+        return "GH₵ " + numericAmount.toFixed(2);
+    }
+}
+
 // =====================================================
-// 5. DISPLAY SUCCESSFUL PAYMENT
+// 6. PAGE STATES
+// =====================================================
+
+function showLoading() {
+
+    loadingPanel.classList.remove("hidden");
+    errorPanel.classList.add("hidden");
+    receiptContent.style.display = "none";
+
+    receiptMessage.classList.add("hidden");
+    actionButtons.classList.add("hidden");
+}
+
+function showError(message) {
+
+    loadingPanel.classList.add("hidden");
+    errorPanel.classList.remove("hidden");
+    receiptContent.style.display = "none";
+
+    receiptMessage.classList.add("hidden");
+    actionButtons.classList.add("hidden");
+
+    document.getElementById("errorMessage").textContent =
+        message;
+
+    retryButton.disabled = false;
+    retryButton.innerHTML =
+        '<i class="fa-solid fa-rotate-right"></i> Retry Verification';
+}
+
+// =====================================================
+// 7. GENERATE BARCODE
+// =====================================================
+
+function generateBarcode(reference) {
+
+    const barcode = document.getElementById("barcode");
+
+    document.getElementById("barcodeNumber").textContent =
+        reference;
+
+    if (typeof JsBarcode !== "undefined") {
+
+        try {
+
+            JsBarcode(barcode, reference, {
+                format: "CODE128",
+                lineColor: "#101d32",
+                width: 1.7,
+                height: 65,
+                displayValue: false,
+                margin: 3,
+                background: "#ffffff"
+            });
+
+        } catch (error) {
+
+            console.error("Barcode generation error:", error);
+
+            barcode.innerHTML = "";
+        }
+
+    } else {
+
+        barcode.innerHTML = "";
+    }
+}
+
+// =====================================================
+// 8. DISPLAY VERIFIED RECEIPT
 // =====================================================
 
 function showSuccess(result) {
+
     const payment = result.payment;
     const subscription = result.subscription;
 
-    statusIcon.textContent = "✓";
-    statusIcon.style.background = "#dcfce7";
-    statusIcon.style.color = "#15803d";
+    if (!payment || !subscription) {
+        throw new Error("The payment response is incomplete.");
+    }
 
-    statusTitle.textContent = "Payment Successful!";
-
-    statusMessage.textContent =
-        "Your payment has been verified and your Wi-Fi subscription has been activated.";
-
-    statusMessage.className = "success";
-
-    document.getElementById("packageName").textContent =
-        subscription.package_id === "hotspot_12h"
-            ? "12 Hours Hotspot Access"
-            : subscription.package_id === "hotspot_24h"
-                ? "24 Hours Hotspot Access"
-                : subscription.package_id;
+    // Amount
 
     document.getElementById("amountPaid").textContent =
-        "GH₵ " + Number(payment.amount).toFixed(2);
+        formatAmount(payment.amount, payment.currency);
 
-    document.getElementById("duration").textContent =
-        subscription.duration_hours + " Hours";
+    // Receipt and payment references
 
-    document.getElementById("paymentStatus").textContent =
-        "Successful";
-
-    document.getElementById("paymentStatus").className =
-        "success";
-
-    document.getElementById("expiryDate").textContent =
-        formatDate(subscription.expires_at);
+    document.getElementById("receiptReference").textContent =
+        payment.reference;
 
     document.getElementById("paymentReference").textContent =
         payment.reference;
 
-    paymentDetails.style.display = "block";
+    // Package
 
-    retryButton.classList.add("hidden");
+    document.getElementById("packageName").textContent =
+        getPackageName(subscription.package_id);
+
+    // Duration
+
+    document.getElementById("duration").textContent =
+        subscription.duration_hours + " Hours";
+
+    // Subscription dates
+
+    document.getElementById("startDate").textContent =
+        formatDate(subscription.starts_at);
+
+    document.getElementById("expiryDate").textContent =
+        formatDate(subscription.expires_at);
+
+    // Payment status
+
+    document.getElementById("paymentStatus").textContent =
+        "Successful";
+
+    // Barcode
+
+    generateBarcode(payment.reference);
+
+    // Show receipt
+
+    loadingPanel.classList.add("hidden");
+    errorPanel.classList.add("hidden");
+
+    receiptContent.style.display = "block";
+
+    receiptMessage.classList.remove("hidden");
+    actionButtons.classList.remove("hidden");
 }
 
 // =====================================================
-// 6. VERIFY PAYMENT WITH SUPABASE
+// 9. VERIFY PAYMENT WITH SUPABASE
 // =====================================================
 
+let verificationInProgress = false;
+
 async function verifyPayment() {
+
+    if (verificationInProgress) return;
+
     if (!paymentReference) {
+
         showError(
-            "No payment reference was received. Please return to the hotspot portal and contact support if you have already paid."
+            "No payment reference was received. Please return to the WiFi portal. If you have already paid, contact support."
         );
 
         retryButton.classList.add("hidden");
         return;
     }
 
+    verificationInProgress = true;
+
     showLoading();
 
     retryButton.disabled = true;
 
+    retryButton.textContent = "Verifying...";
+
     try {
+
         const response = await fetch(
             SUPABASE_FUNCTION_URL,
             {
@@ -378,9 +1251,19 @@ async function verifyPayment() {
             }
         );
 
-        const result = await response.json();
+        let result;
+
+        try {
+            result = await response.json();
+
+        } catch (error) {
+            throw new Error(
+                "The payment server returned an invalid response. Please retry."
+            );
+        }
 
         if (!response.ok || !result.success) {
+
             throw new Error(
                 result.error ||
                 "We could not verify your payment. Please try again."
@@ -393,6 +1276,7 @@ async function verifyPayment() {
             result.payment.status !== "successful" ||
             result.subscription.status !== "active"
         ) {
+
             throw new Error(
                 "Payment confirmation is incomplete. Please retry verification."
             );
@@ -401,17 +1285,22 @@ async function verifyPayment() {
         showSuccess(result);
 
     } catch (error) {
+
         console.error("Payment verification error:", error);
 
         showError(
             error.message ||
-            "Unable to verify your payment. Please check your internet connection and retry."
+            "Unable to verify your payment. Please check your connection and retry."
         );
+
+    } finally {
+
+        verificationInProgress = false;
     }
 }
 
 // =====================================================
-// 7. START VERIFICATION AUTOMATICALLY
+// 10. START AUTOMATIC VERIFICATION
 // =====================================================
 
 verifyPayment();
@@ -420,4 +1309,3 @@ verifyPayment();
 
 </body>
 </html>
-
