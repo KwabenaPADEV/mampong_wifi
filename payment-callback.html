@@ -49,7 +49,8 @@ body{
 }
 .background-circle{
     position:fixed;
-    width:450px;height:450px;
+    width:450px;
+    height:450px;
     border:65px solid rgba(16,29,50,.035);
     border-radius:50%;
     pointer-events:none
@@ -80,7 +81,6 @@ body{
     position:relative
 }
 .receipt-accent{height:5px;background:linear-gradient(90deg,#087b4c,#20b77b)}
-.hidden{display:none!important}
 .verification-panel,.error-panel{padding:48px 28px;text-align:center}
 .loading-icon{
     width:76px;height:76px;border-radius:50%;margin:0 auto 22px;
@@ -98,9 +98,9 @@ body{
     color:var(--navy);font-weight:800
 }
 .verification-panel p,.error-panel p{
-    margin-top:10px;color:var(--secondary);
-    font-size:13px;line-height:1.8
+    margin-top:10px;color:var(--secondary);font-size:13px;line-height:1.8
 }
+.hidden{display:none!important}
 .receipt-content{display:none}
 .receipt-header{padding:35px 30px 29px;text-align:center}
 .success-icon{
@@ -113,9 +113,7 @@ body{
     font-family:'Manrope',sans-serif;font-size:25px;
     font-weight:800;color:var(--navy);letter-spacing:-.8px
 }
-.receipt-header p{
-    margin-top:9px;color:var(--secondary);font-size:13px;line-height:1.7
-}
+.receipt-header p{margin-top:9px;color:var(--secondary);font-size:13px;line-height:1.7}
 .status-pill{
     display:inline-flex;align-items:center;gap:7px;margin-top:16px;
     padding:8px 14px;background:var(--green-soft);
@@ -154,8 +152,9 @@ body{
     background:#f8fafb;border:1px solid var(--border);border-radius:12px
 }
 .payment-icon{
-    width:43px;height:43px;display:flex;align-items:center;justify-content:center;
-    flex-shrink:0;border-radius:11px;background:#eaf0f7;color:var(--navy);font-size:17px
+    width:43px;height:43px;display:flex;align-items:center;
+    justify-content:center;flex-shrink:0;border-radius:11px;
+    background:#eaf0f7;color:var(--navy);font-size:17px
 }
 .payment-information{flex:1;min-width:0}
 .payment-information strong{display:block;color:var(--navy);font-size:12px;font-weight:800}
@@ -185,10 +184,9 @@ body{
 .receipt-message i{margin-right:5px;color:var(--green)}
 .action-buttons{display:flex;gap:10px;margin-top:19px}
 .action-button{
-    flex:1;min-height:48px;border:none;border-radius:11px;
-    cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;
-    font-weight:800;display:flex;justify-content:center;align-items:center;
-    gap:9px;transition:.2s ease
+    flex:1;min-height:48px;border:none;border-radius:11px;cursor:pointer;
+    font-family:'DM Sans',sans-serif;font-size:12px;font-weight:800;
+    display:flex;justify-content:center;align-items:center;gap:9px;transition:.2s ease
 }
 .print-button{background:var(--navy);color:white}
 .print-button:hover{background:var(--navy-light);transform:translateY(-2px)}
@@ -200,14 +198,14 @@ body{
     background:#fee2e2;color:var(--red);font-size:27px
 }
 .error-button{
-    width:100%;margin-top:22px;padding:14px;border:none;
-    border-radius:10px;background:var(--navy);color:white;
-    font-size:13px;font-weight:800;cursor:pointer
+    width:100%;margin-top:22px;padding:14px;border:none;border-radius:10px;
+    background:var(--navy);color:white;font-size:13px;font-weight:800;cursor:pointer
 }
+.error-button:disabled{opacity:.65;cursor:not-allowed}
 .page-footer{text-align:center;margin-top:25px}
 .security-note{
-    display:inline-flex;align-items:center;justify-content:center;
-    gap:8px;color:#647282;font-size:10px;font-weight:600
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    color:#647282;font-size:10px;font-weight:600
 }
 .security-note i{color:var(--green)}
 .footer-brand{margin-top:14px;font-size:11px;color:var(--secondary)}
@@ -250,9 +248,7 @@ body{
     <div class="content-wrapper">
 
         <header class="brand-header">
-            <div class="brand-symbol">
-                <i class="fa-solid fa-wifi"></i>
-            </div>
+            <div class="brand-symbol"><i class="fa-solid fa-wifi"></i></div>
             <h1>ASANTE MAMPONG <span>WiFi</span></h1>
             <p class="brand-subtitle">Stay Connected. Stay Ahead.</p>
         </header>
@@ -261,45 +257,28 @@ body{
             <div class="receipt-accent"></div>
 
             <div class="verification-panel" id="loadingPanel">
-                <div class="loading-icon">
-                    <div class="spinner"></div>
-                </div>
+                <div class="loading-icon"><div class="spinner"></div></div>
                 <h2>Verifying Your Payment</h2>
-                <p>
-                    Please wait while we securely confirm your transaction
-                    with Paystack. Do not close this page.
-                </p>
+                <p>Please wait while we securely confirm your transaction with Paystack. Do not close this page.</p>
             </div>
 
             <div class="error-panel hidden" id="errorPanel">
-                <div class="error-icon">
-                    <i class="fa-solid fa-circle-exclamation"></i>
-                </div>
+                <div class="error-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
                 <h2 id="errorTitle">Verification Unsuccessful</h2>
-                <p id="errorMessage">
-                    We could not verify your payment at this time.
-                </p>
-                <button type="button" class="error-button" id="retryButton"
-                    onclick="verifyPayment()">
-                    <i class="fa-solid fa-rotate-right"></i>
-                    Retry Verification
+                <p id="errorMessage">We could not verify your payment at this time.</p>
+                <button type="button" class="error-button" id="retryButton" onclick="verifyPayment()">
+                    <i class="fa-solid fa-rotate-right"></i> Retry Verification
                 </button>
             </div>
 
             <div class="receipt-content" id="receiptContent">
 
                 <div class="receipt-header">
-                    <div class="success-icon">
-                        <i class="fa-solid fa-check"></i>
-                    </div>
+                    <div class="success-icon"><i class="fa-solid fa-check"></i></div>
                     <h2>Payment Successful!</h2>
-                    <p>
-                        Thank you for choosing Asante Mampong WiFi.
-                        Your payment has been verified successfully.
-                    </p>
+                    <p>Thank you for choosing Asante Mampong WiFi. Your payment has been verified successfully.</p>
                     <div class="status-pill">
-                        <i class="fa-solid fa-circle-check"></i>
-                        TRANSACTION COMPLETED
+                        <i class="fa-solid fa-circle-check"></i> TRANSACTION COMPLETED
                     </div>
                 </div>
 
@@ -311,8 +290,7 @@ body{
 
                 <div class="receipt-details">
                     <h3 class="section-heading">
-                        <i class="fa-solid fa-receipt"></i>
-                        TRANSACTION DETAILS
+                        <i class="fa-solid fa-receipt"></i> TRANSACTION DETAILS
                     </h3>
 
                     <div class="details-list">
@@ -347,6 +325,11 @@ body{
                         </div>
 
                         <div class="detail-row">
+                            <span class="detail-label">Subscription Status</span>
+                            <strong class="detail-value success" id="subscriptionStatus">—</strong>
+                        </div>
+
+                        <div class="detail-row">
                             <span class="detail-label">Payment Status</span>
                             <strong class="detail-value success" id="paymentStatus">Successful</strong>
                         </div>
@@ -355,66 +338,45 @@ body{
                     <div class="dashed-divider"></div>
 
                     <div class="payment-section">
-                        <div class="payment-icon">
-                            <i class="fa-solid fa-wallet"></i>
-                        </div>
+                        <div class="payment-icon"><i class="fa-solid fa-wallet"></i></div>
                         <div class="payment-information">
                             <strong>Secure Digital Payment</strong>
                             <span>Processed securely through Paystack</span>
                         </div>
-                        <div class="payment-check">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
+                        <div class="payment-check"><i class="fa-solid fa-check"></i></div>
                     </div>
                 </div>
 
                 <div class="barcode-section">
                     <p class="barcode-title">TRANSACTION IDENTIFICATION</p>
                     <div class="barcode-container">
-                        <svg id="barcode" class="barcode"
-                            xmlns="http://www.w3.org/2000/svg"></svg>
+                        <svg id="barcode" class="barcode" xmlns="http://www.w3.org/2000/svg"></svg>
                         <div class="barcode-number" id="barcodeNumber">—</div>
                     </div>
                     <p class="barcode-caption">KEEP THIS RECEIPT FOR YOUR RECORDS</p>
                 </div>
-
             </div>
         </section>
 
         <div class="receipt-message hidden" id="receiptMessage">
-            <p>
-                <i class="fa-solid fa-wifi"></i>
-                Thank you for connecting with us.
-                Enjoy your Mampong WiFi experience!
-            </p>
+            <p><i class="fa-solid fa-wifi"></i> Thank you for connecting with us. Enjoy your Mampong WiFi experience!</p>
         </div>
 
         <div class="action-buttons hidden" id="actionButtons">
-            <button type="button" class="action-button print-button"
-                onclick="window.print()">
-                <i class="fa-solid fa-print"></i>
-                Print / Save PDF
+            <button type="button" class="action-button print-button" onclick="window.print()">
+                <i class="fa-solid fa-print"></i> Print / Save PDF
             </button>
-
-            <button type="button" class="action-button home-button"
-                onclick="window.location.href='dashboard.html'">
-                <i class="fa-solid fa-house"></i>
-                WiFi Home
+            <button type="button" class="action-button home-button" onclick="window.location.href='dashboard.html'">
+                <i class="fa-solid fa-house"></i> WiFi Home
             </button>
         </div>
 
         <footer class="page-footer">
             <div class="security-note">
-                <i class="fa-solid fa-shield-halved"></i>
-                Secure Transaction Verification
+                <i class="fa-solid fa-shield-halved"></i> Secure Transaction Verification
             </div>
-            <p class="footer-brand">
-                Powered by <strong>Asante Mampong WiFi</strong>
-            </p>
-            <span class="copyright">
-                © <span id="year"></span>
-                Asante Mampong WiFi. All rights reserved.
-            </span>
+            <p class="footer-brand">Powered by <strong>Asante Mampong WiFi</strong></p>
+            <span class="copyright">© <span id="year"></span> Asante Mampong WiFi. All rights reserved.</span>
         </footer>
 
     </div>
@@ -434,7 +396,7 @@ const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
 
 // =====================================================
-// 2. GET PAYMENT REFERENCE
+// 2. GET PAYMENT REFERENCE FROM PAYSTACK CALLBACK
 // =====================================================
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -455,11 +417,10 @@ const receiptMessage = document.getElementById("receiptMessage");
 const actionButtons = document.getElementById("actionButtons");
 const retryButton = document.getElementById("retryButton");
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 
 // =====================================================
-// 4. PACKAGE NAME FALLBACKS
+// 4. PACKAGE NAMES
 // =====================================================
 
 const PACKAGE_NAMES = {
@@ -468,14 +429,24 @@ const PACKAGE_NAMES = {
     custom_data: "Custom Data Purchase"
 };
 
-function getPackageName(packageId) {
-    return PACKAGE_NAMES[packageId] ||
-        packageId ||
-        "WiFi Subscription";
+function getPackageName(packageId, suppliedName) {
+    if (suppliedName && String(suppliedName).trim()) {
+        return String(suppliedName).trim();
+    }
+
+    if (packageId && PACKAGE_NAMES[packageId]) {
+        return PACKAGE_NAMES[packageId];
+    }
+
+    if (packageId === "custom_data") {
+        return "Custom Data Purchase";
+    }
+
+    return packageId || "WiFi Subscription";
 }
 
 // =====================================================
-// 5. FORMAT HELPERS
+// 5. FORMATTING HELPERS
 // =====================================================
 
 function formatDate(value) {
@@ -493,37 +464,55 @@ function formatDate(value) {
     });
 }
 
-function formatAmount(amount, currency = "GHS") {
+function formatAmount(amount, currency) {
     const numericAmount = Number(amount);
 
     if (!Number.isFinite(numericAmount)) {
         return "Amount unavailable";
     }
 
+    const actualCurrency = currency || "GHS";
+
     try {
         return new Intl.NumberFormat("en-GH", {
             style: "currency",
-            currency: currency || "GHS"
+            currency: actualCurrency
         }).format(numericAmount);
-    } catch {
-        return "GH₵" + numericAmount.toFixed(2);
+    } catch (error) {
+        return "GH₵ " + numericAmount.toFixed(2);
     }
 }
 
 function formatDuration(hours) {
-    const value = Number(hours);
+    const totalHours = Number(hours);
 
-    if (!Number.isFinite(value) || value <= 0) {
+    if (!Number.isFinite(totalHours) || totalHours <= 0) {
         return "Not available";
     }
 
-    if (value % 24 === 0) {
-        const days = value / 24;
-        return value + " hours (" + days +
-            (days === 1 ? " day)" : " days)");
+    const wholeDays = Math.floor(totalHours / 24);
+    const remainingHours = totalHours % 24;
+
+    if (wholeDays === 0) {
+        return totalHours + (totalHours === 1 ? " Hour" : " Hours");
     }
 
-    return value + (value === 1 ? " hour" : " hours");
+    if (remainingHours === 0) {
+        return wholeDays + (wholeDays === 1 ? " Day" : " Days") +
+            " (" + totalHours + " Hours)";
+    }
+
+    return wholeDays + (wholeDays === 1 ? " Day" : " Days") +
+        " " + remainingHours + (remainingHours === 1 ? " Hour" : " Hours") +
+        " (" + totalHours + " Hours)";
+}
+
+function safeText(value, fallback) {
+    if (value === null || value === undefined || value === "") {
+        return fallback || "Not available";
+    }
+
+    return String(value);
 }
 
 // =====================================================
@@ -545,7 +534,8 @@ function showError(message) {
     receiptMessage.classList.add("hidden");
     actionButtons.classList.add("hidden");
 
-    document.getElementById("errorMessage").textContent = message;
+    document.getElementById("errorMessage").textContent =
+        message || "We could not verify your payment. Please try again.";
 
     retryButton.disabled = false;
     retryButton.innerHTML =
@@ -587,54 +577,67 @@ function generateBarcode(reference) {
 // =====================================================
 
 function showSuccess(result) {
-    const payment = result.payment;
-    const subscription = result.subscription;
+    const payment = result.payment || {};
+    const subscription = result.subscription || {};
 
-    if (!payment || !subscription) {
-        throw new Error(
-            "The payment verification response is incomplete."
-        );
+    // The payment must have been verified as successful.
+    if (payment.status !== "successful") {
+        throw new Error("The payment has not been confirmed as successful.");
     }
 
-    // Use the amount returned by the verified payment response.
-    document.getElementById("amountPaid").textContent =
-        formatAmount(payment.amount, payment.currency);
-
-    // Transaction references.
+    // Use the payment reference returned by the backend.
     const reference =
         payment.reference ||
-        paymentReference;
+        paymentReference ||
+        "Not available";
 
-    document.getElementById("receiptReference").textContent =
-        reference;
+    // Amount: use the GHS amount supplied by the backend.
+    const amount =
+        payment.amount_ghs !== undefined && payment.amount_ghs !== null
+            ? payment.amount_ghs
+            : payment.amount;
 
-    document.getElementById("paymentReference").textContent =
-        reference;
+    document.getElementById("amountPaid").textContent =
+        formatAmount(amount, payment.currency || "GHS");
 
-    // IMPORTANT:
-    // Prefer the package name returned by the backend.
-    // This supports custom_data without relying only on a fixed list.
-    document.getElementById("packageName").textContent =
+    // Receipt and payment references.
+    document.getElementById("receiptReference").textContent = reference;
+    document.getElementById("paymentReference").textContent = reference;
+
+    // Package name: prefer the name returned by the backend.
+    const packageId =
+        subscription.package_id ||
+        payment.package_id ||
+        "";
+
+    const packageName =
         subscription.package_name ||
         payment.package_name ||
-        getPackageName(subscription.package_id || payment.package_id);
+        getPackageName(packageId);
 
-    // Use the verified subscription duration from Supabase.
+    document.getElementById("packageName").textContent = packageName;
+
+    // Subscription duration.
     document.getElementById("duration").textContent =
         formatDuration(subscription.duration_hours);
 
-    // Verified subscription dates.
+    // Subscription dates.
     document.getElementById("startDate").textContent =
         formatDate(subscription.starts_at);
 
     document.getElementById("expiryDate").textContent =
         formatDate(subscription.expires_at);
 
-    document.getElementById("paymentStatus").textContent =
-        "Successful";
+    // Show the actual subscription status returned by the backend.
+    document.getElementById("subscriptionStatus").textContent =
+        safeText(subscription.status, "Processing");
 
+    document.getElementById("paymentStatus").textContent = "Successful";
+
+    // Barcode.
     generateBarcode(reference);
 
+    // Display receipt.
     loadingPanel.classList.add("hidden");
     errorPanel.classList.add("hidden");
 
@@ -664,57 +667,63 @@ async function verifyPayment() {
     showLoading();
 
     retryButton.disabled = true;
-    retryButton.textContent = "Verifying...";
+    retryButton.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
 
     try {
-        const response = await fetch(
-            SUPABASE_FUNCTION_URL,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "apikey": SUPABASE_PUBLISHABLE_KEY
-                },
-                body: JSON.stringify({
-                    action: "verify_callback",
-                    reference: paymentReference
-                })
-            }
-        );
+        const response = await fetch(SUPABASE_FUNCTION_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "apikey": SUPABASE_PUBLISHABLE_KEY
+            },
+            body: JSON.stringify({
+                action: "verify_callback",
+                reference: paymentReference
+            })
+        });
 
         let result;
 
         try {
             result = await response.json();
-        } catch {
+        } catch (error) {
             throw new Error(
                 "The payment server returned an invalid response. Please retry."
             );
         }
 
-        if (!response.ok || !result.success) {
+        if (!response.ok) {
             throw new Error(
                 result.error ||
                 result.message ||
-                "We could not verify your payment. Please try again."
+                "The payment server could not complete verification."
             );
         }
 
-        if (!result.payment || !result.subscription) {
+        if (!result || result.success !== true) {
             throw new Error(
-                "The verification response did not contain your subscription details."
+                result && (result.error || result.message)
+                    ? (result.error || result.message)
+                    : "We could not verify your payment. Please try again."
             );
         }
 
-        if (
-            result.payment.status !== "successful" ||
-            result.subscription.status !== "active"
-        ) {
+        if (!result.payment) {
             throw new Error(
-                "Payment confirmation or subscription activation is not complete yet. Please retry verification."
+                "The payment was verified, but the receipt information was not returned. Please retry."
             );
         }
 
+        if (result.payment.status !== "successful") {
+            throw new Error(
+                "Paystack has not confirmed this payment as successful."
+            );
+        }
+
+        // A successful payment receipt can still be displayed when
+        // the subscription is being provisioned. The subscription
+        // status is shown separately on the receipt.
         showSuccess(result);
 
     } catch (error) {
@@ -731,7 +740,7 @@ async function verifyPayment() {
 }
 
 // =====================================================
-// 10. AUTOMATIC VERIFICATION
+// 10. START AUTOMATIC VERIFICATION
 // =====================================================
 
 verifyPayment();
