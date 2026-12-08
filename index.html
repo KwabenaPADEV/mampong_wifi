@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +15,6 @@
 
 <style>
 :root {
-    /* Default Asante Mampong WiFi theme */
     --navy: #10243a;
     --navy-light: #1c354d;
     --green: #16a875;
@@ -63,8 +63,7 @@ body {
     transition: background var(--transition), color var(--transition);
 }
 
-button,
-input {
+button, input {
     font: inherit;
 }
 
@@ -153,7 +152,7 @@ input:focus-visible {
 }
 
 /* =====================================================
-   LEFT BRAND / CELEBRATION PANEL
+   LEFT BRAND PANEL
 ===================================================== */
 
 .brand-panel {
@@ -172,7 +171,6 @@ input:focus-visible {
     transition: background var(--transition);
 }
 
-/* Decorative festive circles */
 .brand-panel::before,
 .brand-panel::after {
     content: "";
@@ -206,7 +204,7 @@ input:focus-visible {
 .panel-content,
 .panel-footer {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .panel-logo {
@@ -308,7 +306,6 @@ input:focus-visible {
     font-weight: 800;
     letter-spacing: 1.8px;
     margin-bottom: 11px;
-    transition: color var(--transition);
 }
 
 .auth-heading h1 {
@@ -341,7 +338,6 @@ input:focus-visible {
     border-radius: 12px;
     margin-bottom: 22px;
     animation: seasonAppear .5s ease both;
-    transition: background var(--transition), border-color var(--transition);
 }
 
 .season-banner.show {
@@ -398,7 +394,6 @@ input:focus-visible {
     border-radius: 11px;
     padding: 5px;
     margin-bottom: 25px;
-    transition: background var(--transition), border-color var(--transition);
 }
 
 .switch-button {
@@ -580,7 +575,7 @@ select:focus {
 .signin-options {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     margin: 0 0 19px;
 }
 
@@ -631,7 +626,7 @@ select:focus {
 }
 
 /* =====================================================
-   FOOTER LINKS
+   SECURITY FOOTER
 ===================================================== */
 
 .security-note {
@@ -648,6 +643,388 @@ select:focus {
     color: var(--season);
 }
 
+/* =====================================================
+   CHRISTMAS DESIGN
+   Activated only when Christmas is the active theme.
+===================================================== */
+
+body.christmas-theme {
+    --season: #a51e2b;
+    --season-dark: #79131e;
+    --season-soft: #fff1ed;
+    --season-rgb: 165,30,43;
+
+    --page-bg: #fff8f4;
+    --nav-bg: #fffdfb;
+    --panel-bg: #ffffff;
+
+    background:
+        radial-gradient(circle at 8% 8%, #ffe8dc 0, transparent 30%),
+        radial-gradient(circle at 95% 90%, #e8f5e9 0, transparent 30%),
+        #fff8f4;
+}
+
+body.christmas-theme .navbar {
+    border-bottom-color: #f0ddd7;
+}
+
+body.christmas-theme .brand-icon {
+    background: linear-gradient(145deg, #b41f2c, #7b1723);
+    box-shadow: 0 5px 14px rgba(165,30,43,.2);
+}
+
+body.christmas-theme .brand-name span {
+    color: #b52230;
+}
+
+body.christmas-theme .auth-container {
+    border: 1px solid #f0ded8;
+    box-shadow: 0 25px 75px rgba(94,27,27,.13);
+}
+
+/* Christmas promotional panel */
+body.christmas-theme .brand-panel {
+    background:
+        radial-gradient(circle at 15% 90%, rgba(26,115,66,.65), transparent 38%),
+        radial-gradient(circle at 85% 12%, rgba(255,211,119,.16), transparent 35%),
+        linear-gradient(145deg, #7e1421 0%, #a51e2b 48%, #651323 100%);
+    padding: 48px 43px 30px;
+}
+
+body.christmas-theme .brand-panel::before {
+    width: 350px;
+    height: 350px;
+    top: -130px;
+    right: -120px;
+    border-color: rgba(255,219,147,.2);
+    box-shadow:
+        0 0 0 24px rgba(255,255,255,.025),
+        0 0 0 50px rgba(255,255,255,.018);
+}
+
+body.christmas-theme .brand-panel::after {
+    border-color: rgba(255,255,255,.1);
+}
+
+/* Christmas logo */
+body.christmas-theme .panel-logo {
+    background: linear-gradient(145deg, #f5d47c, #d5a83e);
+    color: #771725;
+    border: 2px solid rgba(255,255,255,.55);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+
+body.christmas-theme .panel-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 9px 13px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    color: #ffdf9a;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+}
+
+body.christmas-theme .brand-panel h2 {
+    font-size: 37px;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-top: 18px;
+    margin-bottom: 17px;
+}
+
+body.christmas-theme .brand-panel h2 span {
+    color: #ffdb83;
+}
+
+body.christmas-theme .panel-description {
+    color: rgba(255,255,255,.88);
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+body.christmas-theme .benefits {
+    margin-top: 30px;
+    gap: 15px;
+}
+
+body.christmas-theme .benefit-icon {
+    background: rgba(255,216,126,.15);
+    color: #ffdf91;
+    border-color: rgba(255,223,145,.25);
+}
+
+body.christmas-theme .panel-footer {
+    color: rgba(255,255,255,.72);
+    border-top: 1px solid rgba(255,255,255,.17);
+    padding-top: 17px;
+    font-size: 10px;
+}
+
+/* Christmas right panel */
+body.christmas-theme .auth-panel {
+    background: #fffefd;
+    padding: 48px 55px;
+}
+
+body.christmas-theme .auth-heading .eyebrow {
+    color: #a51e2b;
+}
+
+body.christmas-theme .auth-heading h1 {
+    color: #4a2528;
+}
+
+body.christmas-theme .season-banner {
+    background: linear-gradient(110deg, #fff4e8, #fff8ed);
+    border: 1px solid #f2d7a6;
+    border-left: 4px solid #c18a2c;
+}
+
+body.christmas-theme .season-icon {
+    color: #a51e2b;
+    background: #fff;
+}
+
+body.christmas-theme .season-title {
+    color: #7b1723;
+}
+
+body.christmas-theme .season-message {
+    color: #775d56;
+}
+
+body.christmas-theme .form-switcher {
+    background: #fff3ed;
+    border-color: #f0d9d0;
+}
+
+body.christmas-theme .switch-button.active {
+    color: #9c1d2a;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(111,28,34,.09);
+}
+
+body.christmas-theme .switch-button:hover:not(.active) {
+    color: #9c1d2a;
+}
+
+body.christmas-theme input:focus {
+    border-color: #b72b35;
+    box-shadow: 0 0 0 3px rgba(183,43,53,.1);
+}
+
+body.christmas-theme .password-toggle,
+body.christmas-theme .forgot-link {
+    color: #a51e2b;
+}
+
+body.christmas-theme .terms input {
+    accent-color: #a51e2b;
+}
+
+body.christmas-theme .submit-button {
+    background: linear-gradient(105deg, #b62230, #841521);
+    box-shadow: 0 7px 17px rgba(150,24,37,.2);
+}
+
+body.christmas-theme .submit-button:hover {
+    box-shadow: 0 9px 22px rgba(150,24,37,.28);
+}
+
+body.christmas-theme .security-note i {
+    color: #19834d;
+}
+
+/* Christmas ornaments */
+.christmas-decorations {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+body.christmas-theme .christmas-decorations {
+    display: block;
+}
+
+.ornament {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    box-shadow:
+        inset -7px -7px 12px rgba(0,0,0,.2),
+        inset 5px 5px 10px rgba(255,255,255,.3),
+        0 8px 15px rgba(0,0,0,.18);
+}
+
+.ornament::before {
+    content: "";
+    position: absolute;
+    width: 11px;
+    height: 8px;
+    background: #d7b66b;
+    border-radius: 3px 3px 0 0;
+    top: -7px;
+    left: 15px;
+}
+
+.ornament::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 48px;
+    background: rgba(255,232,185,.65);
+    bottom: 100%;
+    left: 21px;
+}
+
+.ornament.red {
+    background: radial-gradient(circle at 30% 25%, #ff9a92, #c41d31 55%, #780f22);
+}
+
+.ornament.green {
+    background: radial-gradient(circle at 30% 25%, #a8edb9, #18834d 55%, #07532f);
+}
+
+.ornament.gold {
+    background: radial-gradient(circle at 30% 25%, #fff0ae, #e5b747 55%, #a87519);
+}
+
+.ornament-one {
+    top: 0;
+    right: 65px;
+    transform: scale(.8);
+}
+
+.ornament-two {
+    top: 110px;
+    right: -4px;
+    transform: scale(.58);
+}
+
+.ornament-three {
+    bottom: 95px;
+    right: 28px;
+    transform: scale(.7);
+}
+
+/* Decorative star */
+.christmas-star {
+    position: absolute;
+    right: 85px;
+    top: 190px;
+    color: #ffdc80;
+    font-size: 39px;
+    filter: drop-shadow(0 0 12px rgba(255,215,120,.45));
+    animation: starGlow 3s ease-in-out infinite;
+}
+
+@keyframes starGlow {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: .8; }
+    50% { transform: scale(1.13) rotate(12deg); opacity: 1; }
+}
+
+/* Santa hat */
+.santa-hat {
+    display: none;
+    position: absolute;
+    top: -24px;
+    right: -22px;
+    width: 72px;
+    height: 56px;
+    transform: rotate(18deg);
+    z-index: 4;
+    pointer-events: none;
+}
+
+body.christmas-theme .santa-hat {
+    display: block;
+}
+
+.santa-hat .hat-body {
+    position: absolute;
+    width: 54px;
+    height: 43px;
+    left: 8px;
+    top: 0;
+    background: linear-gradient(145deg, #e52b3c, #a80f24);
+    border-radius: 80% 15% 0 0;
+    transform: skew(-12deg);
+    clip-path: polygon(0 100%, 100% 100%, 77% 0);
+}
+
+.santa-hat .hat-trim {
+    position: absolute;
+    bottom: 3px;
+    left: 3px;
+    width: 66px;
+    height: 13px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,.15);
+}
+
+.santa-hat .hat-ball {
+    position: absolute;
+    top: -5px;
+    right: 2px;
+    width: 17px;
+    height: 17px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,.15);
+}
+
+/* Snowflakes */
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: rgba(255,255,255,.8);
+    font-size: 16px;
+    opacity: .8;
+    animation: snowFall linear infinite;
+    text-shadow: 0 0 5px rgba(255,255,255,.35);
+}
+
+@keyframes snowFall {
+    0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: .85;
+    }
+    90% {
+        opacity: .75;
+    }
+    100% {
+        transform: translateY(750px) translateX(35px) rotate(300deg);
+        opacity: 0;
+    }
+}
+
+/* Floating Christmas glow */
+.christmas-glow {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(255,213,112,.1);
+    filter: blur(35px);
+    pointer-events: none;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
 @media (min-width: 851px) {
     .auth-container {
         min-height: 650px;
@@ -658,10 +1035,6 @@ select:focus {
         height: 100%;
     }
 }
-
-/* =====================================================
-   RESPONSIVE DESIGN
-===================================================== */
 
 @media (max-width: 850px) {
     .page {
@@ -700,6 +1073,22 @@ select:focus {
 
     .auth-panel {
         padding: 40px 38px;
+    }
+
+    body.christmas-theme .brand-panel {
+        padding: 35px 35px 28px;
+    }
+
+    body.christmas-theme .brand-panel h2 {
+        font-size: 32px;
+    }
+
+    body.christmas-theme .auth-panel {
+        padding: 40px 38px;
+    }
+
+    .ornament-three {
+        bottom: 35px;
     }
 }
 
@@ -805,6 +1194,50 @@ select:focus {
     .security-note {
         margin-top: 19px;
     }
+
+    body.christmas-theme .brand-panel {
+        padding: 27px 23px 23px;
+    }
+
+    body.christmas-theme .brand-panel h2 {
+        font-size: 27px;
+    }
+
+    body.christmas-theme .panel-description {
+        font-size: 12px;
+    }
+
+    body.christmas-theme .auth-panel {
+        padding: 30px 22px;
+    }
+
+    .ornament-one {
+        right: 35px;
+        transform: scale(.58);
+    }
+
+    .ornament-two {
+        right: -15px;
+        top: 100px;
+        transform: scale(.45);
+    }
+
+    .ornament-three {
+        right: -5px;
+        bottom: 20px;
+        transform: scale(.48);
+    }
+
+    .christmas-star {
+        right: 30px;
+        top: 155px;
+        font-size: 27px;
+    }
+
+    .santa-hat {
+        transform: scale(.75) rotate(18deg);
+        transform-origin: top right;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -838,10 +1271,27 @@ select:focus {
 
         <!-- LEFT BRAND / CELEBRATION PANEL -->
         <aside class="brand-panel">
+
+            <!-- Christmas decorations: visible only during Christmas -->
+            <div class="christmas-decorations" id="christmasDecorations" aria-hidden="true">
+                <div class="ornament red ornament-one"></div>
+                <div class="ornament green ornament-two"></div>
+                <div class="ornament gold ornament-three"></div>
+                <div class="christmas-star">✦</div>
+                <div class="christmas-glow" style="top:35%;left:15%;"></div>
+                <div id="snowContainer"></div>
+            </div>
+
             <div class="panel-content">
 
                 <div class="panel-logo">
                     <i class="fa-solid fa-wifi"></i>
+
+                    <div class="santa-hat" aria-hidden="true">
+                        <div class="hat-body"></div>
+                        <div class="hat-trim"></div>
+                        <div class="hat-ball"></div>
+                    </div>
                 </div>
 
                 <p class="panel-eyebrow" id="panelEyebrow">
@@ -1151,9 +1601,6 @@ const loginMessage = document.getElementById("signinMessage");
 
 /* =====================================================
    3. HOTSPOT REDIRECT PRESERVATION
-
-   Preserve the original MikroTik query string when
-   redirecting customers to dashboard.html.
 ===================================================== */
 
 function getDashboardUrl() {
@@ -1576,14 +2023,12 @@ signinForm.addEventListener("submit", async event => {
         }
 
 
-        // Save the signed account session.
         sessionStorage.setItem(
             "lerynova_session",
             result.token
         );
 
 
-        // Save customer details.
         sessionStorage.setItem(
             "loggedInUser",
             JSON.stringify(result.user)
@@ -1597,7 +2042,6 @@ signinForm.addEventListener("submit", async event => {
         );
 
 
-        // Preserve MikroTik hotspot parameters during redirect.
         setTimeout(() => {
 
             window.location.href = getDashboardUrl();
@@ -1627,19 +2071,6 @@ signinForm.addEventListener("submit", async event => {
 
 /* =====================================================
    10. AUTOMATIC FESTIVE THEME ENGINE
-
-   To preview a theme manually, change SEASONAL_OVERRIDE
-   below to one of the following:
-
-   "newyear"
-   "valentine"
-   "ghana"
-   "easter"
-   "breastcancer"
-   "menshealth"
-   "christmas"
-
-   Set it back to null for automatic date selection.
 ===================================================== */
 
 const SEASONAL_OVERRIDE = null;
@@ -1668,7 +2099,6 @@ function getEasterSunday(year) {
 }
 
 
-/* Check whether today's date falls within Easter weekend. */
 function isEasterPeriod(date) {
 
     const year = date.getFullYear();
@@ -1691,7 +2121,10 @@ function isEasterPeriod(date) {
 }
 
 
-/* Theme definitions. */
+/* =====================================================
+   SEASONAL THEME DEFINITIONS
+===================================================== */
+
 const SEASONAL_THEMES = {
 
     default: {
@@ -1867,33 +2300,37 @@ const SEASONAL_THEMES = {
         message: "Celebrate the season with joy, peace and togetherness. Stay connected with the people you love.",
         icon: "fa-tree",
 
-        color: "#16834f",
-        dark: "#0d6339",
-        soft: "#eaf8ef",
-        rgb: "22,131,79",
+        color: "#a51e2b",
+        dark: "#79131e",
+        soft: "#fff1ed",
+        rgb: "165,30,43",
 
-        page: "#f3faf4",
-        nav: "#fffefa",
+        page: "#fff8f4",
+        nav: "#fffdfb",
         panel: "#ffffff",
 
-        brandStart: "#7b1825",
-        brandEnd: "#145d3a",
-        brandAccent: "#f5d36e",
-        brandEyebrow: "#ffe39b",
+        brandStart: "#7e1421",
+        brandEnd: "#651323",
+        brandAccent: "#ffdb83",
+        brandEyebrow: "#ffdf9a",
 
-        eyebrow: "SEASON'S GREETINGS",
-        heading: "Merry Christmas.<br><span>Stay Connected.</span>",
-        description: "May your Christmas be filled with happiness, peace and beautiful memories. Asante Mampong WiFi wishes you a joyful festive season."
+        eyebrow: "DECEMBER FESTIVE SEASON",
+        heading: "Celebrate More.<br><span>Connect Better.</span>",
+        description: "Make this Christmas more memorable. Enjoy fast, reliable internet access, share special moments and stay connected with the people who matter."
     }
 };
 
 
-/* Determine which theme should be active today. */
+/* =====================================================
+   11. DETERMINE THE ACTIVE SEASON
+===================================================== */
+
 function getCurrentSeasonalTheme() {
 
-    if (SEASONAL_OVERRIDE &&
-        SEASONAL_THEMES[SEASONAL_OVERRIDE]) {
-
+    if (
+        SEASONAL_OVERRIDE &&
+        SEASONAL_THEMES[SEASONAL_OVERRIDE]
+    ) {
         return SEASONAL_THEMES[SEASONAL_OVERRIDE];
     }
 
@@ -1902,10 +2339,7 @@ function getCurrentSeasonalTheme() {
     const month = now.getMonth() + 1;
     const day = now.getDate();
 
-    /*
-       New Year takes priority during the crossover
-       between December and January.
-    */
+    /* New Year: December 27 – January 2. */
     if (
         (month === 12 && day >= 27) ||
         (month === 1 && day <= 2)
@@ -1913,15 +2347,12 @@ function getCurrentSeasonalTheme() {
         return SEASONAL_THEMES.newyear;
     }
 
-    /* Valentine's Day: all of February. */
+    /* Valentine's Day: February. */
     if (month === 2) {
         return SEASONAL_THEMES.valentine;
     }
 
-    /*
-       Easter weekend takes priority over Ghana Month
-       if Good Friday through Easter Monday falls in March.
-    */
+    /* Easter weekend takes priority over Ghana Month. */
     if (isEasterPeriod(now)) {
         return SEASONAL_THEMES.easter;
     }
@@ -1950,11 +2381,78 @@ function getCurrentSeasonalTheme() {
 }
 
 
-/* Apply the selected theme to the entire page. */
+/* =====================================================
+   12. CHRISTMAS SNOWFALL
+===================================================== */
+
+let snowAnimationCreated = false;
+
+function createSnowflakes() {
+
+    const container = document.getElementById("snowContainer");
+
+    if (!container || snowAnimationCreated) return;
+
+    snowAnimationCreated = true;
+
+    const reducedMotion =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion) return;
+
+    const symbols = ["❄", "✦", "❅", "•"];
+
+    for (let i = 0; i < 24; i++) {
+
+        const snowflake = document.createElement("span");
+
+        snowflake.className = "snowflake";
+        snowflake.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        snowflake.style.left = Math.random() * 100 + "%";
+
+        snowflake.style.animationDuration =
+            (7 + Math.random() * 11) + "s";
+
+        snowflake.style.animationDelay =
+            (-Math.random() * 15) + "s";
+
+        snowflake.style.fontSize =
+            (9 + Math.random() * 12) + "px";
+
+        snowflake.style.opacity =
+            (0.25 + Math.random() * 0.6).toString();
+
+        container.appendChild(snowflake);
+    }
+}
+
+
+/* =====================================================
+   13. APPLY THE SELECTED THEME
+===================================================== */
+
+let lastAppliedTheme = null;
+
 function applySeasonalTheme() {
 
     const theme = getCurrentSeasonalTheme();
+
     const root = document.documentElement;
+    const body = document.body;
+
+    const isChristmas =
+        theme === SEASONAL_THEMES.christmas;
+
+    /* Only rebuild the theme when it changes. */
+    const themeName = Object.keys(SEASONAL_THEMES).find(
+        key => SEASONAL_THEMES[key] === theme
+    );
+
+    if (lastAppliedTheme === themeName) return;
+
+    lastAppliedTheme = themeName;
 
     root.style.setProperty("--season", theme.color);
     root.style.setProperty("--season-dark", theme.dark);
@@ -1970,14 +2468,18 @@ function applySeasonalTheme() {
     root.style.setProperty("--brand-accent", theme.brandAccent);
     root.style.setProperty("--brand-eyebrow", theme.brandEyebrow);
 
-    /* Update the browser theme colour. */
-    const themeColor = document.querySelector('meta[name="theme-color"]');
+    /* Activate or remove Christmas-specific styles. */
+    body.classList.toggle("christmas-theme", isChristmas);
+
+    /* Update browser theme colour. */
+    const themeColor =
+        document.querySelector('meta[name="theme-color"]');
 
     if (themeColor) {
         themeColor.setAttribute("content", theme.brandStart);
     }
 
-    /* Update the left celebration panel. */
+    /* Update the left promotional panel. */
     document.getElementById("panelEyebrow").textContent =
         theme.eyebrow;
 
@@ -1987,8 +2489,9 @@ function applySeasonalTheme() {
     document.getElementById("panelDescription").textContent =
         theme.description;
 
-    /* Update the seasonal banner. */
-    const seasonBanner = document.getElementById("seasonBanner");
+    /* Update seasonal banner. */
+    const seasonBanner =
+        document.getElementById("seasonBanner");
 
     if (theme.title) {
 
@@ -2007,28 +2510,29 @@ function applySeasonalTheme() {
 
         seasonBanner.classList.remove("show");
     }
+
+    /* Create Christmas snow only when needed. */
+    if (isChristmas) {
+        createSnowflakes();
+    }
 }
 
 
-/* Run immediately when the page loads. */
+/* Run theme engine immediately. */
 applySeasonalTheme();
 
-/* Recheck periodically in case the page remains open overnight. */
+/* Recheck periodically. */
 setInterval(applySeasonalTheme, 60 * 60 * 1000);
 
 
 /* =====================================================
-   11. EXISTING CUSTOMER SESSION CHECK
-
-   Verify existing session before redirecting.
-
-   If the customer arrived through MikroTik, preserve
-   the original hotspot query parameters.
+   14. EXISTING CUSTOMER SESSION CHECK
 ===================================================== */
 
 async function checkExistingSession() {
 
-    const token = sessionStorage.getItem("lerynova_session");
+    const token =
+        sessionStorage.getItem("lerynova_session");
 
     if (!token) return;
 
@@ -2050,13 +2554,11 @@ async function checkExistingSession() {
                 JSON.stringify(result.user)
             );
 
-            // Preserve MikroTik query parameters.
             window.location.replace(getDashboardUrl());
         }
 
     } catch (error) {
 
-        // Invalid or expired sessions should not prevent login.
         sessionStorage.removeItem("lerynova_session");
         sessionStorage.removeItem("loggedInUser");
     }
