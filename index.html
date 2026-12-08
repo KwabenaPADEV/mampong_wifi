@@ -452,18 +452,6 @@ select:focus {
     margin: 0;
 }
 
-.terms a,
-.forgot-link {
-    color: var(--green-dark);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.terms a:hover,
-.forgot-link:hover {
-    text-decoration: underline;
-}
-
 /* BUTTONS */
 
 .submit-button {
@@ -502,29 +490,15 @@ select:focus {
     margin: 0 0 19px;
 }
 
-.remember {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.remember input {
-    width: 14px;
-    height: 14px;
-    accent-color: var(--green);
-}
-
-.remember label {
-    margin: 0;
-    font-size: 11px;
-    color: var(--muted);
-    font-weight: 500;
-}
-
 .forgot-link {
+    color: var(--green-dark);
+    font-weight: 700;
+    text-decoration: none;
     font-size: 11px;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
 }
 
 /* STATUS MESSAGES */
@@ -700,8 +674,6 @@ select:focus {
             ASANTE MAMPONG <span>WiFi</span>
         </div>
     </a>
-
-   
 </header>
 
 <main class="page">
@@ -798,7 +770,7 @@ select:focus {
             </div>
 
 
-            <!-- FORM SWITCHER: SIGN IN FIRST -->
+            <!-- FORM SWITCHER -->
 
             <div class="form-switcher">
 
@@ -821,7 +793,7 @@ select:focus {
             </div>
 
 
-            <!-- SIGN IN FORM: DEFAULT FIRST -->
+            <!-- SIGN IN FORM -->
 
             <form id="signinForm">
 
@@ -872,8 +844,6 @@ select:focus {
 
                 <div class="signin-options">
 
-
-
                     <a href="forgot-password.html" class="forgot-link">
                         Forgot password?
                     </a>
@@ -891,7 +861,7 @@ select:focus {
             </form>
 
 
-            <!-- REGISTRATION FORM: SECOND -->
+            <!-- REGISTRATION FORM -->
 
             <form id="signupForm" hidden>
 
@@ -1062,7 +1032,40 @@ const loginMessage = document.getElementById("signinMessage");
 
 
 /* =====================================================
-   3. GENERAL HELPERS
+   3. HOTSPOT REDIRECT PRESERVATION
+
+   When MikroTik redirects a customer to this page,
+   the URL contains hotspot authentication parameters.
+
+   These parameters must remain intact when the customer
+   moves from index.html to dashboard.html.
+
+   Keep the original query string unchanged. This is
+   particularly important for CHAP challenge values.
+===================================================== */
+
+function getDashboardUrl() {
+
+    const query = window.location.search;
+
+    if (!query) {
+        return "dashboard.html";
+    }
+
+    const isHotspotLogin =
+        /(?:^\?|&)hotspot=1(?:&|$)/.test(query);
+
+    if (isHotspotLogin) {
+        return "dashboard.html" + query;
+    }
+
+    return "dashboard.html";
+
+}
+
+
+/* =====================================================
+   4. GENERAL HELPERS
 ===================================================== */
 
 document.getElementById("year").textContent =
@@ -1117,7 +1120,7 @@ function normaliseGhanaPhone(value) {
 
 
 /* =====================================================
-   4. CALL ACCOUNT AUTHENTICATION BACKEND
+   5. CALL ACCOUNT AUTHENTICATION BACKEND
 ===================================================== */
 
 async function callAccountAuth(payload) {
@@ -1159,7 +1162,7 @@ async function callAccountAuth(payload) {
 
 
 /* =====================================================
-   5. SWITCH BETWEEN SIGN UP AND SIGN IN
+   6. SWITCH BETWEEN SIGN UP AND SIGN IN
 ===================================================== */
 
 function switchForm(form) {
@@ -1208,7 +1211,7 @@ showSignin.addEventListener("click", () => switchForm("signin"));
 
 
 /* =====================================================
-   6. PASSWORD VISIBILITY
+   7. PASSWORD VISIBILITY
 ===================================================== */
 
 document.querySelectorAll(".password-toggle").forEach(button => {
@@ -1241,7 +1244,7 @@ document.querySelectorAll(".password-toggle").forEach(button => {
 
 
 /* =====================================================
-   7. REGISTRATION
+   8. REGISTRATION
 ===================================================== */
 
 signupForm.addEventListener("submit", async event => {
@@ -1372,15 +1375,11 @@ signupForm.addEventListener("submit", async event => {
         );
 
 
-        // Clear registration fields.
         signupForm.reset();
 
-
-        // Put the registered phone number into the login form.
         document.getElementById("signinPhone").value = phone;
 
 
-        // Switch to login after successful registration.
         setTimeout(() => {
 
             switchForm("signin");
@@ -1417,7 +1416,7 @@ signupForm.addEventListener("submit", async event => {
 
 
 /* =====================================================
-   8. CUSTOMER LOGIN
+   9. CUSTOMER LOGIN
 ===================================================== */
 
 signinForm.addEventListener("submit", async event => {
@@ -1508,10 +1507,6 @@ signinForm.addEventListener("submit", async event => {
         );
 
 
-        // Remember-me is intentionally not used to store passwords
-        // or authentication tokens permanently.
-
-
         showMessage(
             loginMessage,
             "Login successful. Redirecting to your dashboard...",
@@ -1519,9 +1514,11 @@ signinForm.addEventListener("submit", async event => {
         );
 
 
+        // IMPORTANT:
+        // Preserve MikroTik hotspot parameters during redirect.
         setTimeout(() => {
 
-            window.location.href = "dashboard.html";
+            window.location.href = getDashboardUrl();
 
         }, 700);
 
@@ -1549,7 +1546,7 @@ signinForm.addEventListener("submit", async event => {
 
 
 /* =====================================================
-   9. SEASONAL THEMES
+   10. SEASONAL THEMES
 ===================================================== */
 
 function setSeasonalTheme() {
@@ -1601,7 +1598,7 @@ function setSeasonalTheme() {
 
     }
 
-    // Easter (fixed seasonal window as in the original design)
+    // Easter
     else if (month === 4 && day <= 20) {
 
         season = {
@@ -1673,11 +1670,13 @@ setSeasonalTheme();
 
 
 /* =====================================================
-   10. EXISTING CUSTOMER SESSION CHECK
-===================================================== */
+   11. EXISTING CUSTOMER SESSION CHECK
 
-// If a customer already has a session, verify it before
-// redirecting. The backend checks the signed session token.
+   Verify existing session before redirecting.
+
+   If the customer arrived through MikroTik, preserve
+   the original hotspot query parameters.
+===================================================== */
 
 async function checkExistingSession() {
 
@@ -1704,7 +1703,9 @@ async function checkExistingSession() {
                 JSON.stringify(result.user)
             );
 
-            window.location.replace("dashboard.html");
+            // IMPORTANT:
+            // Do not discard the MikroTik query parameters.
+            window.location.replace(getDashboardUrl());
 
         }
 
