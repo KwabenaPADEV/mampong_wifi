@@ -42,18 +42,14 @@ body {
     min-height: 100vh;
 }
 
-button, a {
-    font: inherit;
-}
+button, a { font: inherit; }
 
 a {
     text-decoration: none;
     color: inherit;
 }
 
-button {
-    cursor: pointer;
-}
+button { cursor: pointer; }
 
 .navbar {
     width: 100%;
@@ -311,9 +307,7 @@ button {
     letter-spacing: .7px;
 }
 
-.progress-area {
-    margin-top: 25px;
-}
+.progress-area { margin-top: 25px; }
 
 .progress-heading {
     display: flex;
@@ -444,9 +438,7 @@ button {
     overflow-wrap: anywhere;
 }
 
-.pricing-section {
-    margin-bottom: 30px;
-}
+.pricing-section { margin-bottom: 30px; }
 
 .pricing-grid {
     display: grid;
@@ -464,9 +456,7 @@ button {
     box-shadow: var(--shadow);
 }
 
-.price-card.featured {
-    border: 1.5px solid var(--green);
-}
+.price-card.featured { border: 1.5px solid var(--green); }
 
 .best-value {
     position: absolute;
@@ -525,9 +515,7 @@ button {
     color: white;
 }
 
-.featured .price-button:hover {
-    background: var(--green-dark);
-}
+.featured .price-button:hover { background: var(--green-dark); }
 
 .info-card {
     display: flex;
@@ -581,9 +569,7 @@ button {
     border-bottom: 1px solid var(--border);
 }
 
-.payment-row:last-child {
-    border-bottom: none;
-}
+.payment-row:last-child { border-bottom: none; }
 
 .payment-left {
     display: flex;
@@ -698,9 +684,7 @@ button {
     font-weight: 800;
 }
 
-.logout-button:hover {
-    background: #ffecec;
-}
+.logout-button:hover { background: #ffecec; }
 
 .notice {
     display: none;
@@ -732,41 +716,27 @@ button {
     font-size: 11px;
 }
 
-.footer strong {
-    color: var(--navy);
-}
+.footer strong { color: var(--navy); }
 
 @media (max-width: 760px) {
-    .container {
-        margin-top: 25px;
-    }
+    .container { margin-top: 25px; }
 
-    .overview-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    .overview-grid { grid-template-columns: repeat(2, 1fr); }
 
     .pricing-grid {
         grid-template-columns: repeat(2, 1fr);
         row-gap: 22px;
     }
 
-    .subscription-card {
-        padding: 23px 19px;
-    }
+    .subscription-card { padding: 23px 19px; }
 }
 
 @media (max-width: 520px) {
-    .navbar-inner {
-        padding: 11px 15px;
-    }
+    .navbar-inner { padding: 11px 15px; }
 
-    .brand-name {
-        font-size: 11px;
-    }
+    .brand-name { font-size: 11px; }
 
-    .brand-tagline {
-        font-size: 10px;
-    }
+    .brand-tagline { font-size: 10px; }
 
     .brand-icon {
         width: 39px;
@@ -774,9 +744,7 @@ button {
         font-size: 18px;
     }
 
-    .dashboard-label {
-        display: none;
-    }
+    .dashboard-label { display: none; }
 
     .container {
         width: calc(100% - 28px);
@@ -788,63 +756,37 @@ button {
         flex-direction: column;
     }
 
-    .welcome .primary-button {
-        width: 100%;
-    }
+    .welcome .primary-button { width: 100%; }
 
-    .subscription-top {
-        flex-direction: column;
-    }
+    .subscription-top { flex-direction: column; }
 
-    .countdown {
-        gap: 7px;
-    }
+    .countdown { gap: 7px; }
 
-    .countdown-item {
-        padding: 11px 4px;
-    }
+    .countdown-item { padding: 11px 4px; }
 
-    .countdown-number {
-        font-size: 23px;
-    }
+    .countdown-number { font-size: 23px; }
 
-    .countdown-label {
-        font-size: 8px;
-    }
+    .countdown-label { font-size: 8px; }
 
-    .subscription-dates {
-        gap: 18px;
-    }
+    .subscription-dates { gap: 18px; }
 
-    .overview-grid {
-        gap: 10px;
-    }
+    .overview-grid { gap: 10px; }
 
-    .overview-card {
-        padding: 14px;
-    }
+    .overview-card { padding: 14px; }
 
-    .overview-value {
-        font-size: 17px;
-    }
+    .overview-value { font-size: 17px; }
 
     .pricing-grid {
         gap: 12px;
         row-gap: 22px;
     }
 
-    .price-card {
-        padding: 19px 12px 14px;
-    }
+    .price-card { padding: 19px 12px 14px; }
 
-    .price-amount {
-        font-size: 22px;
-    }
+    .price-amount { font-size: 22px; }
 
     .payments-card,
-    .account-card {
-        padding: 16px;
-    }
+    .account-card { padding: 16px; }
 
     .account-details {
         grid-template-columns: 1fr;
@@ -1046,17 +988,10 @@ button {
             </p>
         </div>
     </section>
-    
-<!----------------
-    <section class="payments-card">
-        <h2 class="section-heading">Recent Payments</h2>
-        <div class="payment-list" id="paymentList">
-            <div class="no-payments">Loading your payment history...</div>
-        </div>
-    </section>
------------------->
 
-    
+    <!-- Recent Payments is intentionally hidden.
+         The JavaScript safely handles the missing paymentList element. -->
+
     <section class="account-card">
         <h2 class="section-heading">Account Information</h2>
 
@@ -1129,14 +1064,25 @@ let customerPayments = [];
 
 const element = (id) => document.getElementById(id);
 
+function setText(id, value) {
+    const target = element(id);
+    if (target) target.textContent = value;
+}
+
 function showNotice(message, type = "error") {
     const notice = element("notice");
+
+    if (!notice) return;
+
     notice.className = "notice " + type;
     notice.textContent = message;
 }
 
 function hideNotice() {
     const notice = element("notice");
+
+    if (!notice) return;
+
     notice.className = "notice";
     notice.textContent = "";
 }
@@ -1259,7 +1205,11 @@ function signOut() {
     window.location.href = "index.html";
 }
 
-element("logoutButton").addEventListener("click", signOut);
+const logoutButton = element("logoutButton");
+
+if (logoutButton) {
+    logoutButton.addEventListener("click", signOut);
+}
 
 if (!accountToken) {
     signOut();
@@ -1270,7 +1220,11 @@ if (!accountToken) {
 // =====================================================
 
 async function loadDashboard() {
-    element("dashboardContainer").classList.add("loading");
+    const dashboardContainer = element("dashboardContainer");
+
+    if (dashboardContainer) {
+        dashboardContainer.classList.add("loading");
+    }
 
     try {
         const response = await fetch(DASHBOARD_ENDPOINT, {
@@ -1313,6 +1267,7 @@ async function loadDashboard() {
         hideNotice();
 
         customerSubscription = result.subscription || null;
+
         customerPayments = Array.isArray(result.recent_payments)
             ? result.recent_payments
             : [];
@@ -1339,6 +1294,7 @@ async function loadDashboard() {
         if (savedUser) {
             try {
                 const user = JSON.parse(savedUser);
+
                 renderCustomer({
                     full_name: user.full_name || user.name || "Customer",
                     phone: user.phone || "",
@@ -1349,11 +1305,19 @@ async function loadDashboard() {
             }
         }
 
-        element("paymentList").innerHTML =
-            '<div class="no-payments">Payment history is currently unavailable.</div>';
+        // FIX: Recent Payments is currently hidden.
+        // Only update paymentList if that element exists.
+        const paymentList = element("paymentList");
+
+        if (paymentList) {
+            paymentList.innerHTML =
+                '<div class="no-payments">Payment history is currently unavailable.</div>';
+        }
 
     } finally {
-        element("dashboardContainer").classList.remove("loading");
+        if (dashboardContainer) {
+            dashboardContainer.classList.remove("loading");
+        }
     }
 }
 
@@ -1366,11 +1330,11 @@ function renderCustomer(customer) {
     const phone = customer.phone || "--";
     const email = customer.email || "--";
 
-    element("customerName").textContent = name;
-    element("accountName").textContent = name;
-    element("accountPhone").textContent = phone;
-    element("accountEmail").textContent = email;
-    element("profileAvatar").textContent = getInitials(name);
+    setText("customerName", name);
+    setText("accountName", name);
+    setText("accountPhone", phone);
+    setText("accountEmail", email);
+    setText("profileAvatar", getInitials(name));
 }
 
 // =====================================================
@@ -1393,21 +1357,24 @@ function renderSubscription(subscription) {
         String(subscription.status || "").toLowerCase() === "active";
 
     if (!isValidSubscription) {
-        activeSection.style.display = "none";
-        emptySection.style.display = "block";
+        if (activeSection) activeSection.style.display = "none";
+        if (emptySection) emptySection.style.display = "block";
 
-        element("overviewDuration").textContent = "--";
-        element("overviewRemaining").textContent = "Expired";
-        element("overviewLastPurchase").textContent =
+        setText("overviewDuration", "--");
+        setText("overviewRemaining", "Expired");
+
+        setText(
+            "overviewLastPurchase",
             customerPayments.length > 0
                 ? formatShortDate(customerPayments[0].paid_at || customerPayments[0].verified_at)
-                : "--";
+                : "--"
+        );
 
         return;
     }
 
-    activeSection.style.display = "block";
-    emptySection.style.display = "none";
+    if (activeSection) activeSection.style.display = "block";
+    if (emptySection) emptySection.style.display = "none";
 
     const amount = subscription.amount_ghs;
     const duration = Number(subscription.duration_hours) || 0;
@@ -1415,24 +1382,28 @@ function renderSubscription(subscription) {
     subscriptionStart = new Date(subscription.starts_at).getTime();
     subscriptionExpiry = new Date(subscription.expires_at).getTime();
 
-    element("packageName").textContent =
+    setText(
+        "packageName",
         subscription.package_name ||
         subscription.package_id ||
-        "Internet Package";
+        "Internet Package"
+    );
 
-    element("subscriptionAmount").textContent = formatMoney(amount);
+    setText("subscriptionAmount", formatMoney(amount));
 
-    element("subscriptionStatus").innerHTML =
-        '<span class="status-dot"></span> Active';
+    const statusElement = element("subscriptionStatus");
 
-    element("activationDate").textContent =
-        formatDate(subscription.starts_at);
+    if (statusElement) {
+        statusElement.innerHTML =
+            '<span class="status-dot"></span> Active';
 
-    element("expiryDate").textContent =
-        formatDate(subscription.expires_at);
+        statusElement.style.background = "";
+        statusElement.style.color = "";
+    }
 
-    element("overviewDuration").textContent =
-        formatDuration(duration);
+    setText("activationDate", formatDate(subscription.starts_at));
+    setText("expiryDate", formatDate(subscription.expires_at));
+    setText("overviewDuration", formatDuration(duration));
 
     updateCountdown();
 
@@ -1464,10 +1435,10 @@ function updateCountdown() {
     const minutes = Math.floor((remaining % 3600) / 60);
     const seconds = remaining % 60;
 
-    element("days").textContent = String(days).padStart(2, "0");
-    element("hours").textContent = String(hours).padStart(2, "0");
-    element("minutes").textContent = String(minutes).padStart(2, "0");
-    element("seconds").textContent = String(seconds).padStart(2, "0");
+    setText("days", String(days).padStart(2, "0"));
+    setText("hours", String(hours).padStart(2, "0"));
+    setText("minutes", String(minutes).padStart(2, "0"));
+    setText("seconds", String(seconds).padStart(2, "0"));
 
     const totalDuration = Math.max(
         1,
@@ -1484,21 +1455,29 @@ function updateCountdown() {
         Math.max(0, (elapsed / totalDuration) * 100)
     );
 
-    element("progressFill").style.width = percentage.toFixed(2) + "%";
-    element("progressPercentage").textContent =
-        Math.round(percentage) + "%";
+    const progressFill = element("progressFill");
 
-    element("overviewRemaining").textContent =
-        remaining > 0 ? formatRemaining(remaining) : "Expired";
+    if (progressFill) {
+        progressFill.style.width = percentage.toFixed(2) + "%";
+    }
+
+    setText("progressPercentage", Math.round(percentage) + "%");
+
+    setText(
+        "overviewRemaining",
+        remaining > 0 ? formatRemaining(remaining) : "Expired"
+    );
 
     if (remaining <= 0) {
-        element("subscriptionStatus").innerHTML =
-            '<span class="status-dot"></span> Expired';
+        const statusElement = element("subscriptionStatus");
 
-        element("subscriptionStatus").style.background =
-            "rgba(220,83,83,.2)";
+        if (statusElement) {
+            statusElement.innerHTML =
+                '<span class="status-dot"></span> Expired';
 
-        element("subscriptionStatus").style.color = "#ffb0b0";
+            statusElement.style.background = "rgba(220,83,83,.2)";
+            statusElement.style.color = "#ffb0b0";
+        }
 
         if (countdownInterval) {
             clearInterval(countdownInterval);
@@ -1506,8 +1485,11 @@ function updateCountdown() {
         }
 
         setTimeout(() => {
-            element("activeSubscriptionSection").style.display = "none";
-            element("emptySubscriptionSection").style.display = "block";
+            const activeSection = element("activeSubscriptionSection");
+            const emptySection = element("emptySubscriptionSection");
+
+            if (activeSection) activeSection.style.display = "none";
+            if (emptySection) emptySection.style.display = "block";
         }, 1000);
     }
 }
@@ -1519,23 +1501,34 @@ function updateCountdown() {
 function renderPayments(payments) {
     const paymentList = element("paymentList");
 
-    if (!payments || payments.length === 0) {
-        paymentList.innerHTML =
-            '<div class="no-payments">' +
-            '<i class="fa-regular fa-credit-card"></i><br><br>' +
-            'You have no payment transactions yet.' +
-            '</div>';
+    // FIX: The Recent Payments section is commented out in the HTML.
+    // Do not attempt to write to an element that does not exist.
 
-        element("overviewLastPurchase").textContent = "--";
+    if (!payments || payments.length === 0) {
+        if (paymentList) {
+            paymentList.innerHTML =
+                '<div class="no-payments">' +
+                '<i class="fa-regular fa-credit-card"></i><br><br>' +
+                'You have no payment transactions yet.' +
+                '</div>';
+        }
+
+        setText("overviewLastPurchase", "--");
         return;
     }
 
     const latestPayment = payments[0];
 
-    element("overviewLastPurchase").textContent =
+    setText(
+        "overviewLastPurchase",
         formatShortDate(
             latestPayment.paid_at || latestPayment.verified_at
-        );
+        )
+    );
+
+    // The overview still displays the latest purchase date.
+    // Payment history is rendered only if its HTML section is enabled.
+    if (!paymentList) return;
 
     paymentList.innerHTML = payments.map(payment => {
         const packageName =
@@ -1588,7 +1581,7 @@ function renderPayments(payments) {
 // 9. FOOTER YEAR
 // =====================================================
 
-element("currentYear").textContent = new Date().getFullYear();
+setText("currentYear", new Date().getFullYear());
 
 // =====================================================
 // 10. START DASHBOARD
