@@ -702,6 +702,20 @@ button { cursor: pointer; }
     border: 1px solid #f3d4d4;
 }
 
+.notice.success {
+    display: block;
+    background: #eaf8f1;
+    color: #10885e;
+    border: 1px solid #ccebdc;
+}
+
+.notice.info {
+    display: block;
+    background: #edf5fb;
+    color: #2779ad;
+    border: 1px solid #dcebf5;
+}
+
 .loading {
     opacity: .65;
     pointer-events: none;
@@ -1048,6 +1062,9 @@ const SUPABASE_KEY =
 const DASHBOARD_ENDPOINT =
     SUPABASE_URL + "/functions/v1/paystack-payment";
 
+const ACCOUNT_AUTH_ENDPOINT =
+    SUPABASE_URL + "/functions/v1/account-auth";
+
 const accountToken =
     sessionStorage.getItem("lerynova_session");
 
@@ -1057,6 +1074,10 @@ let subscriptionStart = null;
 let lastServerTime = null;
 let customerSubscription = null;
 let customerPayments = [];
+
+let dashboardLoadedSuccessfully = false;
+let hotspotConnectionStarted = false;
+
 
 // =====================================================
 // 2. GENERAL HELPERS
@@ -1194,6 +1215,7 @@ function formatRemaining(seconds) {
     return minutes + "m";
 }
 
+
 // =====================================================
 // 3. AUTHENTICATION
 // =====================================================
@@ -1214,6 +1236,7 @@ if (logoutButton) {
 if (!accountToken) {
     signOut();
 }
+
 
 // =====================================================
 // 4. LOAD DASHBOARD DATA FROM SUPABASE
@@ -1244,12 +1267,14 @@ async function loadDashboard() {
         try {
             result = await response.json();
         } catch {
-            throw new Error("The server returned an invalid response. Please try again.");
+            throw new Error(
+                "The server returned an invalid response. Please try again."
+            );
         }
 
         if (response.status === 401 || response.status === 403) {
             signOut();
-            return;
+            return false;
         }
 
         if (!response.ok || !result || result.success === false) {
@@ -1261,7 +1286,9 @@ async function loadDashboard() {
         }
 
         if (!result.customer) {
-            throw new Error("Your customer account information could not be found.");
+            throw new Error(
+                "Your customer account information could not be found."
+            );
         }
 
         hideNotice();
@@ -1282,11 +1309,17 @@ async function loadDashboard() {
         renderSubscription(customerSubscription);
         renderPayments(customerPayments);
 
+        dashboardLoadedSuccessfully = true;
+
+        return true;
+
     } catch (error) {
         console.error("Dashboard loading error:", error);
 
         showNotice(
-            error.message || "Unable to connect to the server. Please refresh the page."
+            error.message ||
+            "Unable to connect to the server. Please refresh the page.",
+            "error"
         );
 
         const savedUser = sessionStorage.getItem("loggedInUser");
@@ -1305,8 +1338,6 @@ async function loadDashboard() {
             }
         }
 
-        // FIX: Recent Payments is currently hidden.
-        // Only update paymentList if that element exists.
         const paymentList = element("paymentList");
 
         if (paymentList) {
@@ -1314,12 +1345,17 @@ async function loadDashboard() {
                 '<div class="no-payments">Payment history is currently unavailable.</div>';
         }
 
+        dashboardLoadedSuccessfully = false;
+
+        return false;
+
     } finally {
         if (dashboardContainer) {
             dashboardContainer.classList.remove("loading");
         }
     }
 }
+
 
 // =====================================================
 // 5. CUSTOMER INFORMATION
@@ -1337,6 +1373,7 @@ function renderCustomer(customer) {
     setText("profileAvatar", getInitials(name));
 }
 
+
 // =====================================================
 // 6. SUBSCRIPTION DISPLAY
 // =====================================================
@@ -1350,10 +1387,12 @@ function renderSubscription(subscription) {
         countdownInterval = null;
     }
 
+    const currentTime = lastServerTime || Date.now();
+
     const isValidSubscription = subscription &&
         subscription.expires_at &&
         subscription.starts_at &&
-        new Date(subscription.expires_at).getTime() > Date.now() &&
+        new Date(subscription.expires_at).getTime() > currentTime &&
         String(subscription.status || "").toLowerCase() === "active";
 
     if (!isValidSubscription) {
@@ -1366,7 +1405,10 @@ function renderSubscription(subscription) {
         setText(
             "overviewLastPurchase",
             customerPayments.length > 0
-                ? formatShortDate(customerPayments[0].paid_at || customerPayments[0].verified_at)
+                ? formatShortDate(
+                    customerPayments[0].paid_at ||
+                    customerPayments[0].verified_at
+                )
                 : "--"
         );
 
@@ -1409,6 +1451,7 @@ function renderSubscription(subscription) {
 
     countdownInterval = setInterval(updateCountdown, 1000);
 }
+
 
 // =====================================================
 // 7. LIVE SUBSCRIPTION COUNTDOWN
@@ -1494,15 +1537,13 @@ function updateCountdown() {
     }
 }
 
+
 // =====================================================
 // 8. RECENT PAYMENT HISTORY
 // =====================================================
 
 function renderPayments(payments) {
     const paymentList = element("paymentList");
-
-    // FIX: The Recent Payments section is commented out in the HTML.
-    // Do not attempt to write to an element that does not exist.
 
     if (!payments || payments.length === 0) {
         if (paymentList) {
@@ -1526,8 +1567,6 @@ function renderPayments(payments) {
         )
     );
 
-    // The overview still displays the latest purchase date.
-    // Payment history is rendered only if its HTML section is enabled.
     if (!paymentList) return;
 
     paymentList.innerHTML = payments.map(payment => {
@@ -1577,19 +1616,499 @@ function renderPayments(payments) {
     }).join("");
 }
 
+
 // =====================================================
-// 9. FOOTER YEAR
+// 9. MIKROTIK HOTSPOT PARAMETER READING
+// =====================================================
+
+function getHotspotParameters() {
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("hotspot") !== "1") {
+        return null;
+    }
+
+    return {
+        loginUrl: params.get("login_url") || "",
+        originalUrl: params.get("original_url") || "",
+        chapId: params.get("chap_id") || "",
+        chapChallenge: params.get("chap_challenge") || "",
+        mac: params.get("mac") || "",
+        ip: params.get("ip") || "",
+        error: params.get("error") || ""
+    };
+}
+
+
+// =====================================================
+// 10. MIKROTIK OCTAL STRING TO BYTE CONVERSION
+// =====================================================
+
+function mikrotikStringToBytes(value) {
+    const bytes = [];
+
+    for (let i = 0; i < value.length;) {
+
+        if (
+            value[i] === "\\" &&
+            /^[0-7]{3}$/.test(value.substring(i + 1, i + 4))
+        ) {
+            bytes.push(
+                parseInt(value.substring(i + 1, i + 4), 8)
+            );
+
+            i += 4;
+
+        } else {
+            const codePoint = value.codePointAt(i);
+            const character = String.fromCodePoint(codePoint);
+
+            const encoded = new TextEncoder().encode(character);
+
+            for (const byte of encoded) {
+                bytes.push(byte);
+            }
+
+            i += character.length;
+        }
+    }
+
+    return new Uint8Array(bytes);
+}
+
+
+// =====================================================
+// 11. PURE JAVASCRIPT MD5 IMPLEMENTATION
+// =====================================================
+
+function md5Bytes(input) {
+    const inputLength = input.length;
+
+    const paddedLength =
+        Math.ceil((inputLength + 9) / 64) * 64;
+
+    const data = new Uint8Array(paddedLength);
+
+    data.set(input);
+
+    data[inputLength] = 0x80;
+
+    const bitLength = inputLength * 8;
+
+    const view = new DataView(data.buffer);
+
+    view.setUint32(
+        paddedLength - 8,
+        bitLength >>> 0,
+        true
+    );
+
+    view.setUint32(
+        paddedLength - 4,
+        Math.floor(bitLength / 4294967296),
+        true
+    );
+
+    const shifts = [
+        7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
+        5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,
+        4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,
+        6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21
+    ];
+
+    const constants = [];
+
+    for (let i = 0; i < 64; i++) {
+        constants.push(
+            Math.floor(
+                Math.abs(Math.sin(i + 1)) * 4294967296
+            ) >>> 0
+        );
+    }
+
+    let a0 = 0x67452301;
+    let b0 = 0xefcdab89;
+    let c0 = 0x98badcfe;
+    let d0 = 0x10325476;
+
+    function rotateLeft(value, amount) {
+        return (
+            (value << amount) |
+            (value >>> (32 - amount))
+        ) >>> 0;
+    }
+
+    for (let offset = 0; offset < paddedLength; offset += 64) {
+        const words = new Uint32Array(16);
+
+        for (let j = 0; j < 16; j++) {
+            words[j] = view.getUint32(
+                offset + j * 4,
+                true
+            );
+        }
+
+        let a = a0;
+        let b = b0;
+        let c = c0;
+        let d = d0;
+
+        for (let i = 0; i < 64; i++) {
+            let f;
+            let g;
+
+            if (i < 16) {
+                f = (b & c) | (~b & d);
+                g = i;
+            } else if (i < 32) {
+                f = (d & b) | (~d & c);
+                g = (5 * i + 1) % 16;
+            } else if (i < 48) {
+                f = b ^ c ^ d;
+                g = (3 * i + 5) % 16;
+            } else {
+                f = c ^ (b | ~d);
+                g = (7 * i) % 16;
+            }
+
+            const previousD = d;
+
+            d = c;
+            c = b;
+
+            const sum = (
+                a +
+                f +
+                constants[i] +
+                words[g]
+            ) >>> 0;
+
+            b = (
+                b + rotateLeft(sum, shifts[i])
+            ) >>> 0;
+
+            a = previousD;
+        }
+
+        a0 = (a0 + a) >>> 0;
+        b0 = (b0 + b) >>> 0;
+        c0 = (c0 + c) >>> 0;
+        d0 = (d0 + d) >>> 0;
+    }
+
+    const output = new Uint8Array(16);
+    const outputView = new DataView(output.buffer);
+
+    outputView.setUint32(0, a0, true);
+    outputView.setUint32(4, b0, true);
+    outputView.setUint32(8, c0, true);
+    outputView.setUint32(12, d0, true);
+
+    return output;
+}
+
+
+function bytesToHex(bytes) {
+    return Array.from(bytes)
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+
+// =====================================================
+// 12. CALCULATE MIKROTIK CHAP RESPONSE
+// =====================================================
+
+function calculateMikrotikChap(chapId, password, challenge) {
+    const idBytes = mikrotikStringToBytes(chapId);
+
+    const challengeBytes =
+        mikrotikStringToBytes(challenge);
+
+    const passwordBytes =
+        new TextEncoder().encode(password);
+
+    if (idBytes.length !== 1) {
+        throw new Error("Invalid MikroTik CHAP ID.");
+    }
+
+    if (challengeBytes.length !== 16) {
+        throw new Error("Invalid MikroTik CHAP challenge.");
+    }
+
+    const combined = new Uint8Array(
+        idBytes.length +
+        passwordBytes.length +
+        challengeBytes.length
+    );
+
+    let offset = 0;
+
+    combined.set(idBytes, offset);
+    offset += idBytes.length;
+
+    combined.set(passwordBytes, offset);
+    offset += passwordBytes.length;
+
+    combined.set(challengeBytes, offset);
+
+    return bytesToHex(md5Bytes(combined));
+}
+
+
+// =====================================================
+// 13. VERIFY HOTSPOT ACCOUNT WITH SUPABASE
+// =====================================================
+
+async function getHotspotStatus() {
+    const response = await fetch(ACCOUNT_AUTH_ENDPOINT, {
+        method: "POST",
+
+        headers: {
+            "apikey": SUPABASE_KEY,
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            action: "hotspot_status",
+            token: accountToken
+        })
+    });
+
+    let result;
+
+    try {
+        result = await response.json();
+    } catch {
+        throw new Error(
+            "Unable to read your WiFi account status."
+        );
+    }
+
+    if (!response.ok || result.success !== true) {
+        throw new Error(
+            result.error ||
+            result.message ||
+            "Unable to verify your WiFi subscription."
+        );
+    }
+
+    return result.hotspot;
+}
+
+
+// =====================================================
+// 14. SUBMIT LOGIN TO MIKROTIK
+// =====================================================
+
+function submitMikrotikLogin(parameters, credentials) {
+
+    if (
+        !parameters.loginUrl ||
+        !/^https?:\/\//i.test(parameters.loginUrl)
+    ) {
+        throw new Error("Invalid MikroTik login address.");
+    }
+
+    // Restrict the destination to the known hotspot login host.
+    const loginURL = new URL(parameters.loginUrl);
+
+    if (
+        loginURL.hostname !== "login.mampongwifi.com" &&
+        loginURL.hostname !== "192.168.88.1"
+    ) {
+        throw new Error(
+            "The supplied WiFi login address is not recognised."
+        );
+    }
+
+    if (!parameters.chapId || !parameters.chapChallenge) {
+        throw new Error(
+            "MikroTik did not provide the required CHAP information. Please reconnect to WiFi."
+        );
+    }
+
+    if (!credentials.username || !credentials.password) {
+        throw new Error(
+            "Your WiFi login credentials are unavailable."
+        );
+    }
+
+    // Calculate the CHAP response.
+    const chapResponse = calculateMikrotikChap(
+        parameters.chapId,
+        credentials.password,
+        parameters.chapChallenge
+    );
+
+    // Create a normal HTML form POST.
+    // This avoids fetch CORS restrictions.
+    const form = document.createElement("form");
+
+    form.method = "POST";
+    form.action = loginURL.href;
+    form.target = "_self";
+    form.style.display = "none";
+
+    function addField(name, value) {
+        const input = document.createElement("input");
+
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
+
+        form.appendChild(input);
+    }
+
+    addField("username", credentials.username);
+
+    // Send only the CHAP response, never the plaintext password.
+    addField("password", chapResponse);
+
+    if (parameters.originalUrl) {
+        addField("dst", parameters.originalUrl);
+    }
+
+    addField("popup", "true");
+
+    document.body.appendChild(form);
+
+    showNotice(
+        "Your subscription is verified. Sending your secure WiFi login to the router...",
+        "info"
+    );
+
+    form.submit();
+}
+
+
+// =====================================================
+// 15. MAIN HOTSPOT CONNECTION PROCESS
+// =====================================================
+
+async function connectHotspot() {
+
+    if (hotspotConnectionStarted) return;
+
+    const parameters = getHotspotParameters();
+
+    // Normal dashboard visit: no hotspot authentication required.
+    if (!parameters) {
+        return;
+    }
+
+    hotspotConnectionStarted = true;
+
+    if (parameters.error) {
+        console.warn(
+            "MikroTik supplied a hotspot error:",
+            parameters.error
+        );
+    }
+
+    showNotice(
+        "Checking your subscription and preparing your WiFi connection...",
+        "info"
+    );
+
+    try {
+
+        // Step 1: Verify subscription and provisioning status.
+        const hotspot = await getHotspotStatus();
+
+        if (!hotspot || hotspot.status !== "active") {
+
+            if (hotspot?.status === "payment_required") {
+                throw new Error(
+                    "You do not currently have an active subscription. Please purchase a WiFi package."
+                );
+            }
+
+            if (hotspot?.status === "provisioning_required") {
+                throw new Error(
+                    "Your WiFi account is being prepared. Please try again shortly."
+                );
+            }
+
+            if (
+                hotspot?.status === "pending" ||
+                hotspot?.status === "failed"
+            ) {
+                throw new Error(
+                    hotspot.message ||
+                    "Your WiFi account is not ready yet. Please try again shortly."
+                );
+            }
+
+            throw new Error(
+                hotspot?.message ||
+                "Your WiFi account could not be activated."
+            );
+        }
+
+        // Step 2: Read credentials returned by the trusted backend.
+        const credentials = hotspot.hotspot;
+
+        if (!credentials) {
+            throw new Error(
+                "Your MikroTik credentials were not returned by the server."
+            );
+        }
+
+        // Step 3: Calculate CHAP response and submit to MikroTik.
+        submitMikrotikLogin(parameters, credentials);
+
+    } catch (error) {
+
+        console.error("WiFi connection error:", error);
+
+        hotspotConnectionStarted = false;
+
+        showNotice(
+            error.message ||
+            "We could not connect your device. Please try again.",
+            "error"
+        );
+    }
+}
+
+
+// =====================================================
+// 16. FOOTER YEAR
 // =====================================================
 
 setText("currentYear", new Date().getFullYear());
 
+
 // =====================================================
-// 10. START DASHBOARD
+// 17. START DASHBOARD AND HOTSPOT AUTHENTICATION
 // =====================================================
 
-if (accountToken) {
-    loadDashboard();
+async function startDashboard() {
+
+    if (!accountToken) {
+        signOut();
+        return;
+    }
+
+    const loaded = await loadDashboard();
+
+    // Do not attempt hotspot authentication if the
+    // customer's dashboard data could not be loaded.
+    if (!loaded || !dashboardLoadedSuccessfully) {
+        return;
+    }
+
+    // Only connect when redirected from MikroTik.
+    const parameters = getHotspotParameters();
+
+    if (parameters) {
+        await connectHotspot();
+    }
 }
+
+startDashboard();
+
 </script>
 
 </body>
