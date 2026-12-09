@@ -172,6 +172,107 @@ button { cursor: pointer; }
     transform: translateY(-1px);
 }
 
+/* CONNECTION STATUS PANEL */
+
+.connection-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 21px;
+    margin-bottom: 27px;
+    box-shadow: var(--shadow);
+}
+
+.connection-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 17px;
+}
+
+.connection-card-header .section-heading {
+    margin-bottom: 5px;
+}
+
+.connection-description {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.retry-button {
+    border: 1px solid #ccebdc;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.retry-button:hover:not(:disabled) {
+    background: var(--green);
+    color: white;
+}
+
+.retry-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.connection-list {
+    display: grid;
+    gap: 10px;
+}
+
+.connection-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 13px;
+    background: #f8fafb;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.connection-label {
+    font-size: 12px;
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.connection-detail {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+    margin-top: 4px;
+}
+
+.connection-state {
+    font-size: 10px;
+    font-weight: 800;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.connection-state.pending { color: #a66b22; }
+.connection-state.success { color: var(--green-dark); }
+.connection-state.error { color: #c64b4b; }
+
+.connection-footer {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 13px;
+}
+
+/* SUBSCRIPTION CARD */
+
 .subscription-card {
     position: relative;
     overflow: hidden;
@@ -806,6 +907,17 @@ button { cursor: pointer; }
         grid-template-columns: 1fr;
         gap: 14px;
     }
+
+    .connection-card { padding: 16px; }
+
+    .connection-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .retry-button { width: 100%; }
+
+    .connection-row { padding: 11px 10px; }
 }
 </style>
 </head>
@@ -845,6 +957,82 @@ button { cursor: pointer; }
             <i class="fa-solid fa-plus"></i>
             Buy Data
         </a>
+    </section>
+
+    <!-- WIFI CONNECTION STATUS -->
+
+    <section class="connection-card" aria-live="polite">
+        <div class="connection-card-header">
+            <div>
+                <h2 class="section-heading">WiFi Connection Status</h2>
+                <p class="connection-description">
+                    Check your account service, subscription and MikroTik provisioning status.
+                </p>
+            </div>
+
+            <button type="button" class="retry-button" id="retryConnectionButton">
+                <i class="fa-solid fa-rotate"></i>
+                Retry Connection
+            </button>
+        </div>
+
+        <div class="connection-list">
+
+            <div class="connection-row">
+                <div>
+                    <div class="connection-label">Supabase API</div>
+                    <div class="connection-detail" id="supabaseDetail">
+                        Waiting for status check...
+                    </div>
+                </div>
+                <div class="connection-state pending" id="supabaseState">
+                    Checking
+                </div>
+            </div>
+
+            <div class="connection-row">
+                <div>
+                    <div class="connection-label">WiFi Subscription</div>
+                    <div class="connection-detail" id="subscriptionConnectionDetail">
+                        Waiting for account verification...
+                    </div>
+                </div>
+                <div class="connection-state pending" id="subscriptionConnectionState">
+                    Checking
+                </div>
+            </div>
+
+            <div class="connection-row">
+                <div>
+                    <div class="connection-label">MikroTik Provisioning</div>
+                    <div class="connection-detail" id="mikrotikDetail">
+                        Waiting for provisioning status...
+                    </div>
+                </div>
+                <div class="connection-state pending" id="mikrotikState">
+                    Checking
+                </div>
+            </div>
+
+            <div class="connection-row">
+                <div>
+                    <div class="connection-label">This Device</div>
+                    <div class="connection-detail" id="deviceDetail">
+                        Device login has not been confirmed yet.
+                    </div>
+                </div>
+                <div class="connection-state pending" id="deviceState">
+                    Not confirmed
+                </div>
+            </div>
+
+        </div>
+
+        <p class="connection-footer">
+            Note: A provisioned MikroTik account does not necessarily mean this device
+            is already connected. Device login is submitted separately through the
+            MikroTik hotspot login page.
+        </p>
     </section>
 
     <section id="activeSubscriptionSection" style="display:none;">
@@ -1077,6 +1265,7 @@ let customerPayments = [];
 
 let dashboardLoadedSuccessfully = false;
 let hotspotConnectionStarted = false;
+let connectionCheckInProgress = false;
 
 
 // =====================================================
@@ -1217,7 +1406,195 @@ function formatRemaining(seconds) {
 
 
 // =====================================================
-// 3. AUTHENTICATION
+// 3. CONNECTION STATUS DISPLAY HELPERS
+// =====================================================
+
+function setConnectionRow(
+    stateId,
+    detailId,
+    state,
+    detail,
+    type = "pending"
+) {
+    const stateElement = element(stateId);
+    const detailElement = element(detailId);
+
+    if (stateElement) {
+        stateElement.textContent = state;
+        stateElement.className = "connection-state " + type;
+    }
+
+    if (detailElement) {
+        detailElement.textContent = detail;
+    }
+}
+
+function setSupabaseStatus(reachable, detail) {
+    setConnectionRow(
+        "supabaseState",
+        "supabaseDetail",
+        reachable ? "Reachable" : "Unavailable",
+        detail,
+        reachable ? "success" : "error"
+    );
+}
+
+function updateHotspotMonitor(hotspot, apiReachable = true) {
+
+    setSupabaseStatus(
+        apiReachable,
+        apiReachable
+            ? "Supabase account service responded successfully."
+            : "Could not reach the Supabase account service."
+    );
+
+    if (!apiReachable) {
+        setConnectionRow(
+            "subscriptionConnectionState",
+            "subscriptionConnectionDetail",
+            "Not verified",
+            "The server could not verify your subscription.",
+            "error"
+        );
+
+        setConnectionRow(
+            "mikrotikState",
+            "mikrotikDetail",
+            "Unknown",
+            "Provisioning status could not be retrieved.",
+            "error"
+        );
+
+        return;
+    }
+
+    const status = String(
+        hotspot?.status || "unknown"
+    ).toLowerCase();
+
+    if (status === "active") {
+
+        setConnectionRow(
+            "subscriptionConnectionState",
+            "subscriptionConnectionDetail",
+            "Active",
+            "Your paid subscription is verified.",
+            "success"
+        );
+
+        setConnectionRow(
+            "mikrotikState",
+            "mikrotikDetail",
+            "Provisioned",
+            "The backend confirms your MikroTik account is ready.",
+            "success"
+        );
+
+    } else if (status === "provisioning_required") {
+
+        setConnectionRow(
+            "subscriptionConnectionState",
+            "subscriptionConnectionDetail",
+            "Paid / verified",
+            hotspot.message || "Your subscription has been verified.",
+            "success"
+        );
+
+        setConnectionRow(
+            "mikrotikState",
+            "mikrotikDetail",
+            "Preparing account",
+            hotspot.message || "MikroTik account provisioning is still pending.",
+            "pending"
+        );
+
+    } else if (status === "payment_required") {
+
+        setConnectionRow(
+            "subscriptionConnectionState",
+            "subscriptionConnectionDetail",
+            "No active plan",
+            hotspot.message || "Purchase a package to continue.",
+            "error"
+        );
+
+        setConnectionRow(
+            "mikrotikState",
+            "mikrotikDetail",
+            "Not provisioned",
+            "An active subscription is required before provisioning.",
+            "pending"
+        );
+
+    } else if (status === "pending") {
+
+        setConnectionRow(
+            "subscriptionConnectionState",
+            "subscriptionConnectionDetail",
+            "Pending",
+            hotspot.message || "Your account is awaiting verification.",
+            "pending"
+        );
+
+        setConnectionRow(
+            "mikrotikState",
+            "mikrotikDetail",
+            "Pending",
+            "MikroTik provisioning has not completed.",
+            "pending"
+        );
+
+    } else if (status === "failed") {
+
+        setConnectionRow(
+            "subscriptionConnectionState",
+            "subscriptionConnectionDetail",
+            "Needs attention",
+            hotspot.message || "Your account requires attention.",
+            "error"
+        );
+
+        setConnectionRow(
+            "mikrotikState",
+            "mikrotikDetail",
+            "Failed",
+            hotspot.message || "MikroTik provisioning failed.",
+            "error"
+        );
+
+    } else {
+
+        setConnectionRow(
+            "subscriptionConnectionState",
+            "subscriptionConnectionDetail",
+            "Unknown",
+            "The server returned an unrecognised account status.",
+            "error"
+        );
+
+        setConnectionRow(
+            "mikrotikState",
+            "mikrotikDetail",
+            "Unknown",
+            "Provisioning status could not be determined.",
+            "error"
+        );
+    }
+}
+
+function setDeviceStatus(state, detail, type = "pending") {
+    setConnectionRow(
+        "deviceState",
+        "deviceDetail",
+        state,
+        detail,
+        type
+    );
+}
+
+
+// =====================================================
+// 4. AUTHENTICATION
 // =====================================================
 
 function signOut() {
@@ -1239,7 +1616,7 @@ if (!accountToken) {
 
 
 // =====================================================
-// 4. LOAD DASHBOARD DATA FROM SUPABASE
+// 5. LOAD DASHBOARD DATA FROM SUPABASE
 // =====================================================
 
 async function loadDashboard() {
@@ -1358,7 +1735,7 @@ async function loadDashboard() {
 
 
 // =====================================================
-// 5. CUSTOMER INFORMATION
+// 6. CUSTOMER INFORMATION
 // =====================================================
 
 function renderCustomer(customer) {
@@ -1375,7 +1752,7 @@ function renderCustomer(customer) {
 
 
 // =====================================================
-// 6. SUBSCRIPTION DISPLAY
+// 7. SUBSCRIPTION DISPLAY
 // =====================================================
 
 function renderSubscription(subscription) {
@@ -1454,7 +1831,7 @@ function renderSubscription(subscription) {
 
 
 // =====================================================
-// 7. LIVE SUBSCRIPTION COUNTDOWN
+// 8. LIVE SUBSCRIPTION COUNTDOWN
 // =====================================================
 
 function updateCountdown() {
@@ -1539,7 +1916,7 @@ function updateCountdown() {
 
 
 // =====================================================
-// 8. RECENT PAYMENT HISTORY
+// 9. RECENT PAYMENT HISTORY
 // =====================================================
 
 function renderPayments(payments) {
@@ -1618,7 +1995,7 @@ function renderPayments(payments) {
 
 
 // =====================================================
-// 9. MIKROTIK HOTSPOT PARAMETER READING
+// 10. MIKROTIK HOTSPOT PARAMETER READING
 // =====================================================
 
 function getHotspotParameters() {
@@ -1641,7 +2018,7 @@ function getHotspotParameters() {
 
 
 // =====================================================
-// 10. MIKROTIK OCTAL STRING TO BYTE CONVERSION
+// 11. MIKROTIK OCTAL STRING TO BYTE CONVERSION
 // =====================================================
 
 function mikrotikStringToBytes(value) {
@@ -1678,7 +2055,7 @@ function mikrotikStringToBytes(value) {
 
 
 // =====================================================
-// 11. PURE JAVASCRIPT MD5 IMPLEMENTATION
+// 12. PURE JAVASCRIPT MD5 IMPLEMENTATION
 // =====================================================
 
 function md5Bytes(input) {
@@ -1807,7 +2184,6 @@ function md5Bytes(input) {
     return output;
 }
 
-
 function bytesToHex(bytes) {
     return Array.from(bytes)
         .map(byte => byte.toString(16).padStart(2, "0"))
@@ -1816,7 +2192,7 @@ function bytesToHex(bytes) {
 
 
 // =====================================================
-// 12. CALCULATE MIKROTIK CHAP RESPONSE
+// 13. CALCULATE MIKROTIK CHAP RESPONSE
 // =====================================================
 
 function calculateMikrotikChap(chapId, password, challenge) {
@@ -1857,7 +2233,7 @@ function calculateMikrotikChap(chapId, password, challenge) {
 
 
 // =====================================================
-// 13. VERIFY HOTSPOT ACCOUNT WITH SUPABASE
+// 14. VERIFY HOTSPOT ACCOUNT WITH SUPABASE
 // =====================================================
 
 async function getHotspotStatus() {
@@ -1893,16 +2269,117 @@ async function getHotspotStatus() {
         );
     }
 
+    if (!result.hotspot) {
+        throw new Error(
+            "The server did not return your WiFi account status."
+        );
+    }
+
     return result.hotspot;
 }
 
 
 // =====================================================
-// 14. SUBMIT LOGIN TO MIKROTIK
+// 15. REFRESH CONNECTION STATUS
 // =====================================================
 
+async function refreshConnectionStatus(options = {}) {
+
+    if (connectionCheckInProgress) {
+        return null;
+    }
+
+    connectionCheckInProgress = true;
+
+    const button = element("retryConnectionButton");
+    const shouldShowNotice = options.showNotice !== false;
+
+    if (button) {
+        button.disabled = true;
+        button.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Checking...';
+    }
+
+    setSupabaseStatus(
+        false,
+        "Contacting the Supabase account service..."
+    );
+
+    try {
+
+        const hotspot = await getHotspotStatus();
+
+        updateHotspotMonitor(hotspot, true);
+
+        const parameters = getHotspotParameters();
+
+        if (parameters && hotspot.status === "active") {
+
+            setDeviceStatus(
+                "Ready to retry",
+                "Your account is ready. The router login can now be retried.",
+                "success"
+            );
+
+        } else {
+
+            setDeviceStatus(
+                "Not confirmed",
+                "Device login is confirmed only after MikroTik accepts the login request.",
+                "pending"
+            );
+        }
+
+        if (shouldShowNotice) {
+            showNotice(
+                "Your WiFi account status has been refreshed.",
+                "success"
+            );
+        }
+
+        return hotspot;
+
+    } catch (error) {
+
+        console.error("Connection status check failed:", error);
+
+        updateHotspotMonitor(null, false);
+
+        setDeviceStatus(
+            "Not verified",
+            "The device connection status cannot be checked until the account service responds.",
+            "error"
+        );
+
+        if (shouldShowNotice) {
+            showNotice(
+                error.message ||
+                "Unable to refresh your WiFi connection status.",
+                "error"
+            );
+        }
+
+        return null;
+
+    } finally {
+
+        connectionCheckInProgress = false;
+
+        if (button) {
+            button.disabled = false;
+            button.innerHTML =
+                '<i class="fa-solid fa-rotate"></i> Retry Connection';
+        }
+    }
+}
+
+
+// =====================================================
+// 16. SUBMIT LOGIN TO MIKROTIK
+// =====================================================
 
 function submitMikrotikLogin(parameters, credentials) {
+
     if (!parameters.loginUrl) {
         throw new Error("MikroTik login address is missing.");
     }
@@ -1934,16 +2411,15 @@ function submitMikrotikLogin(parameters, credentials) {
         throw new Error("The generated CHAP response is invalid.");
     }
 
-    // Prevent an automatic redirect from repeatedly submitting
-    // the same CHAP challenge.
+    // Prevent repeated submission of the same CHAP challenge.
     const attemptKey =
         "mampong_wifi_chap_attempt_" +
         chapResponse;
 
     if (sessionStorage.getItem(attemptKey) === "submitted") {
         throw new Error(
-            "This WiFi login attempt has already been submitted. " +
-            "Reconnect to the WiFi network to receive a fresh login challenge."
+            "This WiFi login challenge has already been submitted. " +
+            "Reconnect to the WiFi network to receive a fresh login challenge, then retry."
         );
     }
 
@@ -1985,6 +2461,12 @@ function submitMikrotikLogin(parameters, credentials) {
     // Set the guard immediately before submitting.
     sessionStorage.setItem(attemptKey, "submitted");
 
+    setDeviceStatus(
+        "Login submitted",
+        "MikroTik is processing your login request. Acceptance is confirmed after the router completes authentication.",
+        "pending"
+    );
+
     showNotice(
         "Your subscription is verified. Connecting your device to WiFi...",
         "info"
@@ -1995,7 +2477,7 @@ function submitMikrotikLogin(parameters, credentials) {
 
 
 // =====================================================
-// 15. MAIN HOTSPOT CONNECTION PROCESS
+// 17. MAIN HOTSPOT CONNECTION PROCESS
 // =====================================================
 
 async function connectHotspot() {
@@ -2028,7 +2510,15 @@ async function connectHotspot() {
         // Step 1: Verify subscription and provisioning status.
         const hotspot = await getHotspotStatus();
 
+        updateHotspotMonitor(hotspot, true);
+
         if (!hotspot || hotspot.status !== "active") {
+
+            setDeviceStatus(
+                "Not connected",
+                "Your MikroTik login cannot proceed until your account is ready.",
+                "pending"
+            );
 
             if (hotspot?.status === "payment_required") {
                 throw new Error(
@@ -2086,14 +2576,94 @@ async function connectHotspot() {
 
 
 // =====================================================
-// 16. FOOTER YEAR
+// 18. RETRY CONNECTION BUTTON
+// =====================================================
+
+const retryConnectionButton = element("retryConnectionButton");
+
+if (retryConnectionButton) {
+
+    retryConnectionButton.addEventListener("click", async function() {
+
+        if (hotspotConnectionStarted || connectionCheckInProgress) {
+            return;
+        }
+
+        // Refresh the account and provisioning status first.
+        const hotspot = await refreshConnectionStatus({
+            showNotice: false
+        });
+
+        if (!hotspot) {
+            return;
+        }
+
+        // Do not attempt login if the backend has not provisioned
+        // the customer's MikroTik account.
+        if (hotspot.status !== "active") {
+
+            showNotice(
+                hotspot.message ||
+                "Your WiFi account is not ready yet. Please try again shortly.",
+                "error"
+            );
+
+            return;
+        }
+
+        const parameters = getHotspotParameters();
+
+        // A normal dashboard visit does not contain a fresh
+        // MikroTik CHAP challenge.
+        if (!parameters) {
+
+            showNotice(
+                "Your account and MikroTik provisioning are ready. To retry device login, reconnect to the Asante Mampong WiFi network so MikroTik can issue a fresh login challenge.",
+                "info"
+            );
+
+            return;
+        }
+
+        try {
+
+            const credentials = hotspot.hotspot;
+
+            if (!credentials?.username || !credentials?.password) {
+                throw new Error(
+                    "Your MikroTik login credentials were not returned by the server."
+                );
+            }
+
+            hotspotConnectionStarted = true;
+
+            submitMikrotikLogin(parameters, credentials);
+
+        } catch (error) {
+
+            hotspotConnectionStarted = false;
+
+            console.error("Retry connection error:", error);
+
+            showNotice(
+                error.message ||
+                "Unable to retry your WiFi connection.",
+                "error"
+            );
+        }
+    });
+}
+
+
+// =====================================================
+// 19. FOOTER YEAR
 // =====================================================
 
 setText("currentYear", new Date().getFullYear());
 
 
 // =====================================================
-// 17. START DASHBOARD AND HOTSPOT AUTHENTICATION
+// 20. START DASHBOARD AND HOTSPOT AUTHENTICATION
 // =====================================================
 
 async function startDashboard() {
@@ -2108,14 +2678,26 @@ async function startDashboard() {
     // Do not attempt hotspot authentication if the
     // customer's dashboard data could not be loaded.
     if (!loaded || !dashboardLoadedSuccessfully) {
+        setSupabaseStatus(
+            false,
+            "The dashboard could not load the account data."
+        );
+
         return;
     }
 
-    // Only connect when redirected from MikroTik.
+    // If redirected from MikroTik, verify account status
+    // and proceed with the CHAP login process.
     const parameters = getHotspotParameters();
 
     if (parameters) {
         await connectHotspot();
+    } else {
+        // On an ordinary dashboard visit, show the
+        // current account and MikroTik provisioning status.
+        await refreshConnectionStatus({
+            showNotice: false
+        });
     }
 }
 
