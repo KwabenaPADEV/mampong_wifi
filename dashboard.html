@@ -1901,48 +1901,65 @@ async function getHotspotStatus() {
 // 14. SUBMIT LOGIN TO MIKROTIK
 // =====================================================
 
-function submitMikrotikLogin(parameters, credentials) {
 
-    if (
-        !parameters.loginUrl ||
-        !/^https?:\/\//i.test(parameters.loginUrl)
-    ) {
-        throw new Error("Invalid MikroTik login address.");
+function submitMikrotikLogin(parameters, credentials) {
+    if (!parameters.loginUrl) {
+        throw new Error("MikroTik login address is missing.");
     }
 
-    // Restrict the destination to the known hotspot login host.
     const loginURL = new URL(parameters.loginUrl);
 
     if (
-        loginURL.hostname !== "login.mampongwifi.com" &&
-        loginURL.hostname !== "192.168.88.1"
+        !["http:", "https:"].includes(loginURL.protocol) ||
+        !["login.mampongwifi.com", "192.168.88.1"].includes(loginURL.hostname)
     ) {
-        throw new Error(
-            "The supplied WiFi login address is not recognised."
-        );
+        throw new Error("The supplied WiFi login address is not recognised.");
     }
 
     if (!parameters.chapId || !parameters.chapChallenge) {
-        throw new Error(
-            "MikroTik did not provide the required CHAP information. Please reconnect to WiFi."
-        );
+        throw new Error("MikroTik did not provide the required CHAP information.");
     }
 
     if (!credentials.username || !credentials.password) {
-        throw new Error(
-            "Your WiFi login credentials are unavailable."
-        );
+        throw new Error("Your WiFi login credentials are unavailable.");
     }
 
-    // Calculate the CHAP response.
     const chapResponse = calculateMikrotikChap(
         parameters.chapId,
         credentials.password,
         parameters.chapChallenge
     );
 
-    // Create a normal HTML form POST.
-    // This avoids fetch CORS restrictions.
+    if (!/^[a-f0-9]{32}$/i.test(chapResponse)) {
+        throw new Error("The generated CHAP response is invalid.");
+    }
+
+    // Prevent an automatic redirect from repeatedly submitting
+    // the same CHAP challenge.
+    const attemptKey =
+        "mampong_wifi_chap_attempt_" +
+        chapResponse;
+
+    if (sessionStorage.getItem(attemptKey) === "submitted") {
+        throw new Error(
+            "This WiFi login attempt has already been submitted. " +
+            "Reconnect to the WiFi network to receive a fresh login challenge."
+        );
+    }
+
+    // Return to the clean dashboard after successful authentication.
+    const destination =
+        window.location.origin + window.location.pathname;
+
+    // Diagnostic information only. Never log the password or digest.
+    console.info("MikroTik CHAP diagnostics:", {
+        chapIdBytes: mikrotikStringToBytes(parameters.chapId).length,
+        challengeBytes: mikrotikStringToBytes(parameters.chapChallenge).length,
+        responseLength: chapResponse.length,
+        responseIsValidHex: /^[a-f0-9]{32}$/i.test(chapResponse),
+        loginHost: loginURL.hostname
+    });
+
     const form = document.createElement("form");
 
     form.method = "POST";
@@ -1952,29 +1969,24 @@ function submitMikrotikLogin(parameters, credentials) {
 
     function addField(name, value) {
         const input = document.createElement("input");
-
         input.type = "hidden";
         input.name = name;
         input.value = value;
-
         form.appendChild(input);
     }
 
     addField("username", credentials.username);
-
-    // Send only the CHAP response, never the plaintext password.
     addField("password", chapResponse);
-
-    if (parameters.originalUrl) {
-        addField("dst", parameters.originalUrl);
-    }
-
+    addField("dst", destination);
     addField("popup", "true");
 
     document.body.appendChild(form);
 
+    // Set the guard immediately before submitting.
+    sessionStorage.setItem(attemptKey, "submitted");
+
     showNotice(
-        "Your subscription is verified. Sending your secure WiFi login to the router...",
+        "Your subscription is verified. Connecting your device to WiFi...",
         "info"
     );
 
