@@ -546,99 +546,6 @@ button { cursor: pointer; }
     line-height: 1.7;
 }
 
-.payments-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px;
-    box-shadow: var(--shadow);
-    margin-bottom: 30px;
-}
-
-.payment-list {
-    display: flex;
-    flex-direction: column;
-}
-
-.payment-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.payment-row:last-child { border-bottom: none; }
-
-.payment-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-}
-
-.payment-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    color: var(--green);
-    background: var(--green-soft);
-    flex-shrink: 0;
-}
-
-.payment-name {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--navy);
-    overflow-wrap: anywhere;
-}
-
-.payment-date {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 4px;
-}
-
-.payment-right {
-    text-align: right;
-    flex-shrink: 0;
-}
-
-.payment-amount {
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.payment-status {
-    display: inline-block;
-    margin-top: 5px;
-    font-size: 9px;
-    font-weight: 800;
-    color: var(--green-dark);
-    background: var(--green-soft);
-    border-radius: 20px;
-    padding: 4px 8px;
-    text-transform: uppercase;
-}
-
-.payment-status.failed,
-.payment-status.abandoned,
-.payment-status.pending {
-    color: #a66b22;
-    background: #fff5e5;
-}
-
-.no-payments {
-    padding: 24px 10px;
-    color: var(--muted);
-    font-size: 12px;
-    text-align: center;
-}
-
 .account-card {
     background: white;
     border: 1px solid var(--border);
@@ -700,6 +607,20 @@ button { cursor: pointer; }
     background: #fff0f0;
     color: #a83f3f;
     border: 1px solid #f3d4d4;
+}
+
+.notice.info {
+    display: block;
+    background: #edf5fb;
+    color: #245d83;
+    border: 1px solid #d5e8f5;
+}
+
+.notice.success {
+    display: block;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    border: 1px solid #cdebdc;
 }
 
 .loading {
@@ -785,7 +706,6 @@ button { cursor: pointer; }
 
     .price-amount { font-size: 22px; }
 
-    .payments-card,
     .account-card { padding: 16px; }
 
     .account-details {
@@ -819,7 +739,7 @@ button { cursor: pointer; }
 
 <main class="container" id="dashboardContainer">
 
-    <div id="notice" class="notice"></div>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
 
     <section class="welcome">
         <div>
@@ -981,16 +901,13 @@ button { cursor: pointer; }
         <div>
             <h3>Important Subscription Information</h3>
             <p>
-                Your subscription begins immediately after successful payment and continues
-                running even when you are offline. If you purchase a new package while your
-                current subscription is active, the new package will be scheduled to begin
-                after your current subscription expires.
+                Your subscription begins according to your payment and
+                subscription schedule. If you purchase a new package while
+                your current subscription is active, the new package will
+                be scheduled to begin after your current subscription expires.
             </p>
         </div>
     </section>
-
-    <!-- Recent Payments is intentionally hidden.
-         The JavaScript safely handles the missing paymentList element. -->
 
     <section class="account-card">
         <h2 class="section-heading">Account Information</h2>
@@ -1036,7 +953,7 @@ button { cursor: pointer; }
 "use strict";
 
 // =====================================================
-// 1. SUPABASE CONFIGURATION
+// 1. CONFIGURATION
 // =====================================================
 
 const SUPABASE_URL =
@@ -1048,21 +965,31 @@ const SUPABASE_KEY =
 const DASHBOARD_ENDPOINT =
     SUPABASE_URL + "/functions/v1/paystack-payment";
 
+const ACCOUNT_AUTH_ENDPOINT =
+    SUPABASE_URL + "/functions/v1/account-auth";
+
+const HOTSPOT_STORAGE_KEY =
+    "mampong_hotspot_context";
+
 const accountToken =
     sessionStorage.getItem("lerynova_session");
 
 let countdownInterval = null;
-let subscriptionExpiry = null;
 let subscriptionStart = null;
-let lastServerTime = null;
+let subscriptionExpiry = null;
+let serverTimeAtResponse = null;
+let browserTimeAtResponse = null;
+
 let customerSubscription = null;
 let customerPayments = [];
+
+let hotspotAuthenticationStarted = false;
 
 // =====================================================
 // 2. GENERAL HELPERS
 // =====================================================
 
-const element = (id) => document.getElementById(id);
+const element = id => document.getElementById(id);
 
 function setText(id, value) {
     const target = element(id);
@@ -1087,20 +1014,22 @@ function hideNotice() {
     notice.textContent = "";
 }
 
+function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 function formatMoney(amount) {
     const value = Number(amount);
 
-    if (!Number.isFinite(value)) {
-        return "GH₵0.00";
-    }
-
-    return "GH₵" + value.toFixed(2);
+    return Number.isFinite(value)
+        ? "GH₵" + value.toFixed(2)
+        : "GH₵0.00";
 }
 
-function formatDate(dateValue) {
-    if (!dateValue) return "--";
+function formatDate(value) {
+    if (!value) return "--";
 
-    const date = new Date(dateValue);
+    const date = new Date(value);
 
     if (Number.isNaN(date.getTime())) return "--";
 
@@ -1113,10 +1042,10 @@ function formatDate(dateValue) {
     });
 }
 
-function formatShortDate(dateValue) {
-    if (!dateValue) return "--";
+function formatShortDate(value) {
+    if (!value) return "--";
 
-    const date = new Date(dateValue);
+    const date = new Date(value);
 
     if (Number.isNaN(date.getTime())) return "--";
 
@@ -1142,17 +1071,13 @@ function getInitials(name) {
 }
 
 function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function(character) {
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
-
-        return entities[character];
-    });
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
 }
 
 function formatDuration(hours) {
@@ -1169,11 +1094,9 @@ function formatDuration(hours) {
     const days = Math.floor(duration / 24);
     const remainingHours = duration % 24;
 
-    if (remainingHours === 0) {
-        return days + (days === 1 ? " Day" : " Days");
-    }
-
-    return days + "d " + remainingHours + "h";
+    return remainingHours === 0
+        ? days + (days === 1 ? " Day" : " Days")
+        : days + "d " + remainingHours + "h";
 }
 
 function formatRemaining(seconds) {
@@ -1183,19 +1106,168 @@ function formatRemaining(seconds) {
     const hours = Math.floor((total % 86400) / 3600);
     const minutes = Math.floor((total % 3600) / 60);
 
-    if (days > 0) {
-        return days + "d " + hours + "h";
-    }
-
-    if (hours > 0) {
-        return hours + "h " + minutes + "m";
-    }
+    if (days > 0) return days + "d " + hours + "h";
+    if (hours > 0) return hours + "h " + minutes + "m";
 
     return minutes + "m";
 }
 
 // =====================================================
-// 3. AUTHENTICATION
+// 3. PRESERVE MIKROTIK REDIRECT PARAMETERS
+// =====================================================
+
+function getHotspotContext() {
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("hotspot") === "1") {
+        const context = {
+            login_url: params.get("login_url") || "",
+            original_url: params.get("original_url") || "",
+            chap_id: params.get("chap_id") || "",
+            chap_challenge: params.get("chap_challenge") || "",
+            mac: params.get("mac") || "",
+            ip: params.get("ip") || "",
+            error: params.get("error") || ""
+        };
+
+        sessionStorage.setItem(
+            HOTSPOT_STORAGE_KEY,
+            JSON.stringify(context)
+        );
+
+        return context;
+    }
+
+    try {
+        return JSON.parse(
+            sessionStorage.getItem(HOTSPOT_STORAGE_KEY) || "null"
+        );
+    } catch {
+        return null;
+    }
+}
+
+const hotspotContext = getHotspotContext();
+
+// =====================================================
+// 4. MD5 FOR MIKROTIK HTTP-CHAP
+// =====================================================
+
+function md5Hex(message) {
+    const bytes = new TextEncoder().encode(message);
+    const length = Math.ceil((bytes.length + 9) / 64) * 64;
+
+    const buffer = new Uint8Array(length);
+    buffer.set(bytes);
+    buffer[bytes.length] = 0x80;
+
+    const view = new DataView(buffer.buffer);
+    const bitLength = bytes.length * 8;
+
+    view.setUint32(length - 8, bitLength >>> 0, true);
+    view.setUint32(
+        length - 4,
+        Math.floor(bitLength / 4294967296),
+        true
+    );
+
+    const shifts = [
+        7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
+        5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,
+        4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,
+        6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21
+    ];
+
+    const constants = Array.from(
+        { length: 64 },
+        (_, i) => Math.floor(
+            Math.abs(Math.sin(i + 1)) * 4294967296
+        ) >>> 0
+    );
+
+    let a0 = 0x67452301;
+    let b0 = 0xefcdab89;
+    let c0 = 0x98badcfe;
+    let d0 = 0x10325476;
+
+    function rotateLeft(value, amount) {
+        return (value << amount) | (value >>> (32 - amount));
+    }
+
+    for (let offset = 0; offset < length; offset += 64) {
+        const words = [];
+
+        for (let i = 0; i < 16; i++) {
+            words[i] = view.getUint32(offset + i * 4, true);
+        }
+
+        let A = a0;
+        let B = b0;
+        let C = c0;
+        let D = d0;
+
+        for (let i = 0; i < 64; i++) {
+            let F;
+            let g;
+
+            if (i < 16) {
+                F = (B & C) | (~B & D);
+                g = i;
+            } else if (i < 32) {
+                F = (D & B) | (~D & C);
+                g = (5 * i + 1) % 16;
+            } else if (i < 48) {
+                F = B ^ C ^ D;
+                g = (3 * i + 5) % 16;
+            } else {
+                F = C ^ (B | ~D);
+                g = (7 * i) % 16;
+            }
+
+            const previousD = D;
+
+            D = C;
+            C = B;
+
+            const sum = (
+                A + F + constants[i] + words[g]
+            ) >>> 0;
+
+            B = (
+                B + rotateLeft(sum, shifts[i])
+            ) >>> 0;
+
+            A = previousD;
+        }
+
+        a0 = (a0 + A) >>> 0;
+        b0 = (b0 + B) >>> 0;
+        c0 = (c0 + C) >>> 0;
+        d0 = (d0 + D) >>> 0;
+    }
+
+    function wordToHex(word) {
+        let output = "";
+
+        for (let i = 0; i < 4; i++) {
+            output += (
+                (word >>> (i * 8)) & 255
+            ).toString(16).padStart(2, "0");
+        }
+
+        return output;
+    }
+
+    return (
+        wordToHex(a0) +
+        wordToHex(b0) +
+        wordToHex(c0) +
+        wordToHex(d0)
+    );
+}
+
+// =====================================================
+// 5. SIGN OUT
 // =====================================================
 
 function signOut() {
@@ -1205,229 +1277,46 @@ function signOut() {
     window.location.href = "index.html";
 }
 
-const logoutButton = element("logoutButton");
-
-if (logoutButton) {
-    logoutButton.addEventListener("click", signOut);
-}
-
-if (!accountToken) {
-    signOut();
-}
+element("logoutButton").addEventListener("click", signOut);
 
 // =====================================================
-// 4. LOAD DASHBOARD DATA FROM SUPABASE
-// =====================================================
-
-async function loadDashboard() {
-    const dashboardContainer = element("dashboardContainer");
-
-    if (dashboardContainer) {
-        dashboardContainer.classList.add("loading");
-    }
-
-    try {
-        const response = await fetch(DASHBOARD_ENDPOINT, {
-            method: "POST",
-            headers: {
-                "Authorization": "Bearer " + accountToken,
-                "apikey": SUPABASE_KEY,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                action: "dashboard"
-            })
-        });
-
-        let result;
-
-        try {
-            result = await response.json();
-        } catch {
-            throw new Error("The server returned an invalid response. Please try again.");
-        }
-
-        if (response.status === 401 || response.status === 403) {
-            signOut();
-            return;
-        }
-
-        if (!response.ok || !result || result.success === false) {
-            throw new Error(
-                result?.error ||
-                result?.message ||
-                "Unable to load your dashboard. Please try again."
-            );
-        }
-
-        if (!result.customer) {
-            throw new Error("Your customer account information could not be found.");
-        }
-
-        hideNotice();
-
-        customerSubscription = result.subscription || null;
-
-        customerPayments = Array.isArray(result.recent_payments)
-            ? result.recent_payments
-            : [];
-
-        if (result.server_time) {
-            lastServerTime = new Date(result.server_time).getTime();
-        } else {
-            lastServerTime = Date.now();
-        }
-
-        renderCustomer(result.customer);
-        renderSubscription(customerSubscription);
-        renderPayments(customerPayments);
-
-    } catch (error) {
-        console.error("Dashboard loading error:", error);
-
-        showNotice(
-            error.message || "Unable to connect to the server. Please refresh the page."
-        );
-
-        const savedUser = sessionStorage.getItem("loggedInUser");
-
-        if (savedUser) {
-            try {
-                const user = JSON.parse(savedUser);
-
-                renderCustomer({
-                    full_name: user.full_name || user.name || "Customer",
-                    phone: user.phone || "",
-                    email: user.email || ""
-                });
-            } catch {
-                // Ignore invalid local profile data.
-            }
-        }
-
-        // FIX: Recent Payments is currently hidden.
-        // Only update paymentList if that element exists.
-        const paymentList = element("paymentList");
-
-        if (paymentList) {
-            paymentList.innerHTML =
-                '<div class="no-payments">Payment history is currently unavailable.</div>';
-        }
-
-    } finally {
-        if (dashboardContainer) {
-            dashboardContainer.classList.remove("loading");
-        }
-    }
-}
-
-// =====================================================
-// 5. CUSTOMER INFORMATION
+// 6. CUSTOMER INFORMATION
 // =====================================================
 
 function renderCustomer(customer) {
     const name = customer.full_name || "Customer";
-    const phone = customer.phone || "--";
-    const email = customer.email || "--";
 
     setText("customerName", name);
     setText("accountName", name);
-    setText("accountPhone", phone);
-    setText("accountEmail", email);
+    setText("accountPhone", customer.phone || "--");
+    setText("accountEmail", customer.email || "--");
     setText("profileAvatar", getInitials(name));
 }
 
 // =====================================================
-// 6. SUBSCRIPTION DISPLAY
+// 7. SUBSCRIPTION COUNTDOWN
 // =====================================================
 
-function renderSubscription(subscription) {
-    const activeSection = element("activeSubscriptionSection");
-    const emptySection = element("emptySubscriptionSection");
-
-    if (countdownInterval) {
-        clearInterval(countdownInterval);
-        countdownInterval = null;
+function getEstimatedServerTime() {
+    if (
+        serverTimeAtResponse === null ||
+        browserTimeAtResponse === null
+    ) {
+        return Date.now();
     }
 
-    const isValidSubscription = subscription &&
-        subscription.expires_at &&
-        subscription.starts_at &&
-        new Date(subscription.expires_at).getTime() > Date.now() &&
-        String(subscription.status || "").toLowerCase() === "active";
-
-    if (!isValidSubscription) {
-        if (activeSection) activeSection.style.display = "none";
-        if (emptySection) emptySection.style.display = "block";
-
-        setText("overviewDuration", "--");
-        setText("overviewRemaining", "Expired");
-
-        setText(
-            "overviewLastPurchase",
-            customerPayments.length > 0
-                ? formatShortDate(customerPayments[0].paid_at || customerPayments[0].verified_at)
-                : "--"
-        );
-
-        return;
-    }
-
-    if (activeSection) activeSection.style.display = "block";
-    if (emptySection) emptySection.style.display = "none";
-
-    const amount = subscription.amount_ghs;
-    const duration = Number(subscription.duration_hours) || 0;
-
-    subscriptionStart = new Date(subscription.starts_at).getTime();
-    subscriptionExpiry = new Date(subscription.expires_at).getTime();
-
-    setText(
-        "packageName",
-        subscription.package_name ||
-        subscription.package_id ||
-        "Internet Package"
-    );
-
-    setText("subscriptionAmount", formatMoney(amount));
-
-    const statusElement = element("subscriptionStatus");
-
-    if (statusElement) {
-        statusElement.innerHTML =
-            '<span class="status-dot"></span> Active';
-
-        statusElement.style.background = "";
-        statusElement.style.color = "";
-    }
-
-    setText("activationDate", formatDate(subscription.starts_at));
-    setText("expiryDate", formatDate(subscription.expires_at));
-    setText("overviewDuration", formatDuration(duration));
-
-    updateCountdown();
-
-    countdownInterval = setInterval(updateCountdown, 1000);
+    return serverTimeAtResponse +
+        (Date.now() - browserTimeAtResponse);
 }
-
-// =====================================================
-// 7. LIVE SUBSCRIPTION COUNTDOWN
-// =====================================================
 
 function updateCountdown() {
     if (!subscriptionExpiry || !subscriptionStart) return;
 
-    const elapsedSinceServerResponse = lastServerTime
-        ? Date.now() - lastServerTime
-        : 0;
-
-    const estimatedServerNow = lastServerTime
-        ? lastServerTime + elapsedSinceServerResponse
-        : Date.now();
+    const now = getEstimatedServerTime();
 
     const remaining = Math.max(
         0,
-        Math.floor((subscriptionExpiry - estimatedServerNow) / 1000)
+        Math.floor((subscriptionExpiry - now) / 1000)
     );
 
     const days = Math.floor(remaining / 86400);
@@ -1447,7 +1336,7 @@ function updateCountdown() {
 
     const elapsed = Math.max(
         0,
-        Math.min(totalDuration, estimatedServerNow - subscriptionStart)
+        Math.min(totalDuration, now - subscriptionStart)
     );
 
     const percentage = Math.min(
@@ -1461,7 +1350,10 @@ function updateCountdown() {
         progressFill.style.width = percentage.toFixed(2) + "%";
     }
 
-    setText("progressPercentage", Math.round(percentage) + "%");
+    setText(
+        "progressPercentage",
+        Math.round(percentage) + "%"
+    );
 
     setText(
         "overviewRemaining",
@@ -1469,14 +1361,14 @@ function updateCountdown() {
     );
 
     if (remaining <= 0) {
-        const statusElement = element("subscriptionStatus");
+        const status = element("subscriptionStatus");
 
-        if (statusElement) {
-            statusElement.innerHTML =
+        if (status) {
+            status.innerHTML =
                 '<span class="status-dot"></span> Expired';
 
-            statusElement.style.background = "rgba(220,83,83,.2)";
-            statusElement.style.color = "#ffb0b0";
+            status.style.background = "rgba(220,83,83,.2)";
+            status.style.color = "#ffb0b0";
         }
 
         if (countdownInterval) {
@@ -1484,35 +1376,89 @@ function updateCountdown() {
             countdownInterval = null;
         }
 
-        setTimeout(() => {
-            const activeSection = element("activeSubscriptionSection");
-            const emptySection = element("emptySubscriptionSection");
-
-            if (activeSection) activeSection.style.display = "none";
-            if (emptySection) emptySection.style.display = "block";
-        }, 1000);
+        element("activeSubscriptionSection").style.display = "none";
+        element("emptySubscriptionSection").style.display = "block";
     }
 }
 
 // =====================================================
-// 8. RECENT PAYMENT HISTORY
+// 8. RENDER SUBSCRIPTION
+// =====================================================
+
+function renderSubscription(subscription) {
+    const activeSection = element("activeSubscriptionSection");
+    const emptySection = element("emptySubscriptionSection");
+
+    if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+    }
+
+    const now = getEstimatedServerTime();
+
+    const isActive =
+        subscription &&
+        subscription.starts_at &&
+        subscription.expires_at &&
+        new Date(subscription.starts_at).getTime() <= now &&
+        new Date(subscription.expires_at).getTime() > now &&
+        String(subscription.status || "").toLowerCase() === "active";
+
+    if (!isActive) {
+        activeSection.style.display = "none";
+        emptySection.style.display = "block";
+
+        setText("overviewDuration", "--");
+        setText("overviewRemaining", "Expired");
+
+        return;
+    }
+
+    activeSection.style.display = "block";
+    emptySection.style.display = "none";
+
+    subscriptionStart = new Date(subscription.starts_at).getTime();
+    subscriptionExpiry = new Date(subscription.expires_at).getTime();
+
+    setText(
+        "packageName",
+        subscription.package_name ||
+        subscription.package_id ||
+        "Internet Package"
+    );
+
+    setText(
+        "subscriptionAmount",
+        formatMoney(subscription.amount_ghs)
+    );
+
+    const status = element("subscriptionStatus");
+
+    status.innerHTML =
+        '<span class="status-dot"></span> Active';
+
+    status.style.background = "";
+    status.style.color = "";
+
+    setText("activationDate", formatDate(subscription.starts_at));
+    setText("expiryDate", formatDate(subscription.expires_at));
+
+    setText(
+        "overviewDuration",
+        formatDuration(subscription.duration_hours)
+    );
+
+    updateCountdown();
+
+    countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+// =====================================================
+// 9. PAYMENT OVERVIEW
 // =====================================================
 
 function renderPayments(payments) {
-    const paymentList = element("paymentList");
-
-    // FIX: The Recent Payments section is commented out in the HTML.
-    // Do not attempt to write to an element that does not exist.
-
     if (!payments || payments.length === 0) {
-        if (paymentList) {
-            paymentList.innerHTML =
-                '<div class="no-payments">' +
-                '<i class="fa-regular fa-credit-card"></i><br><br>' +
-                'You have no payment transactions yet.' +
-                '</div>';
-        }
-
         setText("overviewLastPurchase", "--");
         return;
     }
@@ -1522,74 +1468,367 @@ function renderPayments(payments) {
     setText(
         "overviewLastPurchase",
         formatShortDate(
-            latestPayment.paid_at || latestPayment.verified_at
+            latestPayment.paid_at ||
+            latestPayment.verified_at
         )
     );
-
-    // The overview still displays the latest purchase date.
-    // Payment history is rendered only if its HTML section is enabled.
-    if (!paymentList) return;
-
-    paymentList.innerHTML = payments.map(payment => {
-        const packageName =
-            payment.package_name ||
-            payment.package_id ||
-            "Internet Package";
-
-        const status = String(payment.status || "pending").toLowerCase();
-
-        const safeStatus = escapeHTML(status);
-        const safePackage = escapeHTML(packageName);
-
-        const reference = payment.reference
-            ? escapeHTML(payment.reference)
-            : "";
-
-        const paymentDate = formatDate(
-            payment.paid_at || payment.verified_at
-        );
-
-        return `
-            <div class="payment-row">
-                <div class="payment-left">
-                    <div class="payment-icon">
-                        <i class="fa-solid fa-receipt"></i>
-                    </div>
-                    <div>
-                        <div class="payment-name">${safePackage}</div>
-                        <div class="payment-date">
-                            ${escapeHTML(paymentDate)}
-                            ${reference ? " · " + reference : ""}
-                        </div>
-                    </div>
-                </div>
-
-                <div class="payment-right">
-                    <div class="payment-amount">
-                        ${formatMoney(payment.amount_ghs)}
-                    </div>
-                    <span class="payment-status ${safeStatus}">
-                        ${safeStatus}
-                    </span>
-                </div>
-            </div>
-        `;
-    }).join("");
 }
 
 // =====================================================
-// 9. FOOTER YEAR
+// 10. MIKROTIK AUTHENTICATION
+// =====================================================
+
+async function authenticateMikroTik() {
+    if (
+        !hotspotContext ||
+        !accountToken ||
+        hotspotAuthenticationStarted
+    ) {
+        return;
+    }
+
+    hotspotAuthenticationStarted = true;
+
+    const {
+        login_url,
+        original_url,
+        chap_id,
+        chap_challenge
+    } = hotspotContext;
+
+    if (!login_url || !chap_id || !chap_challenge) {
+        hotspotAuthenticationStarted = false;
+
+        showNotice(
+            "The WiFi login information is incomplete. Please reconnect to the WiFi network."
+        );
+
+        return;
+    }
+
+    let routerLogin;
+
+    try {
+        routerLogin = new URL(login_url);
+    } catch {
+        hotspotAuthenticationStarted = false;
+        showNotice("Invalid MikroTik login address.");
+        return;
+    }
+
+    const allowedHosts = [
+        "192.168.88.1",
+        "login.mampongwifi.com"
+    ];
+
+    if (
+        !["http:", "https:"].includes(routerLogin.protocol) ||
+        !allowedHosts.includes(routerLogin.hostname)
+    ) {
+        hotspotAuthenticationStarted = false;
+
+        showNotice(
+            "The router login address could not be verified."
+        );
+
+        return;
+    }
+
+    if (!/^[a-fA-F0-9]{32}$/.test(chap_challenge)) {
+        hotspotAuthenticationStarted = false;
+
+        showNotice(
+            "The router security challenge is invalid. Reconnect to WiFi."
+        );
+
+        return;
+    }
+
+    const attemptKey =
+        "mampong_chap_attempt_" + chap_challenge;
+
+    if (sessionStorage.getItem(attemptKey)) {
+        hotspotAuthenticationStarted = false;
+        return;
+    }
+
+    showNotice(
+        "Checking your subscription and preparing your internet connection...",
+        "info"
+    );
+
+    try {
+        let credentials = null;
+
+        for (let attempt = 0; attempt < 10; attempt++) {
+            const response = await fetch(
+                ACCOUNT_AUTH_ENDPOINT,
+                {
+                    method: "POST",
+                    headers: {
+                        "Authorization": "Bearer " + accountToken,
+                        "apikey": SUPABASE_KEY,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        action: "hotspot_status"
+                    })
+                }
+            );
+
+            let result;
+
+            try {
+                result = await response.json();
+            } catch {
+                throw new Error(
+                    "Invalid response from the Hotspot server."
+                );
+            }
+
+            if (
+                response.status === 401 ||
+                response.status === 403
+            ) {
+                signOut();
+                return;
+            }
+
+            if (!response.ok || result.success === false) {
+                throw new Error(
+                    result.error ||
+                    result.message ||
+                    "Unable to verify your WiFi account."
+                );
+            }
+
+            if (
+                String(result.status || "").toLowerCase() === "active"
+            ) {
+                credentials = result.hotspot || null;
+            }
+
+            if (
+                credentials?.username &&
+                credentials?.password
+            ) {
+                break;
+            }
+
+            if (attempt < 9) {
+                await wait(3000);
+            }
+        }
+
+        if (
+            !credentials?.username ||
+            !credentials?.password
+        ) {
+            hotspotAuthenticationStarted = false;
+
+            showNotice(
+                "Your subscription is active, but your router account is still being prepared. Please try again shortly."
+            );
+
+            return;
+        }
+
+        const responseHash = md5Hex(
+            chap_id +
+            credentials.password +
+            chap_challenge
+        );
+
+        let destination =
+            window.location.origin + "/dashboard.html";
+
+        if (original_url) {
+            try {
+                const original = new URL(original_url);
+
+                if (
+                    ["http:", "https:"].includes(original.protocol)
+                ) {
+                    destination = original.href;
+                }
+            } catch {
+                // Retain dashboard as destination.
+            }
+        }
+
+        sessionStorage.setItem(attemptKey, "submitted");
+
+        const form = document.createElement("form");
+
+        form.method = "POST";
+        form.action = routerLogin.href;
+        form.style.display = "none";
+
+        const fields = {
+            username: credentials.username,
+            response: responseHash,
+            dst: destination,
+            popup: "true"
+        };
+
+        for (const [name, value] of Object.entries(fields)) {
+            const input = document.createElement("input");
+
+            input.type = "hidden";
+            input.name = name;
+            input.value = value;
+
+            form.appendChild(input);
+        }
+
+        document.body.appendChild(form);
+
+        form.submit();
+
+    } catch (error) {
+        hotspotAuthenticationStarted = false;
+
+        console.error(
+            "MikroTik authentication error:",
+            error.message
+        );
+
+        showNotice(
+            error.message ||
+            "Unable to connect to the WiFi router. Please try again."
+        );
+    }
+}
+
+// =====================================================
+// 11. LOAD CUSTOMER DASHBOARD
+// =====================================================
+
+async function loadDashboard() {
+    const container = element("dashboardContainer");
+
+    container.classList.add("loading");
+
+    try {
+        const response = await fetch(
+            DASHBOARD_ENDPOINT,
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + accountToken,
+                    "apikey": SUPABASE_KEY,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    action: "dashboard"
+                })
+            }
+        );
+
+        let result;
+
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error(
+                "The server returned an invalid response."
+            );
+        }
+
+        if (
+            response.status === 401 ||
+            response.status === 403
+        ) {
+            signOut();
+            return;
+        }
+
+        if (!response.ok || !result || result.success === false) {
+            throw new Error(
+                result?.error ||
+                result?.message ||
+                "Unable to load your dashboard."
+            );
+        }
+
+        if (!result.customer) {
+            throw new Error(
+                "Your customer account information could not be found."
+            );
+        }
+
+        hideNotice();
+
+        customerSubscription = result.subscription || null;
+
+        customerPayments = Array.isArray(result.recent_payments)
+            ? result.recent_payments
+            : [];
+
+        serverTimeAtResponse = result.server_time
+            ? new Date(result.server_time).getTime()
+            : Date.now();
+
+        browserTimeAtResponse = Date.now();
+
+        renderCustomer(result.customer);
+        renderSubscription(customerSubscription);
+        renderPayments(customerPayments);
+
+        // Perform MikroTik authentication only when
+        // the customer arrived through the captive portal.
+
+        if (hotspotContext) {
+            authenticateMikroTik();
+        }
+
+    } catch (error) {
+        console.error(
+            "Dashboard loading error:",
+            error.message
+        );
+
+        showNotice(
+            error.message ||
+            "Unable to connect to the server. Please refresh."
+        );
+
+        const savedUser = sessionStorage.getItem("loggedInUser");
+
+        if (savedUser) {
+            try {
+                const user = JSON.parse(savedUser);
+
+                renderCustomer({
+                    full_name:
+                        user.full_name ||
+                        user.name ||
+                        "Customer",
+                    phone: user.phone || "",
+                    email: user.email || ""
+                });
+            } catch {
+                // Ignore invalid saved customer information.
+            }
+        }
+
+    } finally {
+        container.classList.remove("loading");
+    }
+}
+
+// =====================================================
+// 12. START DASHBOARD
 // =====================================================
 
 setText("currentYear", new Date().getFullYear());
 
-// =====================================================
-// 10. START DASHBOARD
-// =====================================================
-
-if (accountToken) {
+if (!accountToken) {
+    signOut();
+} else {
     loadDashboard();
 }
+
 </script>
 
 </body>
