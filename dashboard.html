@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,172 +7,543 @@
 <meta name="theme-color" content="#10243a">
 <meta name="description" content="Manage your Asante Mampong WiFi subscription and account.">
 <title>My Dashboard | Asante Mampong WiFi</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 <style>
-:root{--navy:#10243a;--navy-light:#1c354d;--green:#16a875;--green-dark:#10885e;--green-soft:#eaf8f1;--text:#202c38;--muted:#788694;--border:#e8edf1;--background:#f5f7f9;--white:#fff;--red:#dc5353;--shadow:0 8px 28px rgba(16,36,58,.055)}
+:root{
+  --navy:#10243a;
+  --navy-light:#1c354d;
+  --green:#16a875;
+  --green-dark:#10885e;
+  --green-soft:#eaf8f1;
+  --text:#202c38;
+  --muted:#788694;
+  --border:#e8edf1;
+  --background:#f5f7f9;
+  --white:#fff;
+  --red:#dc5353;
+  --shadow:0 8px 28px rgba(16,36,58,.055)
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'DM Sans',sans-serif;background:var(--background);color:var(--text);min-height:100vh}
-button,a{font:inherit}a{text-decoration:none;color:inherit}button{cursor:pointer}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--background);
+  color:var(--text);
+  min-height:100vh
+}
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
 .navbar{width:100%;background:#fff;border-bottom:1px solid var(--border)}
-.navbar-inner{max-width:1120px;min-height:76px;padding:12px 22px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:45px;height:45px;border-radius:13px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:21px}
-.brand-name{font-family:Manrope,sans-serif;font-size:14px;font-weight:800;color:var(--navy);letter-spacing:.3px}.brand-tagline{font-size:11px;color:var(--muted);margin-top:3px}
-.nav-right{display:flex;align-items:center;gap:13px}.dashboard-label{font-size:13px;color:var(--muted);font-weight:600}
-.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:var(--green-soft);color:var(--green-dark);font-weight:800;font-size:14px}
+.navbar-inner{
+  max-width:1120px;
+  min-height:76px;
+  padding:12px 22px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+  width:45px;height:45px;border-radius:13px;
+  background:var(--green-soft);color:var(--green);
+  display:grid;place-items:center;font-size:21px
+}
+.brand-name{
+  font-family:Manrope,sans-serif;font-size:14px;
+  font-weight:800;color:var(--navy);letter-spacing:.3px
+}
+.brand-tagline{font-size:11px;color:var(--muted);margin-top:3px}
+.nav-right{display:flex;align-items:center;gap:13px}
+.dashboard-label{font-size:13px;color:var(--muted);font-weight:600}
+.avatar{
+  width:39px;height:39px;border-radius:50%;
+  display:grid;place-items:center;background:var(--green-soft);
+  color:var(--green-dark);font-weight:800;font-size:14px
+}
 .container{width:min(1080px,calc(100% - 36px));margin:35px auto 55px}
-.welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:27px}
-.welcome h1{font-family:Manrope,sans-serif;font-size:clamp(23px,4vw,30px);color:var(--navy);font-weight:800;letter-spacing:-.8px}
+.welcome{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;margin-bottom:27px
+}
+.welcome h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(23px,4vw,30px);
+  color:var(--navy);font-weight:800;letter-spacing:-.8px
+}
 .welcome p{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.6}
-.primary-button{border:0;border-radius:9px;background:var(--green);color:#fff;padding:12px 19px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:700;transition:.2s;white-space:nowrap}
+.primary-button{
+  border:0;border-radius:9px;background:var(--green);color:#fff;
+  padding:12px 19px;display:inline-flex;align-items:center;
+  justify-content:center;gap:9px;font-size:13px;font-weight:700;
+  transition:.2s;white-space:nowrap
+}
 .primary-button:hover{background:var(--green-dark);transform:translateY(-1px)}
-.connection-card,.payments-card,.account-card,.overview-card,.price-card,.empty-subscription{background:#fff;border:1px solid var(--border);box-shadow:var(--shadow)}
+.connection-card,.payments-card,.account-card,.overview-card,.price-card,.empty-subscription{
+  background:#fff;border:1px solid var(--border);box-shadow:var(--shadow)
+}
 .connection-card{border-radius:14px;padding:21px;margin-bottom:27px}
-.connection-card-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:17px}
-.section-heading{font-family:Manrope,sans-serif;font-size:18px;font-weight:800;color:var(--navy);margin-bottom:16px}
-.connection-card-header .section-heading{margin-bottom:5px}.connection-description{color:var(--muted);font-size:11px;line-height:1.6}
-.retry-button{border:1px solid #ccebdc;background:var(--green-soft);color:var(--green-dark);border-radius:8px;padding:10px 14px;font-size:11px;font-weight:800;transition:.2s;white-space:nowrap}
-.retry-button:hover:not(:disabled){background:var(--green);color:#fff}.retry-button:disabled{opacity:.55;cursor:not-allowed}
-.connection-list{display:grid;gap:10px}.connection-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 13px;background:#f8fafb;border:1px solid var(--border);border-radius:9px}
-.connection-label{font-size:12px;color:var(--navy);font-weight:800}.connection-detail{color:var(--muted);font-size:10px;line-height:1.5;margin-top:4px}
-.connection-state{font-size:10px;font-weight:800;text-align:right;white-space:nowrap}.connection-state.pending{color:#a66b22}.connection-state.success{color:var(--green-dark)}.connection-state.error{color:#c64b4b}
+.connection-card-header{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;margin-bottom:17px
+}
+.section-heading{
+  font-family:Manrope,sans-serif;font-size:18px;
+  font-weight:800;color:var(--navy);margin-bottom:16px
+}
+.connection-card-header .section-heading{margin-bottom:5px}
+.connection-description{color:var(--muted);font-size:11px;line-height:1.6}
+.retry-button{
+  border:1px solid #ccebdc;background:var(--green-soft);
+  color:var(--green-dark);border-radius:8px;padding:10px 14px;
+  font-size:11px;font-weight:800;transition:.2s;white-space:nowrap
+}
+.retry-button:hover:not(:disabled){background:var(--green);color:#fff}
+.retry-button:disabled{opacity:.55;cursor:not-allowed}
+.connection-list{display:grid;gap:10px}
+.connection-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;padding:12px 13px;background:#f8fafb;
+  border:1px solid var(--border);border-radius:9px
+}
+.connection-label{font-size:12px;color:var(--navy);font-weight:800}
+.connection-detail{color:var(--muted);font-size:10px;line-height:1.5;margin-top:4px}
+.connection-state{font-size:10px;font-weight:800;text-align:right;white-space:nowrap}
+.connection-state.pending{color:#a66b22}
+.connection-state.success{color:var(--green-dark)}
+.connection-state.error{color:#c64b4b}
 .connection-footer{color:var(--muted);font-size:10px;line-height:1.6;margin-top:13px}
-.subscription-card{position:relative;overflow:hidden;border-radius:18px;padding:30px;background:linear-gradient(125deg,#10243a 0%,#173953 100%);color:#fff;box-shadow:0 12px 32px rgba(16,36,58,.13);margin-bottom:30px}
-.subscription-card:before,.subscription-card:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.07);border-radius:50%;pointer-events:none}
-.subscription-card:before{width:330px;height:330px;right:-90px;top:-180px}.subscription-card:after{width:230px;height:230px;right:-40px;top:-130px}
-.subscription-content{position:relative;z-index:1}.subscription-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
-.eyebrow{color:rgba(255,255,255,.65);font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
+.subscription-card{
+  position:relative;overflow:hidden;border-radius:18px;padding:30px;
+  background:linear-gradient(125deg,#10243a 0%,#173953 100%);
+  color:#fff;box-shadow:0 12px 32px rgba(16,36,58,.13);margin-bottom:30px
+}
+.subscription-card:before,.subscription-card:after{
+  content:"";position:absolute;border:1px solid rgba(255,255,255,.07);
+  border-radius:50%;pointer-events:none
+}
+.subscription-card:before{width:330px;height:330px;right:-90px;top:-180px}
+.subscription-card:after{width:230px;height:230px;right:-40px;top:-130px}
+.subscription-content{position:relative;z-index:1}
+.subscription-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:15px
+}
+.eyebrow{
+  color:rgba(255,255,255,.65);font-size:11px;font-weight:700;
+  letter-spacing:1.3px;text-transform:uppercase
+}
 .package-name{font-family:Manrope,sans-serif;font-size:24px;font-weight:800;margin-top:9px}
-.subscription-amount{font-size:14px;color:rgba(255,255,255,.75);margin-top:7px}.subscription-amount strong{font-size:25px;color:#fff;margin-right:3px}
-.status-pill{display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:8px 13px;background:rgba(22,168,117,.17);color:#79e2b6;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+.subscription-amount{font-size:14px;color:rgba(255,255,255,.75);margin-top:7px}
+.subscription-amount strong{font-size:25px;color:#fff;margin-right:3px}
+.status-pill{
+  display:inline-flex;align-items:center;gap:7px;border-radius:30px;
+  padding:8px 13px;background:rgba(22,168,117,.17);
+  color:#79e2b6;font-size:11px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.4px;white-space:nowrap
+}
 .status-dot{width:7px;height:7px;background:#50d69d;border-radius:50%}
-.countdown-heading{margin-top:30px;margin-bottom:12px;font-size:11px;color:rgba(255,255,255,.65);font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:470px}
-.countdown-item{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);border-radius:11px;padding:13px 8px;text-align:center}
+.countdown-heading{
+  margin-top:30px;margin-bottom:12px;font-size:11px;
+  color:rgba(255,255,255,.65);font-weight:700;
+  letter-spacing:1px;text-transform:uppercase
+}
+.countdown{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;max-width:470px
+}
+.countdown-item{
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.07);
+  border-radius:11px;padding:13px 8px;text-align:center
+}
 .countdown-number{font-family:Manrope,sans-serif;font-size:29px;font-weight:800;line-height:1.2}
-.countdown-label{color:rgba(255,255,255,.65);font-size:10px;margin-top:5px;text-transform:uppercase;letter-spacing:.7px}
-.progress-area{margin-top:25px}.progress-heading{display:flex;justify-content:space-between;gap:12px;color:rgba(255,255,255,.75);font-size:11px;margin-bottom:9px}
-.progress-track{height:7px;border-radius:20px;background:rgba(255,255,255,.15);overflow:hidden}.progress-fill{height:100%;width:0;background:#36d69b;border-radius:inherit;transition:width .5s}
-.subscription-dates{display:flex;flex-wrap:wrap;gap:30px;margin-top:22px}.date-item{font-size:11px;color:rgba(255,255,255,.65)}
+.countdown-label{
+  color:rgba(255,255,255,.65);font-size:10px;
+  margin-top:5px;text-transform:uppercase;letter-spacing:.7px
+}
+.progress-area{margin-top:25px}
+.progress-heading{
+  display:flex;justify-content:space-between;gap:12px;
+  color:rgba(255,255,255,.75);font-size:11px;margin-bottom:9px
+}
+.progress-track{height:7px;border-radius:20px;background:rgba(255,255,255,.15);overflow:hidden}
+.progress-fill{height:100%;width:0;background:#36d69b;border-radius:inherit;transition:width .5s}
+.subscription-dates{display:flex;flex-wrap:wrap;gap:30px;margin-top:22px}
+.date-item{font-size:11px;color:rgba(255,255,255,.65)}
 .date-item strong{display:block;color:#fff;font-size:12px;margin-top:5px}
-.empty-subscription{border-radius:16px;padding:35px 20px;text-align:center;margin-bottom:30px}
-.empty-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:var(--green-soft);color:var(--green);font-size:23px;margin:0 auto 16px}
-.empty-subscription h2{font-family:Manrope,sans-serif;color:var(--navy);font-size:19px}.empty-subscription p{color:var(--muted);font-size:13px;margin:8px auto 18px;line-height:1.6}
-.overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
-.overview-card{border-radius:13px;padding:19px;min-width:0}.overview-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:var(--green-soft);color:var(--green);font-size:15px;margin-bottom:15px}
-.overview-label{color:var(--muted);font-size:11px;font-weight:600}.overview-value{font-family:Manrope,sans-serif;color:var(--navy);font-size:19px;font-weight:800;margin-top:5px;overflow-wrap:anywhere}
-.pricing-section{margin-bottom:30px}.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.price-card{border-radius:13px;padding:20px 16px;text-align:center;position:relative}.price-card.featured{border:1.5px solid var(--green)}
-.best-value{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:9px;font-weight:800;border-radius:20px;padding:5px 11px;white-space:nowrap;letter-spacing:.4px}
-.price-duration{color:var(--muted);font-size:12px;font-weight:600}.price-amount{font-family:Manrope,sans-serif;font-size:25px;color:var(--navy);font-weight:800;margin:10px 0 13px}
-.price-amount small{font-size:11px;color:var(--muted);font-weight:600}.price-button{display:block;width:100%;padding:9px 8px;border-radius:8px;background:var(--green-soft);color:var(--green-dark);font-size:11px;font-weight:800;transition:.2s}
-.price-button:hover{background:var(--green);color:#fff}.featured .price-button{background:var(--green);color:#fff}.featured .price-button:hover{background:var(--green-dark)}
-.info-card{display:flex;align-items:flex-start;gap:14px;background:#edf5fb;border:1px solid #dcebf5;border-radius:13px;padding:18px;margin-bottom:30px}
-.info-icon{color:#2779ad;font-size:19px;margin-top:2px}.info-card h3{font-size:13px;color:var(--navy);margin-bottom:6px}.info-card p{color:#637687;font-size:12px;line-height:1.7}
-.account-card{border-radius:14px;padding:22px}.account-details{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.account-detail-label{color:var(--muted);font-size:11px;margin-bottom:5px}.account-detail-value{color:var(--navy);font-size:13px;font-weight:700;overflow-wrap:anywhere}
-.account-actions{display:flex;justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
-.logout-button{border:1px solid #f0dada;background:#fff7f7;color:#c64b4b;border-radius:8px;padding:9px 14px;font-size:11px;font-weight:800}.logout-button:hover{background:#ffecec}
+.empty-subscription{
+  border-radius:16px;padding:35px 20px;text-align:center;margin-bottom:30px
+}
+.empty-icon{
+  width:58px;height:58px;display:grid;place-items:center;
+  border-radius:17px;background:var(--green-soft);
+  color:var(--green);font-size:23px;margin:0 auto 16px
+}
+.empty-subscription h2{font-family:Manrope,sans-serif;color:var(--navy);font-size:19px}
+.empty-subscription p{color:var(--muted);font-size:13px;margin:8px auto 18px;line-height:1.6}
+.overview-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px
+}
+.overview-card{border-radius:13px;padding:19px;min-width:0}
+.overview-icon{
+  width:37px;height:37px;border-radius:11px;
+  display:grid;place-items:center;background:var(--green-soft);
+  color:var(--green);font-size:15px;margin-bottom:15px
+}
+.overview-label{color:var(--muted);font-size:11px;font-weight:600}
+.overview-value{
+  font-family:Manrope,sans-serif;color:var(--navy);
+  font-size:19px;font-weight:800;margin-top:5px;overflow-wrap:anywhere
+}
+.pricing-section{margin-bottom:30px}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.price-card{
+  border-radius:13px;padding:20px 16px;text-align:center;position:relative
+}
+.price-card.featured{border:1.5px solid var(--green)}
+.best-value{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:var(--green);color:#fff;font-size:9px;font-weight:800;
+  border-radius:20px;padding:5px 11px;white-space:nowrap;letter-spacing:.4px
+}
+.price-duration{color:var(--muted);font-size:12px;font-weight:600}
+.price-amount{font-family:Manrope,sans-serif;font-size:25px;color:var(--navy);font-weight:800;margin:10px 0 13px}
+.price-amount small{font-size:11px;color:var(--muted);font-weight:600}
+.price-button{
+  display:block;width:100%;padding:9px 8px;border-radius:8px;
+  background:var(--green-soft);color:var(--green-dark);
+  font-size:11px;font-weight:800;transition:.2s
+}
+.price-button:hover{background:var(--green);color:#fff}
+.featured .price-button{background:var(--green);color:#fff}
+.featured .price-button:hover{background:var(--green-dark)}
+.info-card{
+  display:flex;align-items:flex-start;gap:14px;background:#edf5fb;
+  border:1px solid #dcebf5;border-radius:13px;padding:18px;margin-bottom:30px
+}
+.info-icon{color:#2779ad;font-size:19px;margin-top:2px}
+.info-card h3{font-size:13px;color:var(--navy);margin-bottom:6px}
+.info-card p{color:#637687;font-size:12px;line-height:1.7}
+.account-card{border-radius:14px;padding:22px}
+.account-details{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.account-detail-label{color:var(--muted);font-size:11px;margin-bottom:5px}
+.account-detail-value{color:var(--navy);font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.account-actions{
+  display:flex;justify-content:flex-end;margin-top:22px;
+  padding-top:18px;border-top:1px solid var(--border)
+}
+.logout-button{
+  border:1px solid #f0dada;background:#fff7f7;color:#c64b4b;
+  border-radius:8px;padding:9px 14px;font-size:11px;font-weight:800
+}
+.logout-button:hover{background:#ffecec}
 .notice{display:none;border-radius:10px;padding:13px 15px;margin-bottom:20px;font-size:12px;line-height:1.6}
-.notice.error{display:block;background:#fff0f0;color:#a83f3f;border:1px solid #f3d4d4}.notice.success{display:block;background:#eaf8f1;color:#10885e;border:1px solid #ccebdc}.notice.info{display:block;background:#edf5fb;color:#2779ad;border:1px solid #dcebf5}
-.loading{opacity:.65;pointer-events:none}.footer{border-top:1px solid var(--border);background:#fff;padding:22px 15px;text-align:center;color:var(--muted);font-size:11px}.footer strong{color:var(--navy)}
-@media(max-width:760px){.container{margin-top:25px}.overview-grid{grid-template-columns:repeat(2,1fr)}.pricing-grid{grid-template-columns:repeat(2,1fr);row-gap:22px}.subscription-card{padding:23px 19px}}
-@media(max-width:520px){.navbar-inner{padding:11px 15px}.brand-name{font-size:11px}.brand-tagline{font-size:10px}.brand-icon{width:39px;height:39px;font-size:18px}.dashboard-label{display:none}
-.container{width:calc(100% - 28px);margin-top:23px}.welcome{align-items:flex-start;flex-direction:column}.welcome .primary-button{width:100%}
-.subscription-top{flex-direction:column}.countdown{gap:7px}.countdown-item{padding:11px 4px}.countdown-number{font-size:23px}.countdown-label{font-size:8px}
-.subscription-dates{gap:18px}.overview-grid{gap:10px}.overview-card{padding:14px}.overview-value{font-size:17px}
-.pricing-grid{gap:12px;row-gap:22px}.price-card{padding:19px 12px 14px}.price-amount{font-size:22px}
-.account-card{padding:16px}.account-details{grid-template-columns:1fr;gap:14px}.connection-card{padding:16px}
-.connection-card-header{align-items:flex-start;flex-direction:column}.retry-button{width:100%}.connection-row{padding:11px 10px}}
+.notice.error{display:block;background:#fff0f0;color:#a83f3f;border:1px solid #f3d4d4}
+.notice.success{display:block;background:#eaf8f1;color:#10885e;border:1px solid #ccebdc}
+.notice.info{display:block;background:#edf5fb;color:#2779ad;border:1px solid #dcebf5}
+.loading{opacity:.65;pointer-events:none}
+.footer{border-top:1px solid var(--border);background:#fff;padding:22px 15px;text-align:center;color:var(--muted);font-size:11px}
+.footer strong{color:var(--navy)}
+@media(max-width:760px){
+  .container{margin-top:25px}
+  .overview-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid{grid-template-columns:repeat(2,1fr);row-gap:22px}
+  .subscription-card{padding:23px 19px}
+}
+@media(max-width:520px){
+  .navbar-inner{padding:11px 15px}
+  .brand-name{font-size:11px}
+  .brand-tagline{font-size:10px}
+  .brand-icon{width:39px;height:39px;font-size:18px}
+  .dashboard-label{display:none}
+  .container{width:calc(100% - 28px);margin-top:23px}
+  .welcome{align-items:flex-start;flex-direction:column}
+  .welcome .primary-button{width:100%}
+  .subscription-top{flex-direction:column}
+  .countdown{gap:7px}
+  .countdown-item{padding:11px 4px}
+  .countdown-number{font-size:23px}
+  .countdown-label{font-size:8px}
+  .subscription-dates{gap:18px}
+  .overview-grid{gap:10px}
+  .overview-card{padding:14px}
+  .overview-value{font-size:17px}
+  .pricing-grid{gap:12px;row-gap:22px}
+  .price-card{padding:19px 12px 14px}
+  .price-amount{font-size:22px}
+  .account-card{padding:16px}
+  .account-details{grid-template-columns:1fr;gap:14px}
+  .connection-card{padding:16px}
+  .connection-card-header{align-items:flex-start;flex-direction:column}
+  .retry-button{width:100%}
+  .connection-row{padding:11px 10px}
+}
 </style>
 </head>
+
 <body>
+
 <header class="navbar">
   <div class="navbar-inner">
     <a href="dashboard.html" class="brand">
       <div class="brand-icon"><i class="fa-solid fa-wifi"></i></div>
-      <div><div class="brand-name">ASANTE MAMPONG WiFi</div><div class="brand-tagline">Stay Connected. Stay Ahead.</div></div>
+      <div>
+        <div class="brand-name">ASANTE MAMPONG WiFi</div>
+        <div class="brand-tagline">Stay Connected. Stay Ahead.</div>
+      </div>
     </a>
-    <div class="nav-right"><span class="dashboard-label">Customer Dashboard</span><div class="avatar" id="profileAvatar">--</div></div>
+    <div class="nav-right">
+      <span class="dashboard-label">Customer Dashboard</span>
+      <div class="avatar" id="profileAvatar">--</div>
+    </div>
   </div>
 </header>
 
 <main class="container" id="dashboardContainer">
+
   <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
   <section class="welcome">
-    <div><h1>Hello, <span id="customerName">Customer</span> 👋</h1><p>Welcome to your internet dashboard. Manage your subscription and stay connected.</p></div>
-    <a href="buy_data.html" class="primary-button"><i class="fa-solid fa-plus"></i> Buy Data</a>
+    <div>
+      <h1>Hello, <span id="customerName">Customer</span> 👋</h1>
+      <p>Welcome to your internet dashboard. Manage your subscription and stay connected.</p>
+    </div>
+    <a href="buy_data.html" class="primary-button">
+      <i class="fa-solid fa-plus"></i> Buy Data
+    </a>
   </section>
 
   <section class="connection-card" aria-live="polite">
     <div class="connection-card-header">
-      <div><h2 class="section-heading">WiFi Connection Status</h2><p class="connection-description">Check your account service, subscription and MikroTik provisioning status.</p></div>
-      <button type="button" class="retry-button" id="retryConnectionButton"><i class="fa-solid fa-rotate"></i> Retry Connection</button>
+      <div>
+        <h2 class="section-heading">WiFi Connection Status</h2>
+        <p class="connection-description">Check your account service, subscription and MikroTik provisioning status.</p>
+      </div>
+      <button type="button" class="retry-button" id="retryConnectionButton">
+        <i class="fa-solid fa-rotate"></i> Retry Connection
+      </button>
     </div>
+
     <div class="connection-list">
-      <div class="connection-row"><div><div class="connection-label">Supabase API</div><div class="connection-detail" id="supabaseDetail">Waiting for status check...</div></div><div class="connection-state pending" id="supabaseState">Checking</div></div>
-      <div class="connection-row"><div><div class="connection-label">WiFi Subscription</div><div class="connection-detail" id="subscriptionConnectionDetail">Waiting for account verification...</div></div><div class="connection-state pending" id="subscriptionConnectionState">Checking</div></div>
-      <div class="connection-row"><div><div class="connection-label">MikroTik Provisioning</div><div class="connection-detail" id="mikrotikDetail">Waiting for provisioning status...</div></div><div class="connection-state pending" id="mikrotikState">Checking</div></div>
-      <div class="connection-row"><div><div class="connection-label">This Device</div><div class="connection-detail" id="deviceDetail">Device login has not been confirmed yet.</div></div><div class="connection-state pending" id="deviceState">Not confirmed</div></div>
+      <div class="connection-row">
+        <div>
+          <div class="connection-label">Supabase API</div>
+          <div class="connection-detail" id="supabaseDetail">Waiting for status check...</div>
+        </div>
+        <div class="connection-state pending" id="supabaseState">Checking</div>
+      </div>
+
+      <div class="connection-row">
+        <div>
+          <div class="connection-label">WiFi Subscription</div>
+          <div class="connection-detail" id="subscriptionConnectionDetail">Waiting for account verification...</div>
+        </div>
+        <div class="connection-state pending" id="subscriptionConnectionState">Checking</div>
+      </div>
+
+      <div class="connection-row">
+        <div>
+          <div class="connection-label">MikroTik Provisioning</div>
+          <div class="connection-detail" id="mikrotikDetail">Waiting for provisioning status...</div>
+        </div>
+        <div class="connection-state pending" id="mikrotikState">Checking</div>
+      </div>
+
+      <div class="connection-row">
+        <div>
+          <div class="connection-label">This Device</div>
+          <div class="connection-detail" id="deviceDetail">Device login has not been confirmed yet.</div>
+        </div>
+        <div class="connection-state pending" id="deviceState">Not confirmed</div>
+      </div>
     </div>
-    <p class="connection-footer">Note: A provisioned MikroTik account does not necessarily mean this device is already connected. Device authentication is confirmed separately after the router redirects the browser following a successful login. This status confirms hotspot authentication, not general internet availability.</p>
+
+    <p class="connection-footer">
+      Note: A provisioned MikroTik account does not necessarily mean this device is already connected.
+      Device authentication is confirmed separately after the router redirects the browser following a successful login.
+      This status confirms hotspot authentication, not general internet availability.
+    </p>
   </section>
 
   <section id="activeSubscriptionSection" style="display:none">
-    <div class="subscription-card"><div class="subscription-content">
-      <div class="subscription-top"><div><div class="eyebrow">Your Current Subscription</div><div class="package-name" id="packageName">Internet Package</div><div class="subscription-amount"><strong id="subscriptionAmount">GH₵0.00</strong> subscription payment</div></div><div class="status-pill" id="subscriptionStatus"><span class="status-dot"></span> Active</div></div>
-      <div class="countdown-heading">Time Remaining</div>
-      <div class="countdown">
-        <div class="countdown-item"><div class="countdown-number" id="days">00</div><div class="countdown-label">Days</div></div>
-        <div class="countdown-item"><div class="countdown-number" id="hours">00</div><div class="countdown-label">Hours</div></div>
-        <div class="countdown-item"><div class="countdown-number" id="minutes">00</div><div class="countdown-label">Minutes</div></div>
-        <div class="countdown-item"><div class="countdown-number" id="seconds">00</div><div class="countdown-label">Seconds</div></div>
+    <div class="subscription-card">
+      <div class="subscription-content">
+        <div class="subscription-top">
+          <div>
+            <div class="eyebrow">Your Current Subscription</div>
+            <div class="package-name" id="packageName">Internet Package</div>
+            <div class="subscription-amount">
+              <strong id="subscriptionAmount">GH₵0.00</strong> subscription payment
+            </div>
+          </div>
+          <div class="status-pill" id="subscriptionStatus">
+            <span class="status-dot"></span> Active
+          </div>
+        </div>
+
+        <div class="countdown-heading">Time Remaining</div>
+
+        <div class="countdown">
+          <div class="countdown-item">
+            <div class="countdown-number" id="days">00</div>
+            <div class="countdown-label">Days</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="hours">00</div>
+            <div class="countdown-label">Hours</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="minutes">00</div>
+            <div class="countdown-label">Minutes</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="seconds">00</div>
+            <div class="countdown-label">Seconds</div>
+          </div>
+        </div>
+
+        <div class="progress-area">
+          <div class="progress-heading">
+            <span>Subscription time used</span>
+            <strong id="progressPercentage">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="subscription-dates">
+          <div class="date-item">ACTIVATED ON<strong id="activationDate">--</strong></div>
+          <div class="date-item">EXPIRES ON<strong id="expiryDate">--</strong></div>
+        </div>
       </div>
-      <div class="progress-area"><div class="progress-heading"><span>Subscription time used</span><strong id="progressPercentage">0%</strong></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
-      <div class="subscription-dates"><div class="date-item">ACTIVATED ON<strong id="activationDate">--</strong></div><div class="date-item">EXPIRES ON<strong id="expiryDate">--</strong></div></div>
-    </div></div>
+    </div>
   </section>
 
   <section id="emptySubscriptionSection" class="empty-subscription" style="display:none">
-    <div class="empty-icon"><i class="fa-solid fa-wifi"></i></div><h2>No Active Subscription</h2>
+    <div class="empty-icon"><i class="fa-solid fa-wifi"></i></div>
+    <h2>No Active Subscription</h2>
     <p>You currently do not have an active internet subscription. Purchase a package to get connected.</p>
-    <a href="buy_data.html" class="primary-button"><i class="fa-solid fa-cart-shopping"></i> Buy Internet Data</a>
+    <a href="buy_data.html" class="primary-button">
+      <i class="fa-solid fa-cart-shopping"></i> Buy Internet Data
+    </a>
   </section>
 
-  <section><h2 class="section-heading">Subscription Overview</h2><div class="overview-grid">
-    <div class="overview-card"><div class="overview-icon"><i class="fa-regular fa-clock"></i></div><div class="overview-label">Package Duration</div><div class="overview-value" id="overviewDuration">--</div></div>
-    <div class="overview-card"><div class="overview-icon"><i class="fa-solid fa-hourglass-half"></i></div><div class="overview-label">Time Remaining</div><div class="overview-value" id="overviewRemaining">--</div></div>
-    <div class="overview-card"><div class="overview-icon"><i class="fa-solid fa-calendar-check"></i></div><div class="overview-label">Last Purchase</div><div class="overview-value" id="overviewLastPurchase">--</div></div>
-  </div></section>
+  <section>
+    <h2 class="section-heading">Subscription Overview</h2>
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="overview-icon"><i class="fa-regular fa-clock"></i></div>
+        <div class="overview-label">Package Duration</div>
+        <div class="overview-value" id="overviewDuration">--</div>
+      </div>
 
-  <section class="pricing-section"><h2 class="section-heading">Choose Your Internet Package</h2><div class="pricing-grid">
-    <div class="price-card"><div class="price-duration">12 Hours Access</div><div class="price-amount">GH₵3<small>.00</small></div><a href="buy_data.html" class="price-button">Buy Package</a></div>
-    <div class="price-card featured"><div class="best-value">BEST VALUE</div><div class="price-duration">24 Hours Access</div><div class="price-amount">GH₵5<small>.00</small></div><a href="buy_data.html" class="price-button">Buy Package</a></div>
-    <div class="price-card"><div class="price-duration">48 Hours Access</div><div class="price-amount">GH₵10<small>.00</small></div><a href="buy_data.html" class="price-button">Buy Package</a></div>
-    <div class="price-card"><div class="price-duration">88 Hours Access</div><div class="price-amount">GH₵20<small>.00</small></div><a href="buy_data.html" class="price-button">Buy Package</a></div>
-  </div></section>
+      <div class="overview-card">
+        <div class="overview-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div class="overview-label">Time Remaining</div>
+        <div class="overview-value" id="overviewRemaining">--</div>
+      </div>
 
-  <section class="info-card"><div class="info-icon"><i class="fa-solid fa-circle-info"></i></div><div><h3>Important Subscription Information</h3><p>Your subscription begins after successful payment. If you purchase another package while your current subscription is active, the new package will extend your existing expiry time rather than interrupting your current access. If your previous subscription has expired, the new package starts from the verified payment time.</p></div></section>
+      <div class="overview-card">
+        <div class="overview-icon"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="overview-label">Last Purchase</div>
+        <div class="overview-value" id="overviewLastPurchase">--</div>
+      </div>
+    </div>
+  </section>
 
-  <section class="account-card"><h2 class="section-heading">Account Information</h2><div class="account-details">
-    <div><div class="account-detail-label">Full Name</div><div class="account-detail-value" id="accountName">--</div></div>
-    <div><div class="account-detail-label">Phone Number</div><div class="account-detail-value" id="accountPhone">--</div></div>
-    <div><div class="account-detail-label">Email Address</div><div class="account-detail-value" id="accountEmail">--</div></div>
-    <div><div class="account-detail-label">Account Status</div><div class="account-detail-value">Registered Customer</div></div>
-  </div><div class="account-actions"><button type="button" class="logout-button" id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button></div></section>
+  <section class="pricing-section">
+    <h2 class="section-heading">Choose Your Internet Package</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-duration">12 Hours Access</div>
+        <div class="price-amount">GH₵3<small>.00</small></div>
+        <a href="buy_data.html" class="price-button">Buy Package</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="best-value">BEST VALUE</div>
+        <div class="price-duration">24 Hours Access</div>
+        <div class="price-amount">GH₵5<small>.00</small></div>
+        <a href="buy_data.html" class="price-button">Buy Package</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-duration">48 Hours Access</div>
+        <div class="price-amount">GH₵10<small>.00</small></div>
+        <a href="buy_data.html" class="price-button">Buy Package</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-duration">88 Hours Access</div>
+        <div class="price-amount">GH₵20<small>.00</small></div>
+        <a href="buy_data.html" class="price-button">Buy Package</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-card">
+    <div class="info-icon"><i class="fa-solid fa-circle-info"></i></div>
+    <div>
+      <h3>Important Subscription Information</h3>
+      <p>
+        Your subscription begins after successful payment. If you purchase another package while your current subscription is active,
+        the new package will extend your existing expiry time rather than interrupting your current access.
+        If your previous subscription has expired, the new package starts from the verified payment time.
+      </p>
+    </div>
+  </section>
+
+  <section class="account-card">
+    <h2 class="section-heading">Account Information</h2>
+    <div class="account-details">
+      <div>
+        <div class="account-detail-label">Full Name</div>
+        <div class="account-detail-value" id="accountName">--</div>
+      </div>
+      <div>
+        <div class="account-detail-label">Phone Number</div>
+        <div class="account-detail-value" id="accountPhone">--</div>
+      </div>
+      <div>
+        <div class="account-detail-label">Email Address</div>
+        <div class="account-detail-value" id="accountEmail">--</div>
+      </div>
+      <div>
+        <div class="account-detail-label">Account Status</div>
+        <div class="account-detail-value">Registered Customer</div>
+      </div>
+    </div>
+
+    <div class="account-actions">
+      <button type="button" class="logout-button" id="logoutButton">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+      </button>
+    </div>
+  </section>
+
 </main>
 
-<footer class="footer">© <span id="currentYear"></span> <strong>Asante Mampong WiFi</strong>. All rights reserved.</footer>
+<footer class="footer">
+  © <span id="currentYear"></span> <strong>Asante Mampong WiFi</strong>. All rights reserved.
+</footer>
 
 <script>
 "use strict";
 
-// Supabase configuration. The publishable/anon key is intended for browser use;
-// access to customer data must remain protected by the Edge Functions.
+// ============================================================
+// 1. SUPABASE CONFIGURATION
+// ============================================================
+
 const SUPABASE_URL = "https://rpbzpsxaozsqqfwjmlps.supabase.co";
 const SUPABASE_KEY = "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
+
 const DASHBOARD_ENDPOINT = SUPABASE_URL + "/functions/v1/paystack-payment";
 const ACCOUNT_AUTH_ENDPOINT = SUPABASE_URL + "/functions/v1/account-auth";
 
@@ -179,7 +551,9 @@ const SESSION_KEY = "lerynova_session";
 const DEVICE_LOGIN_ATTEMPT_KEY = "mampong_wifi_pending_login_id";
 const CHAP_ATTEMPT_PREFIX = "mampong_wifi_chap_attempt_";
 
+// Read the account token once when this page loads.
 const accountToken = sessionStorage.getItem(SESSION_KEY);
+
 let countdownInterval = null;
 let subscriptionExpiry = null;
 let subscriptionStart = null;
@@ -189,349 +563,1109 @@ let dashboardLoadedSuccessfully = false;
 let hotspotConnectionStarted = false;
 let connectionCheckInProgress = false;
 let mikrotikLoginConfirmedThisPage = false;
+let redirectingToLogin = false;
+
+
+// ============================================================
+// 2. GENERAL HELPERS
+// ============================================================
 
 const element = id => document.getElementById(id);
-function setText(id, value) { const node = element(id); if (node) node.textContent = value; }
+
+function setText(id, value) {
+  const node = element(id);
+  if (node) node.textContent = value;
+}
 
 function showNotice(message, type = "error") {
   const node = element("notice");
   if (!node) return;
+
   node.className = "notice " + type;
   node.textContent = String(message || "");
 }
+
 function hideNotice() {
   const node = element("notice");
-  if (node) { node.className = "notice"; node.textContent = ""; }
+
+  if (node) {
+    node.className = "notice";
+    node.textContent = "";
+  }
 }
+
 function formatMoney(amount) {
   const number = Number(amount);
-  return Number.isFinite(number) ? "GH₵" + number.toFixed(2) : "GH₵0.00";
+
+  return Number.isFinite(number)
+    ? "GH₵" + number.toFixed(2)
+    : "GH₵0.00";
 }
+
 function formatDate(value) {
   if (!value) return "--";
+
   const date = new Date(value);
+
   if (Number.isNaN(date.getTime())) return "--";
-  return date.toLocaleString("en-GH", {day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+
+  return date.toLocaleString("en-GH", {
+    day:"2-digit",
+    month:"short",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
+  });
 }
+
 function formatShortDate(value) {
   if (!value) return "--";
+
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "--" : date.toLocaleDateString("en-GH",{day:"2-digit",month:"short",year:"numeric"});
+
+  return Number.isNaN(date.getTime())
+    ? "--"
+    : date.toLocaleDateString("en-GH", {
+        day:"2-digit",
+        month:"short",
+        year:"numeric"
+      });
 }
+
 function getInitials(name) {
-  const parts = String(name || "Customer").trim().split(/\s+/).filter(Boolean);
-  return parts.length > 1 ? (parts[0][0] + parts[parts.length-1][0]).toUpperCase() : parts[0].slice(0,2).toUpperCase();
+  const parts = String(name || "Customer")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  return parts.length > 1
+    ? (parts[0][0] + parts[parts.length-1][0]).toUpperCase()
+    : parts[0].slice(0,2).toUpperCase();
 }
+
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[ch]));
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[ch]));
 }
+
 function formatDuration(hours) {
   const n = Number(hours);
+
   if (!Number.isFinite(n) || n <= 0) return "--";
-  if (n < 24) return n + (n === 1 ? " Hour" : " Hours");
-  const days = Math.floor(n/24), rest = n%24;
-  return rest === 0 ? days + (days === 1 ? " Day" : " Days") : days + "d " + rest + "h";
+
+  if (n < 24) {
+    return n + (n === 1 ? " Hour" : " Hours");
+  }
+
+  const days = Math.floor(n/24);
+  const rest = n%24;
+
+  return rest === 0
+    ? days + (days === 1 ? " Day" : " Days")
+    : days + "d " + rest + "h";
 }
+
 function formatRemaining(seconds) {
   const total = Math.max(0,Math.floor(Number(seconds)||0));
-  const days = Math.floor(total/86400), hours = Math.floor((total%86400)/3600), minutes = Math.floor((total%3600)/60);
-  return days > 0 ? days+"d "+hours+"h" : hours > 0 ? hours+"h "+minutes+"m" : minutes+"m";
+
+  const days = Math.floor(total/86400);
+  const hours = Math.floor((total%86400)/3600);
+  const minutes = Math.floor((total%3600)/60);
+
+  return days > 0
+    ? days+"d "+hours+"h"
+    : hours > 0
+      ? hours+"h "+minutes+"m"
+      : minutes+"m";
 }
+
+
+// ============================================================
+// 3. SAFE HOTSPOT PARAMETER PRESERVATION
+// ============================================================
+
+// Preserve only the parameters required for MikroTik login.
+// Do not forward arbitrary query parameters to the login page.
+function getSafeHotspotQuery() {
+  const currentParams = new URLSearchParams(window.location.search);
+
+  if (currentParams.get("hotspot") !== "1") {
+    return "";
+  }
+
+  const allowedParams = [
+    "hotspot",
+    "login_url",
+    "original_url",
+    "chap_id",
+    "chap_challenge",
+    "mac",
+    "ip",
+    "error"
+  ];
+
+  const safeParams = new URLSearchParams();
+
+  for (const key of allowedParams) {
+    const value = currentParams.get(key);
+
+    if (value !== null && value !== "") {
+      safeParams.set(key, value);
+    }
+  }
+
+  return safeParams.toString();
+}
+
+// Redirect to the account login page.
+// Hotspot parameters are preserved when required.
+function redirectToAccountLogin(preserveHotspot = true) {
+  if (redirectingToLogin) return;
+
+  redirectingToLogin = true;
+
+  const queryString = preserveHotspot
+    ? getSafeHotspotQuery()
+    : "";
+
+  const destination =
+    "index.html" + (queryString ? "?" + queryString : "");
+
+  window.location.replace(destination);
+}
+
+// Handle an invalid or expired customer session.
+function handleExpiredSession() {
+  sessionStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem("loggedInUser");
+  sessionStorage.removeItem(DEVICE_LOGIN_ATTEMPT_KEY);
+
+  redirectToAccountLogin(true);
+}
+
+// Normal customer sign-out.
 function signOut() {
   sessionStorage.removeItem(SESSION_KEY);
   sessionStorage.removeItem("loggedInUser");
   sessionStorage.removeItem(DEVICE_LOGIN_ATTEMPT_KEY);
-  window.location.href = "index.html";
+
+  redirectToAccountLogin(false);
 }
-if (!accountToken) signOut();
+
 element("logoutButton")?.addEventListener("click", signOut);
 
+
+// ============================================================
+// 4. CONNECTION STATUS DISPLAY
+// ============================================================
+
 function setConnectionRow(stateId, detailId, state, detail, type="pending") {
-  const stateNode = element(stateId), detailNode = element(detailId);
-  if (stateNode) { stateNode.textContent = state; stateNode.className = "connection-state " + type; }
-  if (detailNode) detailNode.textContent = detail;
+  const stateNode = element(stateId);
+  const detailNode = element(detailId);
+
+  if (stateNode) {
+    stateNode.textContent = state;
+    stateNode.className = "connection-state " + type;
+  }
+
+  if (detailNode) {
+    detailNode.textContent = detail;
+  }
 }
+
 function setSupabaseStatus(ok, detail) {
-  setConnectionRow("supabaseState","supabaseDetail",ok?"Reachable":"Unavailable",detail,ok?"success":"error");
+  setConnectionRow(
+    "supabaseState",
+    "supabaseDetail",
+    ok ? "Reachable" : "Unavailable",
+    detail,
+    ok ? "success" : "error"
+  );
 }
+
 function setDeviceStatus(state, detail, type="pending") {
-  setConnectionRow("deviceState","deviceDetail",state,detail,type);
+  setConnectionRow(
+    "deviceState",
+    "deviceDetail",
+    state,
+    detail,
+    type
+  );
 }
+
 function updateHotspotMonitor(hotspot, apiReachable=true) {
-  setSupabaseStatus(apiReachable,apiReachable?"Supabase account service responded successfully.":"Could not reach the Supabase account service.");
+  setSupabaseStatus(
+    apiReachable,
+    apiReachable
+      ? "Supabase account service responded successfully."
+      : "Could not reach the Supabase account service."
+  );
+
   if (!apiReachable) {
-    setConnectionRow("subscriptionConnectionState","subscriptionConnectionDetail","Not verified","The server could not verify your subscription.","error");
-    setConnectionRow("mikrotikState","mikrotikDetail","Unknown","Provisioning status could not be retrieved.","error");
+    setConnectionRow(
+      "subscriptionConnectionState",
+      "subscriptionConnectionDetail",
+      "Not verified",
+      "The server could not verify your subscription.",
+      "error"
+    );
+
+    setConnectionRow(
+      "mikrotikState",
+      "mikrotikDetail",
+      "Unknown",
+      "Provisioning status could not be retrieved.",
+      "error"
+    );
+
     return;
   }
+
   const status = String(hotspot?.status || "unknown").toLowerCase();
+
   if (status === "active") {
-    setConnectionRow("subscriptionConnectionState","subscriptionConnectionDetail","Active","Your paid subscription is verified.","success");
-    setConnectionRow("mikrotikState","mikrotikDetail","Provisioned","The backend confirms your MikroTik account is ready.","success");
+    setConnectionRow(
+      "subscriptionConnectionState",
+      "subscriptionConnectionDetail",
+      "Active",
+      "Your paid subscription is verified.",
+      "success"
+    );
+
+    setConnectionRow(
+      "mikrotikState",
+      "mikrotikDetail",
+      "Provisioned",
+      "The backend confirms your MikroTik account is ready.",
+      "success"
+    );
+
   } else if (status === "provisioning_required") {
-    setConnectionRow("subscriptionConnectionState","subscriptionConnectionDetail","Paid / verified",hotspot.message || "Your subscription has been verified.","success");
-    setConnectionRow("mikrotikState","mikrotikDetail","Preparing account",hotspot.message || "MikroTik account provisioning is still pending.","pending");
+    setConnectionRow(
+      "subscriptionConnectionState",
+      "subscriptionConnectionDetail",
+      "Paid / verified",
+      hotspot.message || "Your subscription has been verified.",
+      "success"
+    );
+
+    setConnectionRow(
+      "mikrotikState",
+      "mikrotikDetail",
+      "Preparing account",
+      hotspot.message || "MikroTik account provisioning is still pending.",
+      "pending"
+    );
+
   } else if (status === "payment_required") {
-    setConnectionRow("subscriptionConnectionState","subscriptionConnectionDetail","No active plan",hotspot.message || "Purchase a package to continue.","error");
-    setConnectionRow("mikrotikState","mikrotikDetail","Not provisioned","An active subscription is required before provisioning.","pending");
+    setConnectionRow(
+      "subscriptionConnectionState",
+      "subscriptionConnectionDetail",
+      "No active plan",
+      hotspot.message || "Purchase a package to continue.",
+      "error"
+    );
+
+    setConnectionRow(
+      "mikrotikState",
+      "mikrotikDetail",
+      "Not provisioned",
+      "An active subscription is required before provisioning.",
+      "pending"
+    );
+
   } else if (status === "pending") {
-    setConnectionRow("subscriptionConnectionState","subscriptionConnectionDetail","Pending",hotspot.message || "Your account is awaiting verification.","pending");
-    setConnectionRow("mikrotikState","mikrotikDetail","Pending","MikroTik provisioning has not completed.","pending");
+    setConnectionRow(
+      "subscriptionConnectionState",
+      "subscriptionConnectionDetail",
+      "Pending",
+      hotspot.message || "Your account is awaiting verification.",
+      "pending"
+    );
+
+    setConnectionRow(
+      "mikrotikState",
+      "mikrotikDetail",
+      "Pending",
+      "MikroTik provisioning has not completed.",
+      "pending"
+    );
+
   } else if (status === "failed") {
-    setConnectionRow("subscriptionConnectionState","subscriptionConnectionDetail","Needs attention",hotspot.message || "Your account requires attention.","error");
-    setConnectionRow("mikrotikState","mikrotikDetail","Failed",hotspot.message || "MikroTik provisioning failed.","error");
+    setConnectionRow(
+      "subscriptionConnectionState",
+      "subscriptionConnectionDetail",
+      "Needs attention",
+      hotspot.message || "Your account requires attention.",
+      "error"
+    );
+
+    setConnectionRow(
+      "mikrotikState",
+      "mikrotikDetail",
+      "Failed",
+      hotspot.message || "MikroTik provisioning failed.",
+      "error"
+    );
+
   } else {
-    setConnectionRow("subscriptionConnectionState","subscriptionConnectionDetail","Unknown","The server returned an unrecognised account status.","error");
-    setConnectionRow("mikrotikState","mikrotikDetail","Unknown","Provisioning status could not be determined.","error");
+    setConnectionRow(
+      "subscriptionConnectionState",
+      "subscriptionConnectionDetail",
+      "Unknown",
+      "The server returned an unrecognised account status.",
+      "error"
+    );
+
+    setConnectionRow(
+      "mikrotikState",
+      "mikrotikDetail",
+      "Unknown",
+      "Provisioning status could not be determined.",
+      "error"
+    );
   }
 }
+
+
+// ============================================================
+// 5. LOAD CUSTOMER DASHBOARD
+// ============================================================
 
 async function loadDashboard() {
   const container = element("dashboardContainer");
+
   container?.classList.add("loading");
+
   try {
-    const response = await fetch(DASHBOARD_ENDPOINT,{
+    const response = await fetch(DASHBOARD_ENDPOINT, {
       method:"POST",
       headers:{
-        "Authorization":"Bearer "+accountToken,
+        "Authorization":"Bearer " + accountToken,
         "apikey":SUPABASE_KEY,
         "Content-Type":"application/json"
       },
-      body:JSON.stringify({action:"dashboard"})
+      body:JSON.stringify({
+        action:"dashboard"
+      })
     });
-    let result;
-    try { result = await response.json(); }
-    catch { throw new Error("The server returned an invalid response. Please try again."); }
 
-    if (response.status === 401 || response.status === 403) { signOut(); return false; }
-    if (!response.ok || !result || result.success === false) {
-      throw new Error(result?.error || result?.message || "Unable to load your dashboard. Please try again.");
+    let result;
+
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error("The server returned an invalid response. Please try again.");
     }
-    if (!result.customer) throw new Error("Your customer account information could not be found.");
+
+    // An invalid or expired account token must not destroy
+    // the original MikroTik login information.
+    if (response.status === 401 || response.status === 403) {
+      handleExpiredSession();
+      return false;
+    }
+
+    if (!response.ok || !result || result.success === false) {
+      throw new Error(
+        result?.error ||
+        result?.message ||
+        "Unable to load your dashboard. Please try again."
+      );
+    }
+
+    if (!result.customer) {
+      throw new Error("Your customer account information could not be found.");
+    }
 
     hideNotice();
-    customerPayments = Array.isArray(result.recent_payments) ? result.recent_payments : [];
-    lastServerTime = result.server_time ? new Date(result.server_time).getTime() : Date.now();
-    if (!Number.isFinite(lastServerTime)) lastServerTime = Date.now();
+
+    customerPayments = Array.isArray(result.recent_payments)
+      ? result.recent_payments
+      : [];
+
+    lastServerTime = result.server_time
+      ? new Date(result.server_time).getTime()
+      : Date.now();
+
+    if (!Number.isFinite(lastServerTime)) {
+      lastServerTime = Date.now();
+    }
+
     renderCustomer(result.customer);
     renderSubscription(result.subscription || null);
     renderPayments(customerPayments);
+
     dashboardLoadedSuccessfully = true;
+
     return true;
+
   } catch (error) {
-    console.error("Dashboard loading error:",error);
-    showNotice(error.message || "Unable to connect to the server. Please refresh the page.","error");
+    console.error("Dashboard loading error:", error);
+
+    showNotice(
+      error.message || "Unable to connect to the server. Please refresh the page.",
+      "error"
+    );
+
     try {
-      const saved = JSON.parse(sessionStorage.getItem("loggedInUser") || "null");
-      if (saved) renderCustomer({full_name:saved.full_name || saved.name || "Customer",phone:saved.phone || "",email:saved.email || ""});
+      const saved = JSON.parse(
+        sessionStorage.getItem("loggedInUser") || "null"
+      );
+
+      if (saved) {
+        renderCustomer({
+          full_name:saved.full_name || saved.name || "Customer",
+          phone:saved.phone || "",
+          email:saved.email || ""
+        });
+      }
     } catch {}
+
     dashboardLoadedSuccessfully = false;
+
     return false;
-  } finally { container?.classList.remove("loading"); }
+
+  } finally {
+    container?.classList.remove("loading");
+  }
 }
+
+
+// ============================================================
+// 6. CUSTOMER INFORMATION
+// ============================================================
+
 function renderCustomer(customer) {
   const name = customer.full_name || "Customer";
-  setText("customerName",name); setText("accountName",name);
-  setText("accountPhone",customer.phone || "--"); setText("accountEmail",customer.email || "--");
-  setText("profileAvatar",getInitials(name));
+
+  setText("customerName", name);
+  setText("accountName", name);
+  setText("accountPhone", customer.phone || "--");
+  setText("accountEmail", customer.email || "--");
+  setText("profileAvatar", getInitials(name));
 }
+
+
+// ============================================================
+// 7. SUBSCRIPTION INFORMATION
+// ============================================================
+
 function renderSubscription(subscription) {
-  const active = element("activeSubscriptionSection"), empty = element("emptySubscriptionSection");
-  if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+  const active = element("activeSubscriptionSection");
+  const empty = element("emptySubscriptionSection");
+
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
+
   const now = lastServerTime || Date.now();
-  const expires = subscription?.expires_at ? new Date(subscription.expires_at).getTime() : NaN;
-  const starts = subscription?.starts_at ? new Date(subscription.starts_at).getTime() : NaN;
-  const valid = subscription && Number.isFinite(expires) && Number.isFinite(starts) && expires > now && String(subscription.status||"").toLowerCase()==="active";
+
+  const expires = subscription?.expires_at
+    ? new Date(subscription.expires_at).getTime()
+    : NaN;
+
+  const starts = subscription?.starts_at
+    ? new Date(subscription.starts_at).getTime()
+    : NaN;
+
+  const valid =
+    subscription &&
+    Number.isFinite(expires) &&
+    Number.isFinite(starts) &&
+    expires > now &&
+    String(subscription.status || "").toLowerCase() === "active";
+
   if (!valid) {
-    if (active) active.style.display="none";
-    if (empty) empty.style.display="block";
-    setText("overviewDuration","--"); setText("overviewRemaining","Expired");
-    setText("overviewLastPurchase",customerPayments.length ? formatShortDate(customerPayments[0].paid_at || customerPayments[0].verified_at) : "--");
+    if (active) active.style.display = "none";
+    if (empty) empty.style.display = "block";
+
+    setText("overviewDuration", "--");
+    setText("overviewRemaining", "Expired");
+
+    setText(
+      "overviewLastPurchase",
+      customerPayments.length
+        ? formatShortDate(
+            customerPayments[0].paid_at ||
+            customerPayments[0].verified_at
+          )
+        : "--"
+    );
+
     return;
   }
-  if (active) active.style.display="block";
-  if (empty) empty.style.display="none";
-  subscriptionStart = starts; subscriptionExpiry = expires;
-  setText("packageName",subscription.package_name || subscription.package_id || "Internet Package");
-  setText("subscriptionAmount",formatMoney(subscription.amount_ghs));
+
+  if (active) active.style.display = "block";
+  if (empty) empty.style.display = "none";
+
+  subscriptionStart = starts;
+  subscriptionExpiry = expires;
+
+  setText(
+    "packageName",
+    subscription.package_name ||
+    subscription.package_id ||
+    "Internet Package"
+  );
+
+  setText(
+    "subscriptionAmount",
+    formatMoney(subscription.amount_ghs)
+  );
+
   const status = element("subscriptionStatus");
-  if (status) { status.innerHTML='<span class="status-dot"></span> Active'; status.style.background=""; status.style.color=""; }
-  setText("activationDate",formatDate(subscription.starts_at));
-  setText("expiryDate",formatDate(subscription.expires_at));
-  setText("overviewDuration",formatDuration(subscription.duration_hours));
+
+  if (status) {
+    status.innerHTML = '<span class="status-dot"></span> Active';
+    status.style.background = "";
+    status.style.color = "";
+  }
+
+  setText("activationDate", formatDate(subscription.starts_at));
+  setText("expiryDate", formatDate(subscription.expires_at));
+  setText("overviewDuration", formatDuration(subscription.duration_hours));
+
   updateCountdown();
-  countdownInterval = setInterval(updateCountdown,1000);
+
+  countdownInterval = setInterval(updateCountdown, 1000);
 }
+
 function updateCountdown() {
   if (!subscriptionExpiry || !subscriptionStart) return;
+
   const now = Date.now();
-  const remaining = Math.max(0,Math.floor((subscriptionExpiry-now)/1000));
-  const days=Math.floor(remaining/86400), hours=Math.floor((remaining%86400)/3600), minutes=Math.floor((remaining%3600)/60), seconds=remaining%60;
-  setText("days",String(days).padStart(2,"0")); setText("hours",String(hours).padStart(2,"0"));
-  setText("minutes",String(minutes).padStart(2,"0")); setText("seconds",String(seconds).padStart(2,"0"));
-  const total=Math.max(1,subscriptionExpiry-subscriptionStart);
-  const elapsed=Math.max(0,Math.min(total,now-subscriptionStart));
-  const percentage=Math.min(100,Math.max(0,elapsed/total*100));
-  const fill=element("progressFill"); if(fill) fill.style.width=percentage.toFixed(2)+"%";
-  setText("progressPercentage",Math.round(percentage)+"%");
-  setText("overviewRemaining",remaining>0?formatRemaining(remaining):"Expired");
-  if (remaining<=0) {
-    const status=element("subscriptionStatus");
-    if(status){status.innerHTML='<span class="status-dot"></span> Expired';status.style.background="rgba(220,83,83,.2)";status.style.color="#ffb0b0";}
-    if(countdownInterval){clearInterval(countdownInterval);countdownInterval=null;}
-    setTimeout(()=>{if(element("activeSubscriptionSection"))element("activeSubscriptionSection").style.display="none";if(element("emptySubscriptionSection"))element("emptySubscriptionSection").style.display="block";},1000);
+
+  const remaining = Math.max(
+    0,
+    Math.floor((subscriptionExpiry - now) / 1000)
+  );
+
+  const days = Math.floor(remaining / 86400);
+  const hours = Math.floor((remaining % 86400) / 3600);
+  const minutes = Math.floor((remaining % 3600) / 60);
+  const seconds = remaining % 60;
+
+  setText("days", String(days).padStart(2, "0"));
+  setText("hours", String(hours).padStart(2, "0"));
+  setText("minutes", String(minutes).padStart(2, "0"));
+  setText("seconds", String(seconds).padStart(2, "0"));
+
+  const total = Math.max(1, subscriptionExpiry - subscriptionStart);
+
+  const elapsed = Math.max(
+    0,
+    Math.min(total, now - subscriptionStart)
+  );
+
+  const percentage = Math.min(
+    100,
+    Math.max(0, elapsed / total * 100)
+  );
+
+  const fill = element("progressFill");
+
+  if (fill) {
+    fill.style.width = percentage.toFixed(2) + "%";
   }
-}
-function renderPayments(payments) {
-  const latest=payments?.[0];
-  setText("overviewLastPurchase",latest?formatShortDate(latest.paid_at||latest.verified_at):"--");
+
+  setText("progressPercentage", Math.round(percentage) + "%");
+
+  setText(
+    "overviewRemaining",
+    remaining > 0 ? formatRemaining(remaining) : "Expired"
+  );
+
+  if (remaining <= 0) {
+    const status = element("subscriptionStatus");
+
+    if (status) {
+      status.innerHTML = '<span class="status-dot"></span> Expired';
+      status.style.background = "rgba(220,83,83,.2)";
+      status.style.color = "#ffb0b0";
+    }
+
+    if (countdownInterval) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+    }
+
+    setTimeout(() => {
+      if (element("activeSubscriptionSection")) {
+        element("activeSubscriptionSection").style.display = "none";
+      }
+
+      if (element("emptySubscriptionSection")) {
+        element("emptySubscriptionSection").style.display = "block";
+      }
+    }, 1000);
+  }
 }
 
-// MikroTik encodes arbitrary challenge bytes as backslash plus three octal digits.
+function renderPayments(payments) {
+  const latest = payments?.[0];
+
+  setText(
+    "overviewLastPurchase",
+    latest
+      ? formatShortDate(latest.paid_at || latest.verified_at)
+      : "--"
+  );
+}
+
+
+// ============================================================
+// 8. MIKROTIK CHAP BYTE CONVERSION
+// ============================================================
+
+// MikroTik encodes arbitrary challenge bytes as backslash
+// followed by three octal digits.
 function mikrotikStringToBytes(value) {
-  const bytes=[];
-  for(let i=0;i<value.length;) {
-    if(value[i]==="\\" && /^[0-7]{3}$/.test(value.substring(i+1,i+4))) {
-      bytes.push(parseInt(value.substring(i+1,i+4),8)); i+=4;
+  const bytes = [];
+
+  for (let i = 0; i < value.length;) {
+    if (
+      value[i] === "\\" &&
+      /^[0-7]{3}$/.test(value.substring(i + 1, i + 4))
+    ) {
+      bytes.push(parseInt(value.substring(i + 1, i + 4), 8));
+      i += 4;
+
     } else {
-      const cp=value.codePointAt(i), char=String.fromCodePoint(cp);
-      for(const byte of new TextEncoder().encode(char)) bytes.push(byte);
-      i+=char.length;
+      const cp = value.codePointAt(i);
+      const char = String.fromCodePoint(cp);
+
+      for (const byte of new TextEncoder().encode(char)) {
+        bytes.push(byte);
+      }
+
+      i += char.length;
     }
   }
+
   return new Uint8Array(bytes);
 }
+
+
+// ============================================================
+// 9. MD5 IMPLEMENTATION FOR MIKROTIK CHAP
+// ============================================================
+
 function md5Bytes(input) {
-  const length=input.length, paddedLength=Math.ceil((length+9)/64)*64;
-  const data=new Uint8Array(paddedLength); data.set(input); data[length]=0x80;
-  const bitLength=length*8, view=new DataView(data.buffer);
-  view.setUint32(paddedLength-8,bitLength>>>0,true);
-  view.setUint32(paddedLength-4,Math.floor(bitLength/4294967296),true);
-  const shifts=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
-  const constants=Array.from({length:64},(_,i)=>Math.floor(Math.abs(Math.sin(i+1))*4294967296)>>>0);
-  let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;
-  const rol=(v,n)=>((v<<n)|(v>>>(32-n)))>>>0;
-  for(let offset=0;offset<paddedLength;offset+=64) {
-    const words=new Uint32Array(16);
-    for(let j=0;j<16;j++) words[j]=view.getUint32(offset+j*4,true);
-    let a=a0,b=b0,c=c0,d=d0;
-    for(let i=0;i<64;i++) {
-      let f,g;
-      if(i<16){f=(b&c)|(~b&d);g=i;}
-      else if(i<32){f=(d&b)|(~d&c);g=(5*i+1)%16;}
-      else if(i<48){f=b^c^d;g=(3*i+5)%16;}
-      else{f=c^(b|~d);g=(7*i)%16;}
-      const oldD=d; d=c; c=b;
-      const sum=(a+f+constants[i]+words[g])>>>0;
-      b=(b+rol(sum,shifts[i]))>>>0; a=oldD;
+  const length = input.length;
+  const paddedLength = Math.ceil((length + 9) / 64) * 64;
+
+  const data = new Uint8Array(paddedLength);
+
+  data.set(input);
+  data[length] = 0x80;
+
+  const bitLength = length * 8;
+  const view = new DataView(data.buffer);
+
+  view.setUint32(paddedLength - 8, bitLength >>> 0, true);
+  view.setUint32(
+    paddedLength - 4,
+    Math.floor(bitLength / 4294967296),
+    true
+  );
+
+  const shifts = [
+    7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
+    5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,
+    4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,
+    6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21
+  ];
+
+  const constants = Array.from(
+    {length:64},
+    (_,i) => Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0
+  );
+
+  let a0 = 0x67452301;
+  let b0 = 0xefcdab89;
+  let c0 = 0x98badcfe;
+  let d0 = 0x10325476;
+
+  const rol = (v,n) => ((v << n) | (v >>> (32 - n))) >>> 0;
+
+  for (let offset = 0; offset < paddedLength; offset += 64) {
+    const words = new Uint32Array(16);
+
+    for (let j = 0; j < 16; j++) {
+      words[j] = view.getUint32(offset + j * 4, true);
     }
-    a0=(a0+a)>>>0;b0=(b0+b)>>>0;c0=(c0+c)>>>0;d0=(d0+d)>>>0;
+
+    let a = a0;
+    let b = b0;
+    let c = c0;
+    let d = d0;
+
+    for (let i = 0; i < 64; i++) {
+      let f;
+      let g;
+
+      if (i < 16) {
+        f = (b & c) | (~b & d);
+        g = i;
+      } else if (i < 32) {
+        f = (d & b) | (~d & c);
+        g = (5 * i + 1) % 16;
+      } else if (i < 48) {
+        f = b ^ c ^ d;
+        g = (3 * i + 5) % 16;
+      } else {
+        f = c ^ (b | ~d);
+        g = (7 * i) % 16;
+      }
+
+      const oldD = d;
+
+      d = c;
+      c = b;
+
+      const sum = (a + f + constants[i] + words[g]) >>> 0;
+
+      b = (b + rol(sum, shifts[i])) >>> 0;
+      a = oldD;
+    }
+
+    a0 = (a0 + a) >>> 0;
+    b0 = (b0 + b) >>> 0;
+    c0 = (c0 + c) >>> 0;
+    d0 = (d0 + d) >>> 0;
   }
-  const out=new Uint8Array(16), outView=new DataView(out.buffer);
-  outView.setUint32(0,a0,true);outView.setUint32(4,b0,true);outView.setUint32(8,c0,true);outView.setUint32(12,d0,true);
+
+  const out = new Uint8Array(16);
+  const outView = new DataView(out.buffer);
+
+  outView.setUint32(0, a0, true);
+  outView.setUint32(4, b0, true);
+  outView.setUint32(8, c0, true);
+  outView.setUint32(12, d0, true);
+
   return out;
 }
-function bytesToHex(bytes){return Array.from(bytes).map(b=>b.toString(16).padStart(2,"0")).join("");}
-function calculateMikrotikChap(chapId,password,challenge) {
-  const id=mikrotikStringToBytes(chapId), chall=mikrotikStringToBytes(challenge), pass=new TextEncoder().encode(password);
-  if(id.length!==1) throw new Error("Invalid MikroTik CHAP ID.");
-  if(chall.length!==16) throw new Error("Invalid MikroTik CHAP challenge.");
-  const combined=new Uint8Array(id.length+pass.length+chall.length);
-  combined.set(id,0);combined.set(pass,id.length);combined.set(chall,id.length+pass.length);
+
+function bytesToHex(bytes) {
+  return Array.from(bytes)
+    .map(b => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function calculateMikrotikChap(chapId, password, challenge) {
+  const id = mikrotikStringToBytes(chapId);
+  const chall = mikrotikStringToBytes(challenge);
+  const pass = new TextEncoder().encode(password);
+
+  if (id.length !== 1) {
+    throw new Error("Invalid MikroTik CHAP ID.");
+  }
+
+  if (chall.length !== 16) {
+    throw new Error("Invalid MikroTik CHAP challenge.");
+  }
+
+  const combined = new Uint8Array(
+    id.length + pass.length + chall.length
+  );
+
+  combined.set(id, 0);
+  combined.set(pass, id.length);
+  combined.set(chall, id.length + pass.length);
+
   return bytesToHex(md5Bytes(combined));
 }
+
+
+// ============================================================
+// 10. READ MIKROTIK LOGIN PARAMETERS
+// ============================================================
+
 function getHotspotParameters() {
-  const p=new URLSearchParams(window.location.search);
-  if(p.get("hotspot")!=="1") return null;
-  return {loginUrl:p.get("login_url")||"",originalUrl:p.get("original_url")||"",chapId:p.get("chap_id")||"",chapChallenge:p.get("chap_challenge")||"",mac:p.get("mac")||"",ip:p.get("ip")||"",error:p.get("error")||""};
+  const p = new URLSearchParams(window.location.search);
+
+  if (p.get("hotspot") !== "1") {
+    return null;
+  }
+
+  return {
+    loginUrl:p.get("login_url") || "",
+    originalUrl:p.get("original_url") || "",
+    chapId:p.get("chap_id") || "",
+    chapChallenge:p.get("chap_challenge") || "",
+    mac:p.get("mac") || "",
+    ip:p.get("ip") || "",
+    error:p.get("error") || ""
+  };
 }
+
+
+// ============================================================
+// 11. CHECK CUSTOMER HOTSPOT STATUS
+// ============================================================
+
 async function getHotspotStatus() {
-  // account-auth expects the session token in the JSON body, not Authorization.
-  const response=await fetch(ACCOUNT_AUTH_ENDPOINT,{
+  const response = await fetch(ACCOUNT_AUTH_ENDPOINT, {
     method:"POST",
-    headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"},
-    body:JSON.stringify({action:"hotspot_status",token:accountToken})
+    headers:{
+      "apikey":SUPABASE_KEY,
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify({
+      action:"hotspot_status",
+      token:accountToken
+    })
   });
+
   let result;
-  try{result=await response.json();}catch{throw new Error("Unable to read your WiFi account status.");}
-  if(!response.ok || result.success!==true) throw new Error(result.error||result.message||"Unable to verify your WiFi subscription.");
-  if(!result.hotspot) throw new Error("The server did not return your WiFi account status.");
+
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("Unable to read your WiFi account status.");
+  }
+
+  if (!response.ok || result.success !== true) {
+    throw new Error(
+      result.error ||
+      result.message ||
+      "Unable to verify your WiFi subscription."
+    );
+  }
+
+  if (!result.hotspot) {
+    throw new Error("The server did not return your WiFi account status.");
+  }
+
   return result.hotspot;
 }
+
+
+// ============================================================
+// 12. MIKROTIK LOGIN ATTEMPT IDENTIFIER
+// ============================================================
+
 function makeAttemptId() {
-  if(window.crypto?.randomUUID) return window.crypto.randomUUID();
-  return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+"-"+Math.random().toString(36).slice(2);
+  if (window.crypto?.randomUUID) {
+    return window.crypto.randomUUID();
+  }
+
+  return Date.now().toString(36) +
+    "-" +
+    Math.random().toString(36).slice(2) +
+    "-" +
+    Math.random().toString(36).slice(2);
 }
+
+
+// ============================================================
+// 13. CONFIRM SUCCESSFUL MIKROTIK LOGIN
+// ============================================================
+
 function detectSuccessfulMikrotikLogin() {
-  const url=new URL(window.location.href);
-  const marker=url.searchParams.get("mikrotik_login");
-  const attempt=url.searchParams.get("attempt");
-  const pending=sessionStorage.getItem(DEVICE_LOGIN_ATTEMPT_KEY);
-  const confirmed=marker==="success" && !!attempt && !!pending && attempt===pending;
-  if(!confirmed) return false;
+  const url = new URL(window.location.href);
 
-  mikrotikLoginConfirmedThisPage=true;
+  const marker = url.searchParams.get("mikrotik_login");
+  const attempt = url.searchParams.get("attempt");
+
+  const pending = sessionStorage.getItem(
+    DEVICE_LOGIN_ATTEMPT_KEY
+  );
+
+  const confirmed =
+    marker === "success" &&
+    !!attempt &&
+    !!pending &&
+    attempt === pending;
+
+  if (!confirmed) {
+    return false;
+  }
+
+  mikrotikLoginConfirmedThisPage = true;
+
   sessionStorage.removeItem(DEVICE_LOGIN_ATTEMPT_KEY);
-  setDeviceStatus("Authenticated","MikroTik redirected this device after accepting the hotspot login.","success");
-  showNotice("Your device has successfully authenticated with Asante Mampong WiFi.","success");
 
-  // Remove the one-time marker and attempt ID from the visible address bar.
+  setDeviceStatus(
+    "Authenticated",
+    "MikroTik redirected this device after accepting the hotspot login.",
+    "success"
+  );
+
+  showNotice(
+    "Your device has successfully authenticated with Asante Mampong WiFi.",
+    "success"
+  );
+
+  // Remove the one-time confirmation marker from the address bar.
   url.searchParams.delete("mikrotik_login");
   url.searchParams.delete("attempt");
-  history.replaceState({},document.title,url.pathname+url.search+url.hash);
+
+  history.replaceState(
+    {},
+    document.title,
+    url.pathname + url.search + url.hash
+  );
+
   return true;
 }
-async function refreshConnectionStatus(options={}) {
-  if(connectionCheckInProgress) return null;
-  connectionCheckInProgress=true;
-  const button=element("retryConnectionButton"), shouldShow=options.showNotice!==false;
-  if(button){button.disabled=true;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Checking...';}
-  setSupabaseStatus(false,"Contacting the Supabase account service...");
-  try {
-    const hotspot=await getHotspotStatus();
-    updateHotspotMonitor(hotspot,true);
-    if(mikrotikLoginConfirmedThisPage) {
-      setDeviceStatus("Authenticated","MikroTik redirected this device after accepting the hotspot login.","success");
-    } else {
-      setDeviceStatus("Not confirmed","Your account may be ready, but this device has not completed a confirmed MikroTik login.","pending");
-    }
-    if(shouldShow) showNotice("Your WiFi account status has been refreshed.","success");
-    return hotspot;
-  } catch(error) {
-    console.error("Connection status check failed:",error);
-    updateHotspotMonitor(null,false);
-    if(!mikrotikLoginConfirmedThisPage) setDeviceStatus("Not verified","The device connection status cannot be checked until the account service responds.","error");
-    if(shouldShow) showNotice(error.message||"Unable to refresh your WiFi connection status.","error");
+
+
+// ============================================================
+// 14. REFRESH CONNECTION STATUS
+// ============================================================
+
+async function refreshConnectionStatus(options = {}) {
+  if (connectionCheckInProgress) {
     return null;
+  }
+
+  connectionCheckInProgress = true;
+
+  const button = element("retryConnectionButton");
+  const shouldShow = options.showNotice !== false;
+
+  if (button) {
+    button.disabled = true;
+    button.innerHTML =
+      '<i class="fa-solid fa-spinner fa-spin"></i> Checking...';
+  }
+
+  setSupabaseStatus(
+    false,
+    "Contacting the Supabase account service..."
+  );
+
+  try {
+    const hotspot = await getHotspotStatus();
+
+    updateHotspotMonitor(hotspot, true);
+
+    if (mikrotikLoginConfirmedThisPage) {
+      setDeviceStatus(
+        "Authenticated",
+        "MikroTik redirected this device after accepting the hotspot login.",
+        "success"
+      );
+    } else {
+      setDeviceStatus(
+        "Not confirmed",
+        "Your account may be ready, but this device has not completed a confirmed MikroTik login.",
+        "pending"
+      );
+    }
+
+    if (shouldShow) {
+      showNotice(
+        "Your WiFi account status has been refreshed.",
+        "success"
+      );
+    }
+
+    return hotspot;
+
+  } catch (error) {
+    console.error("Connection status check failed:", error);
+
+    updateHotspotMonitor(null, false);
+
+    if (!mikrotikLoginConfirmedThisPage) {
+      setDeviceStatus(
+        "Not verified",
+        "The device connection status cannot be checked until the account service responds.",
+        "error"
+      );
+    }
+
+    if (shouldShow) {
+      showNotice(
+        error.message || "Unable to refresh your WiFi connection status.",
+        "error"
+      );
+    }
+
+    return null;
+
   } finally {
-    connectionCheckInProgress=false;
-    if(button){button.disabled=false;button.innerHTML='<i class="fa-solid fa-rotate"></i> Retry Connection';}
+    connectionCheckInProgress = false;
+
+    if (button) {
+      button.disabled = false;
+      button.innerHTML =
+        '<i class="fa-solid fa-rotate"></i> Retry Connection';
+    }
   }
 }
-function submitMikrotikLogin(parameters,credentials) {
-  if(!parameters.loginUrl) throw new Error("MikroTik login address is missing.");
+
+
+// ============================================================
+// 15. SUBMIT LOGIN TO MIKROTIK
+// ============================================================
+
+function submitMikrotikLogin(parameters, credentials) {
+  if (!parameters.loginUrl) {
+    throw new Error("MikroTik login address is missing.");
+  }
+
   let loginURL;
-  try{loginURL=new URL(parameters.loginUrl);}catch{throw new Error("The supplied WiFi login address is invalid.");}
-  if(!["http:","https:"].includes(loginURL.protocol) || !["login.mampongwifi.com","192.168.88.1"].includes(loginURL.hostname.toLowerCase())) {
+
+  try {
+    loginURL = new URL(parameters.loginUrl);
+  } catch {
+    throw new Error("The supplied WiFi login address is invalid.");
+  }
+
+  if (
+    !["http:", "https:"].includes(loginURL.protocol) ||
+    !["login.mampongwifi.com", "192.168.88.1"].includes(
+      loginURL.hostname.toLowerCase()
+    )
+  ) {
     throw new Error("The supplied WiFi login address is not recognised.");
   }
-  if(!parameters.chapId || !parameters.chapChallenge) throw new Error("MikroTik did not provide the required CHAP information.");
-  if(!credentials?.username || !credentials?.password) throw new Error("Your WiFi login credentials are unavailable.");
 
-  const chapResponse=calculateMikrotikChap(parameters.chapId,credentials.password,parameters.chapChallenge);
-  if(!/^[a-f0-9]{32}$/i.test(chapResponse)) throw new Error("The generated CHAP response is invalid.");
-
-  const challengeKey=CHAP_ATTEMPT_PREFIX+chapResponse;
-  if(sessionStorage.getItem(challengeKey)==="submitted") {
-    throw new Error("This WiFi login challenge has already been submitted. Disconnect and reconnect to Asante Mampong WiFi to obtain a fresh challenge, then retry.");
+  if (!parameters.chapId || !parameters.chapChallenge) {
+    throw new Error("MikroTik did not provide the required CHAP information.");
   }
 
-  const attemptId=makeAttemptId();
-  const destinationURL=new URL(window.location.origin+window.location.pathname);
-  destinationURL.searchParams.set("mikrotik_login","success");
-  destinationURL.searchParams.set("attempt",attemptId);
+  if (!credentials?.username || !credentials?.password) {
+    throw new Error("Your WiFi login credentials are unavailable.");
+  }
 
-  console.info("MikroTik CHAP diagnostics:",{
+  const chapResponse = calculateMikrotikChap(
+    parameters.chapId,
+    credentials.password,
+    parameters.chapChallenge
+  );
+
+  if (!/^[a-f0-9]{32}$/i.test(chapResponse)) {
+    throw new Error("The generated CHAP response is invalid.");
+  }
+
+  const challengeKey = CHAP_ATTEMPT_PREFIX + chapResponse;
+
+  if (sessionStorage.getItem(challengeKey) === "submitted") {
+    throw new Error(
+      "This WiFi login challenge has already been submitted. Disconnect and reconnect to Asante Mampong WiFi to obtain a fresh challenge, then retry."
+    );
+  }
+
+  const attemptId = makeAttemptId();
+
+  const destinationURL = new URL(
+    window.location.origin + window.location.pathname
+  );
+
+  destinationURL.searchParams.set("mikrotik_login", "success");
+  destinationURL.searchParams.set("attempt", attemptId);
+
+  console.info("MikroTik CHAP diagnostics:", {
     chapIdBytes:mikrotikStringToBytes(parameters.chapId).length,
     challengeBytes:mikrotikStringToBytes(parameters.chapChallenge).length,
     responseLength:chapResponse.length,
@@ -539,95 +1673,266 @@ function submitMikrotikLogin(parameters,credentials) {
     loginHost:loginURL.hostname
   });
 
-  const form=document.createElement("form");
-  form.method="POST";form.action=loginURL.href;form.target="_self";form.style.display="none";
-  const addField=(name,value)=>{const input=document.createElement("input");input.type="hidden";input.name=name;input.value=value;form.appendChild(input);};
-  addField("username",credentials.username);
-  addField("password",chapResponse); // RouterOS HTTP-CHAP requires the MD5 response, not plaintext.
-  addField("dst",destinationURL.toString());
-  addField("popup","true");
+  const form = document.createElement("form");
+
+  form.method = "POST";
+  form.action = loginURL.href;
+  form.target = "_self";
+  form.style.display = "none";
+
+  const addField = (name, value) => {
+    const input = document.createElement("input");
+
+    input.type = "hidden";
+    input.name = name;
+    input.value = value;
+
+    form.appendChild(input);
+  };
+
+  addField("username", credentials.username);
+  addField("password", chapResponse);
+  addField("dst", destinationURL.toString());
+  addField("popup", "true");
+
   document.body.appendChild(form);
 
-  // Store both guards immediately before the form is submitted.
-  sessionStorage.setItem(challengeKey,"submitted");
-  sessionStorage.setItem(DEVICE_LOGIN_ATTEMPT_KEY,attemptId);
-  setDeviceStatus("Login submitted","MikroTik is processing your login request. Waiting for its response.","pending");
-  showNotice("Your subscription is verified. Connecting your device to WiFi...","info");
+  // Store the challenge guard and attempt ID immediately
+  // before submitting the MikroTik login request.
+  sessionStorage.setItem(challengeKey, "submitted");
+  sessionStorage.setItem(DEVICE_LOGIN_ATTEMPT_KEY, attemptId);
+
+  setDeviceStatus(
+    "Login submitted",
+    "MikroTik is processing your login request. Waiting for its response.",
+    "pending"
+  );
+
+  showNotice(
+    "Your subscription is verified. Connecting your device to WiFi...",
+    "info"
+  );
+
   form.submit();
 }
+
+
+// ============================================================
+// 16. AUTOMATIC HOTSPOT CONNECTION
+// ============================================================
+
 async function connectHotspot() {
-  if(hotspotConnectionStarted) return;
-  const parameters=getHotspotParameters();
-  if(!parameters) return;
-  hotspotConnectionStarted=true;
+  if (hotspotConnectionStarted) {
+    return;
+  }
 
-  // A router error means this challenge was rejected. Do not auto-submit it again.
-  if(parameters.error) {
+  const parameters = getHotspotParameters();
+
+  if (!parameters) {
+    return;
+  }
+
+  hotspotConnectionStarted = true;
+
+  // A router error means the previous challenge was rejected.
+  // Do not submit the same challenge again.
+  if (parameters.error) {
     sessionStorage.removeItem(DEVICE_LOGIN_ATTEMPT_KEY);
-    setDeviceStatus("Login rejected","MikroTik returned a login error. Reconnect to WiFi to obtain a fresh login challenge, then retry.","error");
-    showNotice("MikroTik did not accept the previous login attempt. Reconnect to Asante Mampong WiFi to obtain a fresh login challenge, then try again.","error");
-    hotspotConnectionStarted=false;
+
+    setDeviceStatus(
+      "Login rejected",
+      "MikroTik returned a login error. Reconnect to WiFi to obtain a fresh login challenge, then retry.",
+      "error"
+    );
+
+    showNotice(
+      "MikroTik did not accept the previous login attempt. Reconnect to Asante Mampong WiFi to obtain a fresh login challenge, then try again.",
+      "error"
+    );
+
+    hotspotConnectionStarted = false;
+
     return;
   }
-  showNotice("Checking your subscription and preparing your WiFi connection...","info");
+
+  showNotice(
+    "Checking your subscription and preparing your WiFi connection...",
+    "info"
+  );
+
   try {
-    const hotspot=await getHotspotStatus();
-    updateHotspotMonitor(hotspot,true);
-    if(hotspot.status!=="active") {
-      setDeviceStatus("Not connected","Your MikroTik login cannot proceed until your account is ready.","pending");
-      if(hotspot.status==="payment_required") throw new Error("You do not currently have an active subscription. Please purchase a WiFi package.");
-      if(hotspot.status==="provisioning_required") throw new Error("Your WiFi account is being prepared. Please try again shortly.");
-      throw new Error(hotspot.message||"Your WiFi account is not ready yet. Please try again shortly.");
+    const hotspot = await getHotspotStatus();
+
+    updateHotspotMonitor(hotspot, true);
+
+    if (hotspot.status !== "active") {
+      setDeviceStatus(
+        "Not connected",
+        "Your MikroTik login cannot proceed until your account is ready.",
+        "pending"
+      );
+
+      if (hotspot.status === "payment_required") {
+        throw new Error(
+          "You do not currently have an active subscription. Please purchase a WiFi package."
+        );
+      }
+
+      if (hotspot.status === "provisioning_required") {
+        throw new Error(
+          "Your WiFi account is being prepared. Please try again shortly."
+        );
+      }
+
+      throw new Error(
+        hotspot.message ||
+        "Your WiFi account is not ready yet. Please try again shortly."
+      );
     }
-    // account-auth returns { hotspot: { status, hotspot: { username, password } } }
-    const credentials=hotspot.hotspot;
-    if(!credentials) throw new Error("Your MikroTik credentials were not returned by the server.");
-    submitMikrotikLogin(parameters,credentials);
-  } catch(error) {
-    console.error("WiFi connection error:",error);
-    hotspotConnectionStarted=false;
-    showNotice(error.message||"We could not connect your device. Please try again.","error");
+
+    // Expected account-auth response:
+    // { hotspot: { status, hotspot: { username, password } } }
+    const credentials = hotspot.hotspot;
+
+    if (!credentials) {
+      throw new Error(
+        "Your MikroTik credentials were not returned by the server."
+      );
+    }
+
+    submitMikrotikLogin(parameters, credentials);
+
+  } catch (error) {
+    console.error("WiFi connection error:", error);
+
+    hotspotConnectionStarted = false;
+
+    showNotice(
+      error.message || "We could not connect your device. Please try again.",
+      "error"
+    );
   }
 }
 
-element("retryConnectionButton")?.addEventListener("click",async()=>{
-  if(hotspotConnectionStarted||connectionCheckInProgress) return;
-  const parameters=getHotspotParameters();
-  if(parameters) {
-    // Reuse the current challenge only if it has not already been submitted.
-    await connectHotspot();
-    return;
-  }
-  const hotspot=await refreshConnectionStatus({showNotice:false});
-  if(!hotspot) return;
-  if(hotspot.status!=="active") {
-    showNotice(hotspot.message||"Your WiFi account is not ready yet. Please try again shortly.","error");
-    return;
-  }
-  showNotice("Your account and MikroTik provisioning are ready. To retry device login, disconnect and reconnect to the Asante Mampong WiFi network so MikroTik can issue a fresh login challenge.","info");
-});
 
-setText("currentYear",new Date().getFullYear());
+// ============================================================
+// 17. RETRY CONNECTION BUTTON
+// ============================================================
+
+element("retryConnectionButton")?.addEventListener(
+  "click",
+  async () => {
+    if (hotspotConnectionStarted || connectionCheckInProgress) {
+      return;
+    }
+
+    const parameters = getHotspotParameters();
+
+    if (parameters) {
+      // Use the current challenge only if it has not already been submitted.
+      await connectHotspot();
+      return;
+    }
+
+    const hotspot = await refreshConnectionStatus({
+      showNotice:false
+    });
+
+    if (!hotspot) {
+      return;
+    }
+
+    if (hotspot.status !== "active") {
+      showNotice(
+        hotspot.message ||
+        "Your WiFi account is not ready yet. Please try again shortly.",
+        "error"
+      );
+
+      return;
+    }
+
+    showNotice(
+      "Your account and MikroTik provisioning are ready. To retry device login, disconnect and reconnect to the Asante Mampong WiFi network so MikroTik can issue a fresh login challenge.",
+      "info"
+    );
+  }
+);
+
+
+// ============================================================
+// 18. DASHBOARD STARTUP
+// ============================================================
+
+setText("currentYear", new Date().getFullYear());
+
 async function startDashboard() {
-  if(!accountToken){signOut();return;}
-  const loaded=await loadDashboard();
-  if(!loaded||!dashboardLoadedSuccessfully) {
-    setSupabaseStatus(false,"The dashboard could not load the account data.");
+  // A missing account token must never trigger dashboard API calls.
+  // The redirect is handled by the startup guard at the bottom.
+  if (!accountToken) {
+    redirectToAccountLogin(true);
     return;
   }
 
-  // First check whether this is the one-time return from a submitted MikroTik login.
-  const loginConfirmed=detectSuccessfulMikrotikLogin();
-  if(loginConfirmed) {
-    await refreshConnectionStatus({showNotice:false});
+  const loaded = await loadDashboard();
+
+  // loadDashboard may have redirected the browser after a 401/403.
+  if (redirectingToLogin) {
     return;
   }
 
-  const parameters=getHotspotParameters();
-  if(parameters) await connectHotspot();
-  else await refreshConnectionStatus({showNotice:false});
+  if (!loaded || !dashboardLoadedSuccessfully) {
+    setSupabaseStatus(
+      false,
+      "The dashboard could not load the account data."
+    );
+
+    return;
+  }
+
+  // Check whether this is the one-time return from a successful
+  // MikroTik login before attempting another Hotspot login.
+  const loginConfirmed = detectSuccessfulMikrotikLogin();
+
+  if (loginConfirmed) {
+    await refreshConnectionStatus({
+      showNotice:false
+    });
+
+    return;
+  }
+
+  const parameters = getHotspotParameters();
+
+  if (parameters) {
+    await connectHotspot();
+  } else {
+    await refreshConnectionStatus({
+      showNotice:false
+    });
+  }
 }
-startDashboard();
+
+
+// ============================================================
+// 19. INITIAL AUTHENTICATION GUARD
+// ============================================================
+
+// IMPORTANT:
+// Only start the dashboard if an account session exists.
+// Otherwise redirect to account login and preserve MikroTik data.
+// Do not call signOut() here because normal sign-out and captive
+// portal authentication are two different operations.
+
+if (accountToken) {
+  startDashboard();
+} else {
+  sessionStorage.removeItem("loggedInUser");
+  sessionStorage.removeItem(DEVICE_LOGIN_ATTEMPT_KEY);
+
+  redirectToAccountLogin(true);
+}
+
 </script>
 </body>
 </html>
