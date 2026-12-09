@@ -15,1239 +15,704 @@
 
 <style>
 :root {
-    --navy: #10243a;
-    --navy-light: #1c354d;
-    --green: #16a875;
-    --green-dark: #10885e;
-    --green-soft: #eaf8f1;
-
-    --season: #16a875;
-    --season-dark: #10885e;
-    --season-soft: #eaf8f1;
-    --season-rgb: 22,168,117;
-
-    --page-bg: #f3f7f8;
-    --nav-bg: #ffffff;
-    --panel-bg: #ffffff;
-    --brand-start: #10243a;
-    --brand-end: #1c354d;
-    --brand-accent: #55d6a5;
-    --brand-eyebrow: #70e0b5;
-
-    --text: #263442;
-    --muted: #81909d;
-    --border: #e5ebef;
-    --white: #ffffff;
-
-    --shadow: 0 18px 55px rgba(16,36,58,.12);
-    --transition: .35s ease;
+    --navy:#10243a;
+    --green:#16a875;
+    --green-dark:#10885e;
+    --season:#16a875;
+    --season-dark:#10885e;
+    --season-soft:#eaf8f1;
+    --season-rgb:22,168,117;
+    --page-bg:#f3f7f8;
+    --nav-bg:#fff;
+    --panel-bg:#fff;
+    --brand-start:#10243a;
+    --brand-end:#1c354d;
+    --brand-accent:#55d6a5;
+    --brand-eyebrow:#70e0b5;
+    --text:#263442;
+    --muted:#81909d;
+    --border:#e5ebef;
+    --shadow:0 18px 55px rgba(16,36,58,.12);
+    --transition:.35s ease;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{min-height:100%}
+
+body{
+    min-height:100vh;
+    background:radial-gradient(circle at 10% 10%,var(--season-soft),transparent 35%),var(--page-bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    transition:background var(--transition),color var(--transition);
 }
 
-html {
-    min-height: 100%;
+button,input{font:inherit}
+
+button:focus-visible,a:focus-visible,input:focus-visible{
+    outline:3px solid rgba(var(--season-rgb),.25);
+    outline-offset:3px;
 }
 
-body {
-    min-height: 100vh;
+/* NAVIGATION */
+.navbar{
+    min-height:76px;
+    background:var(--nav-bg);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 7%;
+    position:relative;
+    z-index:5;
+    transition:background var(--transition);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:var(--navy);
+}
+
+.brand-icon{
+    width:43px;height:43px;
+    border-radius:13px;
+    background:linear-gradient(145deg,var(--season),var(--season-dark));
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    box-shadow:0 5px 14px rgba(var(--season-rgb),.23);
+}
+
+.brand-name{
+    font-family:'Manrope',sans-serif;
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:-.4px;
+}
+
+.brand-name span{color:var(--season)}
+
+/* PAGE LAYOUT */
+.page{
+    min-height:calc(100vh - 76px);
+    padding:48px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.auth-container{
+    width:100%;
+    max-width:1080px;
+    min-height:650px;
+    display:grid;
+    grid-template-columns:.92fr 1.08fr;
+    background:var(--panel-bg);
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+/* BRAND PANEL */
+.brand-panel{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    padding:55px 45px 35px;
     background:
-        radial-gradient(circle at 10% 10%, var(--season-soft), transparent 35%),
-        var(--page-bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    transition: background var(--transition), color var(--transition);
+        radial-gradient(circle at 90% 10%,rgba(var(--season-rgb),.28),transparent 34%),
+        linear-gradient(145deg,var(--brand-start),var(--brand-end));
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:100%;
 }
 
-button, input {
-    font: inherit;
+.brand-panel::before,.brand-panel::after{
+    content:"";
+    position:absolute;
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:50%;
+    pointer-events:none;
+    z-index:-1;
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-    outline: 3px solid rgba(var(--season-rgb), .25);
-    outline-offset: 3px;
+.brand-panel::before{
+    width:420px;height:420px;
+    top:-180px;right:-180px;
+    box-shadow:0 0 0 25px rgba(255,255,255,.025),0 0 0 55px rgba(255,255,255,.02);
 }
 
-/* =====================================================
-   NAVIGATION
-===================================================== */
-
-.navbar {
-    min-height: 76px;
-    background: var(--nav-bg);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 7%;
-    position: relative;
-    z-index: 5;
-    transition: background var(--transition), border-color var(--transition);
+.brand-panel::after{
+    width:300px;height:300px;
+    bottom:-150px;left:-130px;
+    box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02);
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: var(--navy);
+.panel-content,.panel-footer{position:relative;z-index:2}
+
+.panel-logo{
+    width:58px;height:58px;
+    background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.24);
+    border-radius:17px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    margin-bottom:38px;
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
 }
 
-.brand-icon {
-    width: 43px;
-    height: 43px;
-    border-radius: 13px;
-    background: linear-gradient(145deg, var(--season), var(--season-dark));
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    box-shadow: 0 5px 14px rgba(var(--season-rgb), .23);
-    transition: background var(--transition);
+.panel-eyebrow{
+    color:var(--brand-eyebrow);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:17px;
 }
 
-.brand-name {
-    font-family: 'Manrope', sans-serif;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: -.4px;
+.brand-panel h2{
+    font-family:'Manrope',sans-serif;
+    font-size:35px;
+    line-height:1.25;
+    letter-spacing:-1.3px;
+    margin-bottom:20px;
 }
 
-.brand-name span {
-    color: var(--season);
-    transition: color var(--transition);
+.brand-panel h2 span{color:var(--brand-accent)}
+
+.panel-description{
+    color:rgba(255,255,255,.82);
+    font-size:14px;
+    line-height:1.9;
+    max-width:360px;
 }
 
-/* =====================================================
-   PAGE LAYOUT
-===================================================== */
+.benefits{margin-top:38px;display:grid;gap:19px}
 
-.page {
-    min-height: calc(100vh - 76px);
-    padding: 48px 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.benefit{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    font-size:13px;
+    color:rgba(255,255,255,.94);
 }
 
-.auth-container {
-    width: 100%;
-    max-width: 1080px;
-    min-height: 650px;
-    display: grid;
-    grid-template-columns: .92fr 1.08fr;
-    align-items: stretch;
-    background: var(--panel-bg);
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: background var(--transition), box-shadow var(--transition);
+.benefit-icon{
+    width:34px;height:34px;
+    flex-shrink:0;
+    border-radius:10px;
+    background:rgba(var(--season-rgb),.28);
+    color:var(--brand-accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid rgba(255,255,255,.12);
 }
 
-/* =====================================================
-   LEFT BRAND PANEL
-===================================================== */
+.panel-footer{
+    color:rgba(255,255,255,.65);
+    font-size:11px;
+    margin-top:35px;
+}
 
-.brand-panel {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: 55px 45px 35px;
+/* AUTH PANEL */
+.auth-panel{
+    padding:48px 55px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    min-width:0;
+    background:var(--panel-bg);
+}
+
+.auth-heading{margin-bottom:25px}
+
+.eyebrow{
+    color:var(--season-dark);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.8px;
+    margin-bottom:11px;
+}
+
+.auth-heading h1{
+    font-family:'Manrope',sans-serif;
+    font-size:29px;
+    line-height:1.3;
+    letter-spacing:-.8px;
+    color:var(--navy);
+    margin-bottom:9px;
+}
+
+.subtitle{color:var(--muted);font-size:13px;line-height:1.7}
+
+/* SEASONAL BANNER */
+.season-banner{
+    display:none;
+    align-items:center;
+    gap:13px;
+    padding:14px 15px;
+    background:var(--season-soft);
+    border:1px solid rgba(var(--season-rgb),.24);
+    border-left:4px solid var(--season);
+    border-radius:12px;
+    margin-bottom:22px;
+    animation:seasonAppear .5s ease both;
+}
+
+.season-banner.show{display:flex}
+
+.season-icon{
+    width:39px;height:39px;
+    border-radius:11px;
+    background:#fff;
+    color:var(--season);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    font-size:17px;
+}
+
+.season-title{color:var(--navy);font-size:12px;font-weight:800;margin-bottom:4px}
+.season-message{color:#667784;font-size:11px;line-height:1.55}
+
+@keyframes seasonAppear{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* FORM SWITCHER */
+.form-switcher{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:var(--season-soft);
+    border:1px solid rgba(var(--season-rgb),.12);
+    border-radius:11px;
+    padding:5px;
+    margin-bottom:25px;
+}
+
+.switch-button{
+    border:none;
+    background:transparent;
+    border-radius:8px;
+    padding:12px;
+    color:var(--muted);
+    font-family:inherit;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.switch-button.active{
+    background:#fff;
+    color:var(--season-dark);
+    box-shadow:0 2px 9px rgba(0,0,0,.08);
+}
+
+.switch-button:hover:not(.active){color:var(--season-dark)}
+
+/* FORMS */
+form{width:100%}
+form[hidden]{display:none!important}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 15px;
+}
+
+.form-group{margin-bottom:17px;min-width:0}
+.form-group.full{grid-column:1/-1}
+
+label{
+    display:block;
+    color:#344454;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+input,select{
+    width:100%;
+    height:47px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:#fff;
+    color:var(--text);
+    padding:0 13px;
+    font-family:inherit;
+    font-size:13px;
+    outline:none;
+    transition:border-color .2s,box-shadow .2s;
+}
+
+input::placeholder{color:#aab4bd}
+
+input:focus,select:focus{
+    border-color:var(--season);
+    box-shadow:0 0 0 3px rgba(var(--season-rgb),.12);
+}
+
+.hint{
+    display:block;
+    margin-top:6px;
+    font-size:10px;
+    color:var(--muted);
+    line-height:1.5;
+}
+
+.password-wrapper{position:relative}
+.password-wrapper input{padding-right:65px}
+
+.password-toggle{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    color:var(--season-dark);
+    font-family:inherit;
+    font-size:11px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.terms{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    margin:2px 0 19px;
+}
+
+.terms input{
+    width:15px;height:15px;
+    flex-shrink:0;
+    margin-top:2px;
+    accent-color:var(--season);
+}
+
+.terms label{
+    font-size:11px;
+    line-height:1.6;
+    color:var(--muted);
+    font-weight:500;
+    margin:0;
+}
+
+/* BUTTONS */
+.submit-button{
+    width:100%;
+    min-height:49px;
+    border:none;
+    border-radius:9px;
+    background:linear-gradient(100deg,var(--season),var(--season-dark));
+    color:#fff;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.2s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    box-shadow:0 5px 14px rgba(var(--season-rgb),.18);
+}
+
+.submit-button:hover:not(:disabled){
+    filter:brightness(.94);
+    transform:translateY(-1px);
+}
+
+.submit-button:disabled{
+    opacity:.65;
+    cursor:not-allowed;
+    transform:none;
+    box-shadow:none;
+}
+
+.signin-options{display:flex;justify-content:flex-end;margin:0 0 19px}
+
+.forgot-link{
+    color:var(--season-dark);
+    font-weight:700;
+    text-decoration:none;
+    font-size:11px;
+}
+
+.forgot-link:hover{text-decoration:underline}
+
+/* MESSAGES */
+.message{
+    display:none;
+    padding:12px 13px;
+    margin-top:15px;
+    border-radius:9px;
+    font-size:12px;
+    line-height:1.6;
+}
+
+.message.show{display:block}
+.message.success{background:#eaf8f1;color:#08784f;border:1px solid #c8eedc}
+.message.error{background:#fff0f0;color:#b42318;border:1px solid #f5d0d0}
+.message.info{background:#eef5ff;color:#245a9a;border:1px solid #d5e5fa}
+
+.security-note{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:22px;
+}
+
+.security-note i{color:var(--season)}
+
+/* CHRISTMAS THEME */
+body.christmas-theme{
+    --season:#a51e2b;
+    --season-dark:#79131e;
+    --season-soft:#fff1ed;
+    --season-rgb:165,30,43;
+    --page-bg:#fff8f4;
+    --nav-bg:#fffdfb;
+    --panel-bg:#fff;
+    background:radial-gradient(circle at 8% 8%,#ffe8dc 0,transparent 30%),radial-gradient(circle at 95% 90%,#e8f5e9 0,transparent 30%),#fff8f4;
+}
+
+body.christmas-theme .navbar{border-bottom-color:#f0ddd7}
+body.christmas-theme .brand-icon{background:linear-gradient(145deg,#b41f2c,#7b1723)}
+body.christmas-theme .brand-name span{color:#b52230}
+body.christmas-theme .auth-container{border:1px solid #f0ded8;box-shadow:0 25px 75px rgba(94,27,27,.13)}
+
+body.christmas-theme .brand-panel{
     background:
-        radial-gradient(circle at 90% 10%, rgba(var(--season-rgb), .28), transparent 34%),
-        linear-gradient(145deg, var(--brand-start), var(--brand-end));
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 100%;
-    transition: background var(--transition);
-}
-
-.brand-panel::before,
-.brand-panel::after {
-    content: "";
-    position: absolute;
-    border: 1px solid rgba(255,255,255,.13);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: -1;
-}
-
-.brand-panel::before {
-    width: 420px;
-    height: 420px;
-    top: -180px;
-    right: -180px;
-    box-shadow:
-        0 0 0 25px rgba(255,255,255,.025),
-        0 0 0 55px rgba(255,255,255,.02);
-}
-
-.brand-panel::after {
-    width: 300px;
-    height: 300px;
-    bottom: -150px;
-    left: -130px;
-    box-shadow:
-        0 0 0 22px rgba(255,255,255,.025),
-        0 0 0 48px rgba(255,255,255,.02);
-}
-
-.panel-content,
-.panel-footer {
-    position: relative;
-    z-index: 2;
-}
-
-.panel-logo {
-    width: 58px;
-    height: 58px;
-    background: rgba(255,255,255,.13);
-    border: 1px solid rgba(255,255,255,.24);
-    border-radius: 17px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-    margin-bottom: 38px;
-    box-shadow: 0 8px 25px rgba(0,0,0,.12);
-}
-
-.panel-eyebrow {
-    color: var(--brand-eyebrow);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 17px;
-}
-
-.brand-panel h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 35px;
-    line-height: 1.25;
-    letter-spacing: -1.3px;
-    margin-bottom: 20px;
-}
-
-.brand-panel h2 span {
-    color: var(--brand-accent);
-}
-
-.panel-description {
-    color: rgba(255,255,255,.82);
-    font-size: 14px;
-    line-height: 1.9;
-    max-width: 360px;
-}
-
-.benefits {
-    margin-top: 38px;
-    display: grid;
-    gap: 19px;
-}
-
-.benefit {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    font-size: 13px;
-    color: rgba(255,255,255,.94);
-}
-
-.benefit-icon {
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-    border-radius: 10px;
-    background: rgba(var(--season-rgb), .28);
-    color: var(--brand-accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255,255,255,.12);
-}
-
-.panel-footer {
-    color: rgba(255,255,255,.65);
-    font-size: 11px;
-    margin-top: 35px;
-}
-
-/* =====================================================
-   RIGHT AUTHENTICATION PANEL
-===================================================== */
-
-.auth-panel {
-    padding: 48px 55px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-    background: var(--panel-bg);
-    transition: background var(--transition);
-}
-
-.auth-heading {
-    margin-bottom: 25px;
-}
-
-.eyebrow {
-    color: var(--season-dark);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-    margin-bottom: 11px;
-}
-
-.auth-heading h1 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 29px;
-    line-height: 1.3;
-    letter-spacing: -.8px;
-    color: var(--navy);
-    margin-bottom: 9px;
-}
-
-.subtitle {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-/* =====================================================
-   SEASONAL BANNER
-===================================================== */
-
-.season-banner {
-    display: none;
-    align-items: center;
-    gap: 13px;
-    padding: 14px 15px;
-    background: var(--season-soft);
-    border: 1px solid rgba(var(--season-rgb), .24);
-    border-left: 4px solid var(--season);
-    border-radius: 12px;
-    margin-bottom: 22px;
-    animation: seasonAppear .5s ease both;
-}
-
-.season-banner.show {
-    display: flex;
-}
-
-.season-icon {
-    width: 39px;
-    height: 39px;
-    border-radius: 11px;
-    background: white;
-    color: var(--season);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 17px;
-    box-shadow: 0 3px 10px rgba(0,0,0,.06);
-}
-
-.season-title {
-    color: var(--navy);
-    font-size: 12px;
-    font-weight: 800;
-    margin-bottom: 4px;
-}
-
-.season-message {
-    color: #667784;
-    font-size: 11px;
-    line-height: 1.55;
-}
-
-@keyframes seasonAppear {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* =====================================================
-   FORM SWITCHER
-===================================================== */
-
-.form-switcher {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--season-soft);
-    border: 1px solid rgba(var(--season-rgb), .12);
-    border-radius: 11px;
-    padding: 5px;
-    margin-bottom: 25px;
-}
-
-.switch-button {
-    border: none;
-    background: transparent;
-    border-radius: 8px;
-    padding: 12px;
-    color: var(--muted);
-    font-family: inherit;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.switch-button.active {
-    background: white;
-    color: var(--season-dark);
-    box-shadow: 0 2px 9px rgba(0,0,0,.08);
-}
-
-.switch-button:hover:not(.active) {
-    color: var(--season-dark);
-}
-
-/* =====================================================
-   FORMS
-===================================================== */
-
-form {
-    width: 100%;
-}
-
-form[hidden] {
-    display: none !important;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 15px;
-}
-
-.form-group {
-    margin-bottom: 17px;
-    min-width: 0;
-}
-
-.form-group.full {
-    grid-column: 1 / -1;
-}
-
-label {
-    display: block;
-    color: #344454;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-input,
-select {
-    width: 100%;
-    height: 47px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: #fff;
-    color: var(--text);
-    padding: 0 13px;
-    font-family: inherit;
-    font-size: 13px;
-    outline: none;
-    transition: border-color .2s, box-shadow .2s;
-}
-
-input::placeholder {
-    color: #aab4bd;
-}
-
-input:focus,
-select:focus {
-    border-color: var(--season);
-    box-shadow: 0 0 0 3px rgba(var(--season-rgb), .12);
-}
-
-.hint {
-    display: block;
-    margin-top: 6px;
-    font-size: 10px;
-    color: var(--muted);
-    line-height: 1.5;
-}
-
-.password-wrapper {
-    position: relative;
-}
-
-.password-wrapper input {
-    padding-right: 65px;
-}
-
-.password-toggle {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    color: var(--season-dark);
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-.password-toggle:hover {
-    color: var(--season);
-}
-
-.terms {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    margin: 2px 0 19px;
-}
-
-.terms input {
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
-    margin-top: 2px;
-    accent-color: var(--season);
-}
-
-.terms label {
-    font-size: 11px;
-    line-height: 1.6;
-    color: var(--muted);
-    font-weight: 500;
-    margin: 0;
-}
-
-/* =====================================================
-   BUTTONS
-===================================================== */
-
-.submit-button {
-    width: 100%;
-    min-height: 49px;
-    border: none;
-    border-radius: 9px;
-    background: linear-gradient(100deg, var(--season), var(--season-dark));
-    color: white;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: .2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    box-shadow: 0 5px 14px rgba(var(--season-rgb), .18);
-}
-
-.submit-button:hover {
-    filter: brightness(.94);
-    transform: translateY(-1px);
-    box-shadow: 0 8px 18px rgba(var(--season-rgb), .25);
-}
-
-.submit-button:disabled {
-    opacity: .65;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-}
-
-.signin-options {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    margin: 0 0 19px;
-}
-
-.forgot-link {
-    color: var(--season-dark);
-    font-weight: 700;
-    text-decoration: none;
-    font-size: 11px;
-}
-
-.forgot-link:hover {
-    text-decoration: underline;
-}
-
-/* =====================================================
-   STATUS MESSAGES
-===================================================== */
-
-.message {
-    display: none;
-    padding: 12px 13px;
-    margin-top: 15px;
-    border-radius: 9px;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.message.show {
-    display: block;
-}
-
-.message.success {
-    background: #eaf8f1;
-    color: #08784f;
-    border: 1px solid #c8eedc;
-}
-
-.message.error {
-    background: #fff0f0;
-    color: #b42318;
-    border: 1px solid #f5d0d0;
-}
-
-.message.info {
-    background: #eef5ff;
-    color: #245a9a;
-    border: 1px solid #d5e5fa;
-}
-
-/* =====================================================
-   SECURITY FOOTER
-===================================================== */
-
-.security-note {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 22px;
-}
-
-.security-note i {
-    color: var(--season);
-}
-
-/* =====================================================
-   CHRISTMAS DESIGN
-   Activated only when Christmas is the active theme.
-===================================================== */
-
-body.christmas-theme {
-    --season: #a51e2b;
-    --season-dark: #79131e;
-    --season-soft: #fff1ed;
-    --season-rgb: 165,30,43;
-
-    --page-bg: #fff8f4;
-    --nav-bg: #fffdfb;
-    --panel-bg: #ffffff;
-
-    background:
-        radial-gradient(circle at 8% 8%, #ffe8dc 0, transparent 30%),
-        radial-gradient(circle at 95% 90%, #e8f5e9 0, transparent 30%),
-        #fff8f4;
-}
-
-body.christmas-theme .navbar {
-    border-bottom-color: #f0ddd7;
-}
-
-body.christmas-theme .brand-icon {
-    background: linear-gradient(145deg, #b41f2c, #7b1723);
-    box-shadow: 0 5px 14px rgba(165,30,43,.2);
-}
-
-body.christmas-theme .brand-name span {
-    color: #b52230;
-}
-
-body.christmas-theme .auth-container {
-    border: 1px solid #f0ded8;
-    box-shadow: 0 25px 75px rgba(94,27,27,.13);
-}
-
-/* Christmas promotional panel */
-body.christmas-theme .brand-panel {
-    background:
-        radial-gradient(circle at 15% 90%, rgba(26,115,66,.65), transparent 38%),
-        radial-gradient(circle at 85% 12%, rgba(255,211,119,.16), transparent 35%),
-        linear-gradient(145deg, #7e1421 0%, #a51e2b 48%, #651323 100%);
-    padding: 48px 43px 30px;
-}
-
-body.christmas-theme .brand-panel::before {
-    width: 350px;
-    height: 350px;
-    top: -130px;
-    right: -120px;
-    border-color: rgba(255,219,147,.2);
-    box-shadow:
-        0 0 0 24px rgba(255,255,255,.025),
-        0 0 0 50px rgba(255,255,255,.018);
-}
-
-body.christmas-theme .brand-panel::after {
-    border-color: rgba(255,255,255,.1);
-}
-
-/* Christmas logo */
-body.christmas-theme .panel-logo {
-    background: linear-gradient(145deg, #f5d47c, #d5a83e);
-    color: #771725;
-    border: 2px solid rgba(255,255,255,.55);
-    border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(0,0,0,.2);
-}
-
-body.christmas-theme .panel-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    width: fit-content;
-    padding: 9px 13px;
-    border-radius: 30px;
-    background: rgba(255,255,255,.12);
-    border: 1px solid rgba(255,255,255,.2);
-    color: #ffdf9a;
-    font-size: 10px;
-    letter-spacing: 1.7px;
-}
-
-body.christmas-theme .brand-panel h2 {
-    font-size: 37px;
-    line-height: 1.2;
-    letter-spacing: -1.5px;
-    margin-top: 18px;
-    margin-bottom: 17px;
-}
-
-body.christmas-theme .brand-panel h2 span {
-    color: #ffdb83;
-}
-
-body.christmas-theme .panel-description {
-    color: rgba(255,255,255,.88);
-    font-size: 13px;
-    line-height: 1.85;
-}
-
-body.christmas-theme .benefits {
-    margin-top: 30px;
-    gap: 15px;
-}
-
-body.christmas-theme .benefit-icon {
-    background: rgba(255,216,126,.15);
-    color: #ffdf91;
-    border-color: rgba(255,223,145,.25);
-}
-
-body.christmas-theme .panel-footer {
-    color: rgba(255,255,255,.72);
-    border-top: 1px solid rgba(255,255,255,.17);
-    padding-top: 17px;
-    font-size: 10px;
-}
-
-/* Christmas right panel */
-body.christmas-theme .auth-panel {
-    background: #fffefd;
-    padding: 48px 55px;
-}
-
-body.christmas-theme .auth-heading .eyebrow {
-    color: #a51e2b;
-}
-
-body.christmas-theme .auth-heading h1 {
-    color: #4a2528;
-}
-
-body.christmas-theme .season-banner {
-    background: linear-gradient(110deg, #fff4e8, #fff8ed);
-    border: 1px solid #f2d7a6;
-    border-left: 4px solid #c18a2c;
-}
-
-body.christmas-theme .season-icon {
-    color: #a51e2b;
-    background: #fff;
-}
-
-body.christmas-theme .season-title {
-    color: #7b1723;
-}
-
-body.christmas-theme .season-message {
-    color: #775d56;
-}
-
-body.christmas-theme .form-switcher {
-    background: #fff3ed;
-    border-color: #f0d9d0;
-}
-
-body.christmas-theme .switch-button.active {
-    color: #9c1d2a;
-    background: #fff;
-    box-shadow: 0 3px 10px rgba(111,28,34,.09);
-}
-
-body.christmas-theme .switch-button:hover:not(.active) {
-    color: #9c1d2a;
-}
-
-body.christmas-theme input:focus {
-    border-color: #b72b35;
-    box-shadow: 0 0 0 3px rgba(183,43,53,.1);
-}
-
-body.christmas-theme .password-toggle,
-body.christmas-theme .forgot-link {
-    color: #a51e2b;
-}
-
-body.christmas-theme .terms input {
-    accent-color: #a51e2b;
-}
-
-body.christmas-theme .submit-button {
-    background: linear-gradient(105deg, #b62230, #841521);
-    box-shadow: 0 7px 17px rgba(150,24,37,.2);
-}
-
-body.christmas-theme .submit-button:hover {
-    box-shadow: 0 9px 22px rgba(150,24,37,.28);
-}
-
-body.christmas-theme .security-note i {
-    color: #19834d;
-}
-
-/* Christmas ornaments */
-.christmas-decorations {
-    display: none;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-}
-
-body.christmas-theme .christmas-decorations {
-    display: block;
-}
-
-.ornament {
-    position: absolute;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    box-shadow:
-        inset -7px -7px 12px rgba(0,0,0,.2),
-        inset 5px 5px 10px rgba(255,255,255,.3),
-        0 8px 15px rgba(0,0,0,.18);
-}
-
-.ornament::before {
-    content: "";
-    position: absolute;
-    width: 11px;
-    height: 8px;
-    background: #d7b66b;
-    border-radius: 3px 3px 0 0;
-    top: -7px;
-    left: 15px;
-}
-
-.ornament::after {
-    content: "";
-    position: absolute;
-    width: 1px;
-    height: 48px;
-    background: rgba(255,232,185,.65);
-    bottom: 100%;
-    left: 21px;
-}
-
-.ornament.red {
-    background: radial-gradient(circle at 30% 25%, #ff9a92, #c41d31 55%, #780f22);
-}
-
-.ornament.green {
-    background: radial-gradient(circle at 30% 25%, #a8edb9, #18834d 55%, #07532f);
-}
-
-.ornament.gold {
-    background: radial-gradient(circle at 30% 25%, #fff0ae, #e5b747 55%, #a87519);
-}
-
-.ornament-one {
-    top: 0;
-    right: 65px;
-    transform: scale(.8);
-}
-
-.ornament-two {
-    top: 110px;
-    right: -4px;
-    transform: scale(.58);
-}
-
-.ornament-three {
-    bottom: 95px;
-    right: 28px;
-    transform: scale(.7);
-}
-
-/* Decorative star */
-.christmas-star {
-    position: absolute;
-    right: 85px;
-    top: 190px;
-    color: #ffdc80;
-    font-size: 39px;
-    filter: drop-shadow(0 0 12px rgba(255,215,120,.45));
-    animation: starGlow 3s ease-in-out infinite;
-}
-
-@keyframes starGlow {
-    0%, 100% { transform: scale(1) rotate(0deg); opacity: .8; }
-    50% { transform: scale(1.13) rotate(12deg); opacity: 1; }
-}
-
-/* Santa hat */
-.santa-hat {
-    display: none;
-    position: absolute;
-    top: -24px;
-    right: -22px;
-    width: 72px;
-    height: 56px;
-    transform: rotate(18deg);
-    z-index: 4;
-    pointer-events: none;
-}
-
-body.christmas-theme .santa-hat {
-    display: block;
-}
-
-.santa-hat .hat-body {
-    position: absolute;
-    width: 54px;
-    height: 43px;
-    left: 8px;
-    top: 0;
-    background: linear-gradient(145deg, #e52b3c, #a80f24);
-    border-radius: 80% 15% 0 0;
-    transform: skew(-12deg);
-    clip-path: polygon(0 100%, 100% 100%, 77% 0);
-}
-
-.santa-hat .hat-trim {
-    position: absolute;
-    bottom: 3px;
-    left: 3px;
-    width: 66px;
-    height: 13px;
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,.15);
-}
-
-.santa-hat .hat-ball {
-    position: absolute;
-    top: -5px;
-    right: 2px;
-    width: 17px;
-    height: 17px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 2px 5px rgba(0,0,0,.15);
-}
-
-/* Snowflakes */
-.snowflake {
-    position: absolute;
-    top: -30px;
-    color: rgba(255,255,255,.8);
-    font-size: 16px;
-    opacity: .8;
-    animation: snowFall linear infinite;
-    text-shadow: 0 0 5px rgba(255,255,255,.35);
-}
-
-@keyframes snowFall {
-    0% {
-        transform: translateY(-20px) translateX(0) rotate(0deg);
-        opacity: 0;
-    }
-    10% {
-        opacity: .85;
-    }
-    90% {
-        opacity: .75;
-    }
-    100% {
-        transform: translateY(750px) translateX(35px) rotate(300deg);
-        opacity: 0;
-    }
-}
-
-/* Floating Christmas glow */
-.christmas-glow {
-    position: absolute;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background: rgba(255,213,112,.1);
-    filter: blur(35px);
-    pointer-events: none;
-}
-
-/* =====================================================
-   RESPONSIVE DESIGN
-===================================================== */
-
-@media (min-width: 851px) {
-    .auth-container {
-        min-height: 650px;
-    }
-
-    .brand-panel,
-    .auth-panel {
-        height: 100%;
-    }
-}
-
-@media (max-width: 850px) {
-    .page {
-        align-items: flex-start;
-        padding: 35px 18px;
-    }
-
-    .auth-container {
-        max-width: 560px;
-        grid-template-columns: 1fr;
-        min-height: auto;
-    }
-
-    .brand-panel {
-        padding: 35px 35px 28px;
-        min-height: auto;
-    }
-
-    .panel-logo {
-        margin-bottom: 23px;
-    }
-
-    .brand-panel h2 {
-        font-size: 29px;
-    }
-
-    .benefits {
-        margin-top: 25px;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-    }
-
-    .panel-footer {
-        margin-top: 30px;
-    }
-
-    .auth-panel {
-        padding: 40px 38px;
-    }
-
-    body.christmas-theme .brand-panel {
-        padding: 35px 35px 28px;
-    }
-
-    body.christmas-theme .brand-panel h2 {
-        font-size: 32px;
-    }
-
-    body.christmas-theme .auth-panel {
-        padding: 40px 38px;
-    }
-
-    .ornament-three {
-        bottom: 35px;
-    }
-}
-
-@media (max-width: 520px) {
-    .navbar {
-        min-height: 66px;
-        padding: 10px 18px;
-    }
-
-    .brand-name {
-        font-size: 13px;
-    }
-
-    .brand-icon {
-        width: 38px;
-        height: 38px;
-    }
-
-    .page {
-        min-height: calc(100vh - 66px);
-        padding: 17px 11px 25px;
-        align-items: flex-start;
-    }
-
-    .auth-container {
-        border-radius: 16px;
-    }
-
-    .brand-panel {
-        padding: 27px 23px 23px;
-    }
-
-    .panel-logo {
-        width: 49px;
-        height: 49px;
-        font-size: 21px;
-        margin-bottom: 20px;
-    }
-
-    .panel-eyebrow {
-        font-size: 10px;
-        margin-bottom: 12px;
-    }
-
-    .brand-panel h2 {
-        font-size: 25px;
-        margin-bottom: 13px;
-    }
-
-    .panel-description {
-        font-size: 12px;
-        line-height: 1.8;
-    }
-
-    .benefits {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        margin-top: 22px;
-    }
-
-    .benefit {
-        font-size: 12px;
-    }
-
-    .panel-footer {
-        margin-top: 25px;
-    }
-
-    .auth-panel {
-        padding: 30px 22px;
-    }
-
-    .auth-heading {
-        margin-bottom: 20px;
-    }
-
-    .auth-heading h1 {
-        font-size: 25px;
-    }
-
-    .season-banner {
-        padding: 12px;
-        margin-bottom: 18px;
-    }
-
-    .form-switcher {
-        margin-bottom: 22px;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .form-group.full {
-        grid-column: auto;
-    }
-
-    .signin-options {
-        gap: 10px;
-    }
-
-    .security-note {
-        margin-top: 19px;
-    }
-
-    body.christmas-theme .brand-panel {
-        padding: 27px 23px 23px;
-    }
-
-    body.christmas-theme .brand-panel h2 {
-        font-size: 27px;
-    }
-
-    body.christmas-theme .panel-description {
-        font-size: 12px;
-    }
-
-    body.christmas-theme .auth-panel {
-        padding: 30px 22px;
-    }
-
-    .ornament-one {
-        right: 35px;
-        transform: scale(.58);
-    }
-
-    .ornament-two {
-        right: -15px;
-        top: 100px;
-        transform: scale(.45);
-    }
-
-    .ornament-three {
-        right: -5px;
-        bottom: 20px;
-        transform: scale(.48);
-    }
-
-    .christmas-star {
-        right: 30px;
-        top: 155px;
-        font-size: 27px;
-    }
-
-    .santa-hat {
-        transform: scale(.75) rotate(18deg);
-        transform-origin: top right;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
+        radial-gradient(circle at 15% 90%,rgba(26,115,66,.65),transparent 38%),
+        radial-gradient(circle at 85% 12%,rgba(255,211,119,.16),transparent 35%),
+        linear-gradient(145deg,#7e1421 0%,#a51e2b 48%,#651323 100%);
+    padding:48px 43px 30px;
+}
+
+body.christmas-theme .panel-logo{
+    background:linear-gradient(145deg,#f5d47c,#d5a83e);
+    color:#771725;
+    border:2px solid rgba(255,255,255,.55);
+}
+
+body.christmas-theme .panel-eyebrow{
+    display:inline-flex;
+    width:fit-content;
+    padding:9px 13px;
+    border-radius:30px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);
+    color:#ffdf9a;
+    font-size:10px;
+}
+
+body.christmas-theme .brand-panel h2{font-size:37px;line-height:1.2;margin-top:18px}
+body.christmas-theme .brand-panel h2 span{color:#ffdb83}
+body.christmas-theme .panel-description{color:rgba(255,255,255,.88);font-size:13px}
+body.christmas-theme .benefits{margin-top:30px;gap:15px}
+body.christmas-theme .benefit-icon{background:rgba(255,216,126,.15);color:#ffdf91}
+body.christmas-theme .panel-footer{border-top:1px solid rgba(255,255,255,.17);padding-top:17px}
+
+body.christmas-theme .auth-panel{background:#fffefd}
+body.christmas-theme .auth-heading .eyebrow{color:#a51e2b}
+body.christmas-theme .auth-heading h1{color:#4a2528}
+body.christmas-theme .season-banner{background:linear-gradient(110deg,#fff4e8,#fff8ed);border-color:#f2d7a6;border-left-color:#c18a2c}
+body.christmas-theme .season-title{color:#7b1723}
+body.christmas-theme .season-message{color:#775d56}
+body.christmas-theme .form-switcher{background:#fff3ed;border-color:#f0d9d0}
+body.christmas-theme .switch-button.active{color:#9c1d2a}
+body.christmas-theme input:focus{border-color:#b72b35;box-shadow:0 0 0 3px rgba(183,43,53,.1)}
+body.christmas-theme .password-toggle,body.christmas-theme .forgot-link{color:#a51e2b}
+body.christmas-theme .terms input{accent-color:#a51e2b}
+body.christmas-theme .submit-button{background:linear-gradient(105deg,#b62230,#841521)}
+body.christmas-theme .security-note i{color:#19834d}
+
+/* CHRISTMAS DECORATIONS */
+.christmas-decorations{
+    display:none;
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    overflow:hidden;
+}
+
+body.christmas-theme .christmas-decorations{display:block}
+
+.ornament{
+    position:absolute;
+    width:42px;height:42px;
+    border-radius:50%;
+    box-shadow:inset -7px -7px 12px rgba(0,0,0,.2),inset 5px 5px 10px rgba(255,255,255,.3),0 8px 15px rgba(0,0,0,.18);
+}
+
+.ornament::before{
+    content:"";
+    position:absolute;
+    width:11px;height:8px;
+    background:#d7b66b;
+    border-radius:3px 3px 0 0;
+    top:-7px;left:15px;
+}
+
+.ornament.red{background:radial-gradient(circle at 30% 25%,#ff9a92,#c41d31 55%,#780f22)}
+.ornament.green{background:radial-gradient(circle at 30% 25%,#a8edb9,#18834d 55%,#07532f)}
+.ornament.gold{background:radial-gradient(circle at 30% 25%,#fff0ae,#e5b747 55%,#a87519)}
+.ornament-one{top:0;right:65px;transform:scale(.8)}
+.ornament-two{top:110px;right:-4px;transform:scale(.58)}
+.ornament-three{bottom:95px;right:28px;transform:scale(.7)}
+
+.christmas-star{
+    position:absolute;
+    right:85px;top:190px;
+    color:#ffdc80;
+    font-size:39px;
+    filter:drop-shadow(0 0 12px rgba(255,215,120,.45));
+    animation:starGlow 3s ease-in-out infinite;
+}
+
+@keyframes starGlow{
+    0%,100%{transform:scale(1) rotate(0);opacity:.8}
+    50%{transform:scale(1.13) rotate(12deg);opacity:1}
+}
+
+.santa-hat{
+    display:none;
+    position:absolute;
+    top:-24px;right:-22px;
+    width:72px;height:56px;
+    transform:rotate(18deg);
+    z-index:4;
+    pointer-events:none;
+}
+
+body.christmas-theme .santa-hat{display:block}
+.santa-hat .hat-body{
+    position:absolute;
+    width:54px;height:43px;
+    left:8px;top:0;
+    background:linear-gradient(145deg,#e52b3c,#a80f24);
+    border-radius:80% 15% 0 0;
+    transform:skew(-12deg);
+    clip-path:polygon(0 100%,100% 100%,77% 0);
+}
+.santa-hat .hat-trim{
+    position:absolute;
+    bottom:3px;left:3px;
+    width:66px;height:13px;
+    background:#fff;border-radius:10px;
+}
+.santa-hat .hat-ball{
+    position:absolute;
+    top:-5px;right:2px;
+    width:17px;height:17px;
+    background:#fff;border-radius:50%;
+}
+
+.snowflake{
+    position:absolute;
+    top:-30px;
+    color:rgba(255,255,255,.8);
+    font-size:16px;
+    opacity:.8;
+    animation:snowFall linear infinite;
+}
+
+@keyframes snowFall{
+    0%{transform:translateY(-20px) translateX(0) rotate(0);opacity:0}
+    10%{opacity:.85}
+    90%{opacity:.75}
+    100%{transform:translateY(750px) translateX(35px) rotate(300deg);opacity:0}
+}
+
+.christmas-glow{
+    position:absolute;
+    width:150px;height:150px;
+    border-radius:50%;
+    background:rgba(255,213,112,.1);
+    filter:blur(35px);
+    pointer-events:none;
+}
+
+/* RESPONSIVE */
+@media(min-width:851px){
+    .auth-container{min-height:650px}
+    .brand-panel,.auth-panel{height:100%}
+}
+
+@media(max-width:850px){
+    .page{align-items:flex-start;padding:35px 18px}
+    .auth-container{max-width:560px;grid-template-columns:1fr;min-height:auto}
+    .brand-panel{padding:35px 35px 28px;min-height:auto}
+    .panel-logo{margin-bottom:23px}
+    .brand-panel h2{font-size:29px}
+    .benefits{margin-top:25px;grid-template-columns:1fr 1fr;gap:15px}
+    .panel-footer{margin-top:30px}
+    .auth-panel{padding:40px 38px}
+    body.christmas-theme .brand-panel{padding:35px 35px 28px}
+    body.christmas-theme .brand-panel h2{font-size:32px}
+    body.christmas-theme .auth-panel{padding:40px 38px}
+    .ornament-three{bottom:35px}
+}
+
+@media(max-width:520px){
+    .navbar{min-height:66px;padding:10px 18px}
+    .brand-name{font-size:13px}
+    .brand-icon{width:38px;height:38px}
+    .page{min-height:calc(100vh - 66px);padding:17px 11px 25px;align-items:flex-start}
+    .auth-container{border-radius:16px}
+    .brand-panel{padding:27px 23px 23px}
+    .panel-logo{width:49px;height:49px;font-size:21px;margin-bottom:20px}
+    .panel-eyebrow{font-size:10px;margin-bottom:12px}
+    .brand-panel h2{font-size:25px;margin-bottom:13px}
+    .panel-description{font-size:12px;line-height:1.8}
+    .benefits{grid-template-columns:1fr;gap:12px;margin-top:22px}
+    .benefit{font-size:12px}
+    .panel-footer{margin-top:25px}
+    .auth-panel{padding:30px 22px}
+    .auth-heading{margin-bottom:20px}
+    .auth-heading h1{font-size:25px}
+    .season-banner{padding:12px;margin-bottom:18px}
+    .form-switcher{margin-bottom:22px}
+    .form-grid{grid-template-columns:1fr;gap:0}
+    .form-group.full{grid-column:auto}
+    .security-note{margin-top:19px}
+    body.christmas-theme .brand-panel{padding:27px 23px 23px}
+    body.christmas-theme .brand-panel h2{font-size:27px}
+    body.christmas-theme .panel-description{font-size:12px}
+    body.christmas-theme .auth-panel{padding:30px 22px}
+    .ornament-one{right:35px;transform:scale(.58)}
+    .ornament-two{right:-15px;top:100px;transform:scale(.45)}
+    .ornament-three{right:-5px;bottom:20px;transform:scale(.48)}
+    .christmas-star{right:30px;top:155px;font-size:27px}
+    .santa-hat{transform:scale(.75) rotate(18deg);transform-origin:top right}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+        scroll-behavior:auto!important;
     }
 }
 </style>
@@ -1257,323 +722,215 @@ body.christmas-theme .santa-hat {
 
 <header class="navbar">
     <a href="index.html" class="brand">
-        <div class="brand-icon">
-            <i class="fa-solid fa-wifi"></i>
-        </div>
-        <div class="brand-name">
-            ASANTE MAMPONG <span>WiFi</span>
-        </div>
+        <div class="brand-icon"><i class="fa-solid fa-wifi"></i></div>
+        <div class="brand-name">ASANTE MAMPONG <span>WiFi</span></div>
     </a>
 </header>
 
 <main class="page">
-    <section class="auth-container">
+<section class="auth-container">
 
-        <!-- LEFT BRAND / CELEBRATION PANEL -->
-        <aside class="brand-panel">
+    <aside class="brand-panel">
 
-            <!-- Christmas decorations: visible only during Christmas -->
-            <div class="christmas-decorations" id="christmasDecorations" aria-hidden="true">
-                <div class="ornament red ornament-one"></div>
-                <div class="ornament green ornament-two"></div>
-                <div class="ornament gold ornament-three"></div>
-                <div class="christmas-star">✦</div>
-                <div class="christmas-glow" style="top:35%;left:15%;"></div>
-                <div id="snowContainer"></div>
-            </div>
+        <div class="christmas-decorations" id="christmasDecorations" aria-hidden="true">
+            <div class="ornament red ornament-one"></div>
+            <div class="ornament green ornament-two"></div>
+            <div class="ornament gold ornament-three"></div>
+            <div class="christmas-star">✦</div>
+            <div class="christmas-glow" style="top:35%;left:15%"></div>
+            <div id="snowContainer"></div>
+        </div>
 
-            <div class="panel-content">
-
-                <div class="panel-logo">
-                    <i class="fa-solid fa-wifi"></i>
-
-                    <div class="santa-hat" aria-hidden="true">
-                        <div class="hat-body"></div>
-                        <div class="hat-trim"></div>
-                        <div class="hat-ball"></div>
-                    </div>
-                </div>
-
-                <p class="panel-eyebrow" id="panelEyebrow">
-                    ASANTE MAMPONG WIFI
-                </p>
-
-                <h2 id="panelHeading">
-                    Stay Connected.<br>
-                    <span>Stay Ahead.</span>
-                </h2>
-
-                <p class="panel-description" id="panelDescription">
-                    Enjoy reliable internet access with Asante Mampong WiFi.
-                    Create your account, choose a data package and stay
-                    connected whenever you need it.
-                </p>
-
-                <div class="benefits">
-                    <div class="benefit">
-                        <div class="benefit-icon">
-                            <i class="fa-solid fa-bolt"></i>
-                        </div>
-                        <span>Fast and convenient internet access</span>
-                    </div>
-
-                    <div class="benefit">
-                        <div class="benefit-icon">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <span>Secure customer account access</span>
-                    </div>
-
-                    <div class="benefit">
-                        <div class="benefit-icon">
-                            <i class="fa-solid fa-clock"></i>
-                        </div>
-                        <span>Flexible internet subscription packages</span>
-                    </div>
+        <div class="panel-content">
+            <div class="panel-logo">
+                <i class="fa-solid fa-wifi"></i>
+                <div class="santa-hat" aria-hidden="true">
+                    <div class="hat-body"></div>
+                    <div class="hat-trim"></div>
+                    <div class="hat-ball"></div>
                 </div>
             </div>
 
-            <div class="panel-footer">
-                © <span id="year"></span> Asante Mampong WiFi. All rights reserved.
-            </div>
-        </aside>
+            <p class="panel-eyebrow" id="panelEyebrow">ASANTE MAMPONG WIFI</p>
 
-        <!-- RIGHT AUTHENTICATION PANEL -->
-        <section class="auth-panel">
+            <h2 id="panelHeading">Stay Connected.<br><span>Stay Ahead.</span></h2>
 
-            <div class="auth-heading">
-                <p class="eyebrow">WELCOME</p>
+            <p class="panel-description" id="panelDescription">
+                Enjoy reliable internet access with Asante Mampong WiFi.
+                Create your account, choose a data package and stay
+                connected whenever you need it.
+            </p>
 
-                <h1 id="formTitle">Welcome back</h1>
-
-                <p class="subtitle" id="formSubtitle">
-                    Sign in with your registered phone number and password.
-                </p>
-            </div>
-
-            <!-- SEASONAL MESSAGE -->
-            <div class="season-banner" id="seasonBanner">
-                <div class="season-icon" id="seasonIcon">
-                    <i class="fa-solid fa-star"></i>
+            <div class="benefits">
+                <div class="benefit">
+                    <div class="benefit-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <span>Fast and convenient internet access</span>
                 </div>
-
-                <div>
-                    <p class="season-title" id="seasonTitle"></p>
-                    <p class="season-message" id="seasonMessage"></p>
+                <div class="benefit">
+                    <div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <span>Secure customer account access</span>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon"><i class="fa-solid fa-clock"></i></div>
+                    <span>Flexible internet subscription packages</span>
                 </div>
             </div>
+        </div>
 
-            <!-- FORM SWITCHER -->
-            <div class="form-switcher">
-                <button
-                    type="button"
-                    id="showSignin"
-                    class="switch-button active"
-                    aria-pressed="true">
-                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
-                </button>
+        <div class="panel-footer">
+            © <span id="year"></span> Asante Mampong WiFi. All rights reserved.
+        </div>
+    </aside>
 
-                <button
-                    type="button"
-                    id="showSignup"
-                    class="switch-button"
-                    aria-pressed="false">
-                    <i class="fa-solid fa-user-plus"></i> Sign Up
-                </button>
+    <section class="auth-panel">
+
+        <div class="auth-heading">
+            <p class="eyebrow">WELCOME</p>
+            <h1 id="formTitle">Welcome back</h1>
+            <p class="subtitle" id="formSubtitle">
+                Sign in with your registered phone number and password.
+            </p>
+        </div>
+
+        <div class="season-banner" id="seasonBanner">
+            <div class="season-icon" id="seasonIcon"><i class="fa-solid fa-star"></i></div>
+            <div>
+                <p class="season-title" id="seasonTitle"></p>
+                <p class="season-message" id="seasonMessage"></p>
+            </div>
+        </div>
+
+        <div class="form-switcher">
+            <button type="button" id="showSignin" class="switch-button active" aria-pressed="true">
+                <i class="fa-solid fa-right-to-bracket"></i> Sign In
+            </button>
+            <button type="button" id="showSignup" class="switch-button" aria-pressed="false">
+                <i class="fa-solid fa-user-plus"></i> Sign Up
+            </button>
+        </div>
+
+        <!-- SIGN IN -->
+        <form id="signinForm">
+            <div class="form-group">
+                <label for="signinPhone">Phone number</label>
+                <input type="tel" id="signinPhone" name="signinPhone"
+                    placeholder="0241234567" autocomplete="tel" inputmode="tel" required>
+                <small class="hint">Enter the phone number you registered with.</small>
             </div>
 
-            <!-- SIGN IN FORM -->
-            <form id="signinForm">
-                <div class="form-group">
-                    <label for="signinPhone">Phone number</label>
+            <div class="form-group">
+                <label for="signinPassword">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="signinPassword" name="signinPassword"
+                        placeholder="Enter your password" autocomplete="current-password"
+                        maxlength="128" required>
+                    <button type="button" class="password-toggle"
+                        data-toggle="signinPassword" aria-label="Show password"
+                        aria-pressed="false">Show</button>
+                </div>
+            </div>
 
-                    <input
-                        type="tel"
-                        id="signinPhone"
-                        name="signinPhone"
-                        placeholder="0241234567"
-                        autocomplete="tel"
-                        inputmode="tel"
-                        required>
+            <div class="signin-options">
+                <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+            </div>
 
+            <button type="submit" class="submit-button" id="signinButton">
+                <span id="signinButtonText">Sign in</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <p id="signinMessage" class="message" role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- REGISTRATION -->
+        <form id="signupForm" hidden>
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label for="fullName">Full name</label>
+                    <input type="text" id="fullName" name="fullName"
+                        placeholder="Enter your full name" autocomplete="name"
+                        minlength="2" maxlength="100" required>
+                </div>
+
+                <div class="form-group full">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email"
+                        placeholder="Enter your email address" autocomplete="email"
+                        maxlength="254" required>
                     <small class="hint">
-                        Enter the phone number you registered with.
+                        Your email address will help you reset your password if you forget it.
+                        Please provide an email address that you can access.
                     </small>
                 </div>
 
-                <div class="form-group">
-                    <label for="signinPassword">Password</label>
+                <div class="form-group full">
+                    <label for="phone">Phone number</label>
+                    <input type="tel" id="phone" name="phone"
+                        placeholder="0241234567" autocomplete="tel"
+                        inputmode="tel" required>
+                    <small class="hint">Enter your Ghana phone number, e.g. 0241234567.</small>
+                </div>
 
+                <div class="form-group full">
+                    <label for="password">Create password</label>
                     <div class="password-wrapper">
-                        <input
-                            type="password"
-                            id="signinPassword"
-                            name="signinPassword"
-                            placeholder="Enter your password"
-                            autocomplete="current-password"
-                            maxlength="128"
-                            required>
-
-                        <button
-                            type="button"
-                            class="password-toggle"
-                            data-toggle="signinPassword"
-                            aria-label="Show password"
-                            aria-pressed="false">
-                            Show
-                        </button>
+                        <input type="password" id="password" name="password"
+                            placeholder="Create a password" autocomplete="new-password"
+                            minlength="8" maxlength="128" required>
+                        <button type="button" class="password-toggle"
+                            data-toggle="password" aria-label="Show password"
+                            aria-pressed="false">Show</button>
                     </div>
+                    <small class="hint">Your password must contain at least 8 characters.</small>
                 </div>
 
-                <div class="signin-options">
-                    <a href="forgot-password.html" class="forgot-link">
-                        Forgot password?
-                    </a>
-                </div>
-
-                <button type="submit" class="submit-button" id="signinButton">
-                    <span id="signinButtonText">Sign in</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                </button>
-
-                <p id="signinMessage" class="message" role="status" aria-live="polite"></p>
-            </form>
-
-            <!-- REGISTRATION FORM -->
-            <form id="signupForm" hidden>
-                <div class="form-grid">
-
-                    <div class="form-group full">
-                        <label for="fullName">Full name</label>
-                        <input
-                            type="text"
-                            id="fullName"
-                            name="fullName"
-                            placeholder="Enter your full name"
-                            autocomplete="name"
-                            minlength="2"
-                            maxlength="100"
-                            required>
-                    </div>
-
-                    <div class="form-group full">
-                        <label for="email">Email address</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter your email address"
-                            autocomplete="email"
-                            required>
-                        <small class="hint">
-                          “Your email address will be used to help you reset your password if you ever forget it. Please provide a valid email address that you can access.”
-                        </small>
-                    </div>
-
-                    <div class="form-group full">
-                        <label for="phone">Phone number</label>
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            placeholder="0241234567"
-                            autocomplete="tel"
-                            inputmode="tel"
-                            required>
-                        <small class="hint">
-                            Enter your Ghana phone number, e.g. 0241234567.
-                        </small>
-                    </div>
-
-                    <div class="form-group full">
-                        <label for="password">Create password</label>
-
-                        <div class="password-wrapper">
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Create a password"
-                                autocomplete="new-password"
-                                minlength="8"
-                                maxlength="128"
-                                required>
-
-                            <button
-                                type="button"
-                                class="password-toggle"
-                                data-toggle="password"
-                                aria-label="Show password"
-                                aria-pressed="false">
-                                Show
-                            </button>
-                        </div>
-
-                        <small class="hint">
-                            Your password must contain at least 8 characters.
-                        </small>
-                    </div>
-
-                    <div class="form-group full">
-                        <label for="confirmPassword">Confirm password</label>
-
-                        <div class="password-wrapper">
-                            <input
-                                type="password"
-                                id="confirmPassword"
-                                name="confirmPassword"
-                                placeholder="Confirm your password"
-                                autocomplete="new-password"
-                                minlength="8"
-                                maxlength="128"
-                                required>
-
-                            <button
-                                type="button"
-                                class="password-toggle"
-                                data-toggle="confirmPassword"
-                                aria-label="Show confirm password"
-                                aria-pressed="false">
-                                Show
-                            </button>
-                        </div>
+                <div class="form-group full">
+                    <label for="confirmPassword">Confirm password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                            placeholder="Confirm your password" autocomplete="new-password"
+                            minlength="8" maxlength="128" required>
+                        <button type="button" class="password-toggle"
+                            data-toggle="confirmPassword" aria-label="Show confirm password"
+                            aria-pressed="false">Show</button>
                     </div>
                 </div>
+            </div>
 
-                <div class="terms">
-                    <input type="checkbox" id="acceptTerms" required>
+            <div class="terms">
+                <input type="checkbox" id="acceptTerms" required>
+                <label for="acceptTerms">
+                    I agree to the account registration requirements and understand
+                    that my account information will be used to provide WiFi services.
+                </label>
+            </div>
 
-                    <label for="acceptTerms">
-                        I agree to the account registration requirements and
-                        understand that my account information will be used
-                        to provide WiFi services.
-                    </label>
-                </div>
+            <button type="submit" class="submit-button" id="submitButton">
+                <span id="buttonText">Create account</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
 
-                <button type="submit" class="submit-button" id="submitButton">
-                    <span id="buttonText">Create account</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                </button>
+            <p id="message" class="message" role="status" aria-live="polite"></p>
+        </form>
 
-                <p id="message" class="message" role="status" aria-live="polite"></p>
-            </form>
+        <p class="security-note">
+            <i class="fa-solid fa-lock"></i>
+            Your account details are handled securely.
+        </p>
 
-            <p class="security-note">
-                <i class="fa-solid fa-lock"></i>
-                Your account details are handled securely.
-            </p>
-
-        </section>
     </section>
+</section>
 </main>
 
 <script>
+"use strict";
+
 /* =====================================================
    1. CONFIGURATION
 ===================================================== */
 
-const SUPABASE_URL =
-    "https://rpbzpsxaozsqqfwjmlps.supabase.co";
+const SUPABASE_URL = "https://rpbzpsxaozsqqfwjmlps.supabase.co";
 
 const ACCOUNT_AUTH_ENDPOINT =
     SUPABASE_URL + "/functions/v1/account-auth";
@@ -1600,25 +957,48 @@ const loginMessage = document.getElementById("signinMessage");
 
 
 /* =====================================================
-   3. HOTSPOT REDIRECT PRESERVATION
+   3. SAFE HOTSPOT REDIRECT
 ===================================================== */
 
 function getDashboardUrl() {
 
-    const query = window.location.search;
+    const params = new URLSearchParams(window.location.search);
 
-    if (!query) {
+    if (params.get("hotspot") !== "1") {
         return "dashboard.html";
     }
 
-    const isHotspotLogin =
-        /(?:^\?|&)hotspot=1(?:&|$)/.test(query);
+    /*
+       Preserve only the router parameters needed by
+       the captive portal login process.
+    */
 
-    if (isHotspotLogin) {
-        return "dashboard.html" + query;
-    }
+    const allowedParams = [
+        "hotspot",
+        "login_url",
+        "original_url",
+        "chap_id",
+        "chap_challenge",
+        "mac",
+        "ip",
+        "error"
+    ];
 
-    return "dashboard.html";
+    const safeParams = new URLSearchParams();
+
+    allowedParams.forEach(key => {
+        const value = params.get(key);
+
+        if (value !== null && value !== "") {
+            safeParams.set(key, value);
+        }
+    });
+
+    const queryString = safeParams.toString();
+
+    return queryString
+        ? "dashboard.html?" + queryString
+        : "dashboard.html";
 }
 
 
@@ -1661,7 +1041,7 @@ function setButtonLoading(button, loading, loadingText, normalText) {
 
 function normaliseGhanaPhone(value) {
 
-    let phone = value.replace(/[\s()-]/g, "");
+    let phone = String(value || "").replace(/[\s()-]/g, "");
 
     if (/^0\d{9}$/.test(phone)) {
         phone = "+233" + phone.substring(1);
@@ -1673,34 +1053,83 @@ function normaliseGhanaPhone(value) {
 }
 
 
+function isValidEmail(email) {
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+
 /* =====================================================
-   5. CALL ACCOUNT AUTHENTICATION BACKEND
+   5. ACCOUNT AUTHENTICATION BACKEND
 ===================================================== */
+
+class AccountAuthError extends Error {
+
+    constructor(message, status = 0, backendResult = null) {
+
+        super(message);
+
+        this.name = "AccountAuthError";
+        this.status = status;
+        this.backendResult = backendResult;
+    }
+}
+
 
 async function callAccountAuth(payload) {
 
-    const response = await fetch(ACCOUNT_AUTH_ENDPOINT, {
-        method: "POST",
+    let response;
 
-        headers: {
-            "Content-Type": "application/json",
-            "apikey": SUPABASE_PUBLIC_KEY
-        },
+    try {
 
-        body: JSON.stringify(payload)
-    });
+        response = await fetch(ACCOUNT_AUTH_ENDPOINT, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "apikey": SUPABASE_PUBLIC_KEY
+            },
+
+            body: JSON.stringify(payload)
+
+        });
+
+    } catch (error) {
+
+        /*
+           A network failure is not proof that the
+           customer's session is invalid.
+        */
+
+        throw new AccountAuthError(
+            "Unable to connect to the authentication server. Please check your internet connection and try again.",
+            0
+        );
+    }
+
 
     let result;
 
     try {
+
         result = await response.json();
+
     } catch {
-        throw new Error("The authentication server returned an invalid response.");
+
+        throw new AccountAuthError(
+            "The authentication server returned an invalid response.",
+            response.status
+        );
     }
 
+
     if (!response.ok || !result.success) {
-        throw new Error(
-            result.message || "The request could not be completed."
+
+        throw new AccountAuthError(
+            result.message || "The request could not be completed.",
+            response.status,
+            result
         );
     }
 
@@ -1709,7 +1138,52 @@ async function callAccountAuth(payload) {
 
 
 /* =====================================================
-   6. SWITCH BETWEEN SIGN UP AND SIGN IN
+   6. SESSION ERROR CLASSIFICATION
+===================================================== */
+
+function isDefinitelyInvalidSession(error) {
+
+    if (!error) return false;
+
+    /*
+       HTTP 401 or 403 from the account-auth function
+       indicates that the supplied session is rejected.
+
+       Do not use this rule for other endpoints.
+    */
+
+    if (error.status === 401 || error.status === 403) {
+        return true;
+    }
+
+    /*
+       Some Edge Functions return HTTP 200 with
+       success:false for an invalid or expired token.
+
+       Check only explicit session-related messages.
+    */
+
+    const message = String(error.message || "").toLowerCase();
+
+    const invalidSessionMessages = [
+        "invalid token",
+        "expired token",
+        "invalid session",
+        "session expired",
+        "expired session",
+        "unauthorized",
+        "token has expired",
+        "token expired"
+    ];
+
+    return invalidSessionMessages.some(term =>
+        message.includes(term)
+    );
+}
+
+
+/* =====================================================
+   7. SWITCH BETWEEN SIGN UP AND SIGN IN
 ===================================================== */
 
 function switchForm(form) {
@@ -1755,7 +1229,7 @@ showSignin.addEventListener("click", () => switchForm("signin"));
 
 
 /* =====================================================
-   7. PASSWORD VISIBILITY
+   8. PASSWORD VISIBILITY
 ===================================================== */
 
 document.querySelectorAll(".password-toggle").forEach(button => {
@@ -1786,7 +1260,7 @@ document.querySelectorAll(".password-toggle").forEach(button => {
 
 
 /* =====================================================
-   8. REGISTRATION
+   9. REGISTRATION
 ===================================================== */
 
 signupForm.addEventListener("submit", async event => {
@@ -1802,9 +1276,7 @@ signupForm.addEventListener("submit", async event => {
         document.getElementById("email").value.trim().toLowerCase();
 
     const phone =
-        normaliseGhanaPhone(
-            document.getElementById("phone").value
-        );
+        normaliseGhanaPhone(document.getElementById("phone").value);
 
     const password =
         document.getElementById("password").value;
@@ -1818,11 +1290,17 @@ signupForm.addEventListener("submit", async event => {
 
     if (fullName.length < 2 || fullName.length > 100) {
 
-        showMessage(
-            registrationMessage,
-            "Please enter a valid full name.",
-            "error"
-        );
+        showMessage(registrationMessage,
+            "Please enter a valid full name.", "error");
+
+        return;
+    }
+
+
+    if (!isValidEmail(email) || email.length > 254) {
+
+        showMessage(registrationMessage,
+            "Please enter a valid email address.", "error");
 
         return;
     }
@@ -1830,11 +1308,9 @@ signupForm.addEventListener("submit", async event => {
 
     if (!/^\+233\d{9}$/.test(phone)) {
 
-        showMessage(
-            registrationMessage,
+        showMessage(registrationMessage,
             "Please enter a valid Ghana phone number, such as 0241234567.",
-            "error"
-        );
+            "error");
 
         return;
     }
@@ -1842,11 +1318,9 @@ signupForm.addEventListener("submit", async event => {
 
     if (password.length < 8 || password.length > 128) {
 
-        showMessage(
-            registrationMessage,
+        showMessage(registrationMessage,
             "Your password must contain between 8 and 128 characters.",
-            "error"
-        );
+            "error");
 
         return;
     }
@@ -1854,11 +1328,8 @@ signupForm.addEventListener("submit", async event => {
 
     if (password !== confirmPassword) {
 
-        showMessage(
-            registrationMessage,
-            "Your passwords do not match.",
-            "error"
-        );
+        showMessage(registrationMessage,
+            "Your passwords do not match.", "error");
 
         return;
     }
@@ -1866,18 +1337,14 @@ signupForm.addEventListener("submit", async event => {
 
     if (!acceptedTerms) {
 
-        showMessage(
-            registrationMessage,
-            "Please accept the registration requirements.",
-            "error"
-        );
+        showMessage(registrationMessage,
+            "Please accept the registration requirements.", "error");
 
         return;
     }
 
 
-    const submitButton =
-        document.getElementById("submitButton");
+    const submitButton = document.getElementById("submitButton");
 
     setButtonLoading(
         submitButton,
@@ -1892,13 +1359,9 @@ signupForm.addEventListener("submit", async event => {
         const result = await callAccountAuth({
 
             action: "register",
-
             full_name: fullName,
-
             email: email,
-
             phone: phone,
-
             password: password
 
         });
@@ -1906,7 +1369,8 @@ signupForm.addEventListener("submit", async event => {
 
         showMessage(
             registrationMessage,
-            result.message || "Your account has been created successfully. You can now sign in.",
+            result.message ||
+            "Your account has been created successfully. You can now sign in.",
             "success"
         );
 
@@ -1933,7 +1397,8 @@ signupForm.addEventListener("submit", async event => {
 
         showMessage(
             registrationMessage,
-            error.message || "Unable to create your account. Please try again.",
+            error.message ||
+            "Unable to create your account. Please try again.",
             "error"
         );
 
@@ -1950,12 +1415,16 @@ signupForm.addEventListener("submit", async event => {
 
 
 /* =====================================================
-   9. CUSTOMER LOGIN
+   10. CUSTOMER LOGIN
 ===================================================== */
+
+let loginRedirecting = false;
 
 signinForm.addEventListener("submit", async event => {
 
     event.preventDefault();
+
+    if (loginRedirecting) return;
 
     clearMessages();
 
@@ -1969,11 +1438,8 @@ signinForm.addEventListener("submit", async event => {
 
     if (!/^\+233\d{9}$/.test(phone)) {
 
-        showMessage(
-            loginMessage,
-            "Please enter a valid Ghana phone number.",
-            "error"
-        );
+        showMessage(loginMessage,
+            "Please enter a valid Ghana phone number.", "error");
 
         return;
     }
@@ -1981,18 +1447,14 @@ signinForm.addEventListener("submit", async event => {
 
     if (!password || password.length > 128) {
 
-        showMessage(
-            loginMessage,
-            "Please enter your password.",
-            "error"
-        );
+        showMessage(loginMessage,
+            "Please enter your password.", "error");
 
         return;
     }
 
 
-    const signinButton =
-        document.getElementById("signinButton");
+    const signinButton = document.getElementById("signinButton");
 
     setButtonLoading(
         signinButton,
@@ -2007,15 +1469,17 @@ signinForm.addEventListener("submit", async event => {
         const result = await callAccountAuth({
 
             action: "login",
-
             phone: phone,
-
             password: password
 
         });
 
 
-        if (!result.token || !result.user) {
+        if (
+            !result.token ||
+            !result.user ||
+            typeof result.token !== "string"
+        ) {
 
             throw new Error(
                 "The server did not return a valid login session."
@@ -2023,17 +1487,23 @@ signinForm.addEventListener("submit", async event => {
         }
 
 
+        /*
+           Store the customer session.
+           Do not provision MikroTik credentials here.
+        */
+
         sessionStorage.setItem(
             "lerynova_session",
             result.token
         );
-
 
         sessionStorage.setItem(
             "loggedInUser",
             JSON.stringify(result.user)
         );
 
+
+        loginRedirecting = true;
 
         showMessage(
             loginMessage,
@@ -2042,22 +1512,27 @@ signinForm.addEventListener("submit", async event => {
         );
 
 
+        /*
+           Keep the button disabled until navigation.
+        */
+
         setTimeout(() => {
 
-            window.location.href = getDashboardUrl();
+            window.location.replace(getDashboardUrl());
 
         }, 700);
 
 
     } catch (error) {
 
+        loginRedirecting = false;
+
         showMessage(
             loginMessage,
-            error.message || "Unable to sign in. Please try again.",
+            error.message ||
+            "Unable to sign in. Please try again.",
             "error"
         );
-
-    } finally {
 
         setButtonLoading(
             signinButton,
@@ -2066,17 +1541,17 @@ signinForm.addEventListener("submit", async event => {
             "Sign in"
         );
     }
+
 });
 
 
 /* =====================================================
-   10. AUTOMATIC FESTIVE THEME ENGINE
+   11. AUTOMATIC FESTIVE THEME ENGINE
 ===================================================== */
 
 const SEASONAL_OVERRIDE = null;
 
 
-/* Calculate Easter Sunday using the Gregorian calendar. */
 function getEasterSunday(year) {
 
     const a = year % 19;
@@ -2101,13 +1576,12 @@ function getEasterSunday(year) {
 
 function isEasterPeriod(date) {
 
-    const year = date.getFullYear();
-    const easterSunday = getEasterSunday(year);
+    const easter = getEasterSunday(date.getFullYear());
 
-    const goodFriday = new Date(easterSunday);
+    const goodFriday = new Date(easter);
     goodFriday.setUTCDate(goodFriday.getUTCDate() - 2);
 
-    const easterMonday = new Date(easterSunday);
+    const easterMonday = new Date(easter);
     easterMonday.setUTCDate(easterMonday.getUTCDate() + 1);
 
     const today = Date.UTC(
@@ -2121,261 +1595,195 @@ function isEasterPeriod(date) {
 }
 
 
-/* =====================================================
-   SEASONAL THEME DEFINITIONS
-===================================================== */
-
 const SEASONAL_THEMES = {
 
     default: {
-        title: "",
-        message: "",
-        icon: "fa-wifi",
-
-        color: "#16a875",
-        dark: "#10885e",
-        soft: "#eaf8f1",
-        rgb: "22,168,117",
-
-        page: "#f3f7f8",
-        nav: "#ffffff",
-        panel: "#ffffff",
-
-        brandStart: "#10243a",
-        brandEnd: "#1c354d",
-        brandAccent: "#55d6a5",
-        brandEyebrow: "#70e0b5",
-
-        eyebrow: "ASANTE MAMPONG WIFI",
-        heading: "Stay Connected.<br><span>Stay Ahead.</span>",
-        description: "Enjoy reliable internet access with Asante Mampong WiFi. Create your account, choose a data package and stay connected whenever you need it."
+        title:"",
+        message:"",
+        icon:"fa-wifi",
+        color:"#16a875",
+        dark:"#10885e",
+        soft:"#eaf8f1",
+        rgb:"22,168,117",
+        page:"#f3f7f8",
+        nav:"#ffffff",
+        panel:"#ffffff",
+        brandStart:"#10243a",
+        brandEnd:"#1c354d",
+        brandAccent:"#55d6a5",
+        brandEyebrow:"#70e0b5",
+        eyebrow:"ASANTE MAMPONG WIFI",
+        heading:"Stay Connected.<br><span>Stay Ahead.</span>",
+        description:"Enjoy reliable internet access with Asante Mampong WiFi. Create your account, choose a data package and stay connected whenever you need it."
     },
 
     newyear: {
-        title: "Happy New Year!",
-        message: "Start the year connected. Asante Mampong WiFi wishes you a wonderful year filled with new opportunities.",
-        icon: "fa-champagne-glasses",
-
-        color: "#d6a52b",
-        dark: "#a97812",
-        soft: "#fff7df",
-        rgb: "214,165,43",
-
-        page: "#fff9e9",
-        nav: "#fffdf7",
-        panel: "#ffffff",
-
-        brandStart: "#25134c",
-        brandEnd: "#56318b",
-        brandAccent: "#ffdc82",
-        brandEyebrow: "#f5d78b",
-
-        eyebrow: "A NEW YEAR. NEW POSSIBILITIES.",
-        heading: "Connect to a<br><span>Brighter Year.</span>",
-        description: "Welcome to a new year of possibilities. Stay connected with family, friends and opportunities with Asante Mampong WiFi."
+        title:"Happy New Year!",
+        message:"Start the year connected. Asante Mampong WiFi wishes you a wonderful year filled with new opportunities.",
+        icon:"fa-champagne-glasses",
+        color:"#d6a52b",
+        dark:"#a97812",
+        soft:"#fff7df",
+        rgb:"214,165,43",
+        page:"#fff9e9",
+        nav:"#fffdf7",
+        panel:"#ffffff",
+        brandStart:"#25134c",
+        brandEnd:"#56318b",
+        brandAccent:"#ffdc82",
+        brandEyebrow:"#f5d78b",
+        eyebrow:"A NEW YEAR. NEW POSSIBILITIES.",
+        heading:"Connect to a<br><span>Brighter Year.</span>",
+        description:"Welcome to a new year of possibilities. Stay connected with family, friends and opportunities with Asante Mampong WiFi."
     },
 
     valentine: {
-        title: "Happy Valentine's Day!",
-        message: "Share the love and stay connected with the people who make life special.",
-        icon: "fa-heart",
-
-        color: "#e23d70",
-        dark: "#b51e51",
-        soft: "#fff0f4",
-        rgb: "226,61,112",
-
-        page: "#fff5f7",
-        nav: "#fffafb",
-        panel: "#ffffff",
-
-        brandStart: "#581b3b",
-        brandEnd: "#9e315f",
-        brandAccent: "#ff9fbd",
-        brandEyebrow: "#ffc1d3",
-
-        eyebrow: "CELEBRATING LOVE",
-        heading: "Stay Close.<br><span>Stay Connected.</span>",
-        description: "This season, celebrate the people who matter. Share moments, messages and memories while staying connected."
+        title:"Happy Valentine's Day!",
+        message:"Share the love and stay connected with the people who make life special.",
+        icon:"fa-heart",
+        color:"#e23d70",
+        dark:"#b51e51",
+        soft:"#fff0f4",
+        rgb:"226,61,112",
+        page:"#fff5f7",
+        nav:"#fffafb",
+        panel:"#ffffff",
+        brandStart:"#581b3b",
+        brandEnd:"#9e315f",
+        brandAccent:"#ff9fbd",
+        brandEyebrow:"#ffc1d3",
+        eyebrow:"CELEBRATING LOVE",
+        heading:"Stay Close.<br><span>Stay Connected.</span>",
+        description:"This season, celebrate the people who matter. Share moments, messages and memories while staying connected."
     },
 
     ghana: {
-        title: "Happy Ghana Month!",
-        message: "Celebrating Ghana, our people, our culture and our shared future. Proudly connected.",
-        icon: "fa-flag",
-
-        color: "#168344",
-        dark: "#075d2d",
-        soft: "#eaf8ed",
-        rgb: "22,131,68",
-
-        page: "#f2faf1",
-        nav: "#ffffff",
-        panel: "#ffffff",
-
-        brandStart: "#075c32",
-        brandEnd: "#123c2a",
-        brandAccent: "#f8d735",
-        brandEyebrow: "#ffdf42",
-
-        eyebrow: "PROUDLY GHANAIAN",
-        heading: "One People.<br><span>One Connection.</span>",
-        description: "Celebrating Ghana's rich culture, unity and progress. Asante Mampong WiFi is proud to keep our community connected."
+        title:"Happy Ghana Month!",
+        message:"Celebrating Ghana, our people, our culture and our shared future. Proudly connected.",
+        icon:"fa-flag",
+        color:"#168344",
+        dark:"#075d2d",
+        soft:"#eaf8ed",
+        rgb:"22,131,68",
+        page:"#f2faf1",
+        nav:"#ffffff",
+        panel:"#ffffff",
+        brandStart:"#075c32",
+        brandEnd:"#123c2a",
+        brandAccent:"#f8d735",
+        brandEyebrow:"#ffdf42",
+        eyebrow:"PROUDLY GHANAIAN",
+        heading:"One People.<br><span>One Connection.</span>",
+        description:"Celebrating Ghana's rich culture, unity and progress. Asante Mampong WiFi is proud to keep our community connected."
     },
 
     easter: {
-        title: "Happy Easter!",
-        message: "Wishing you peace, joy and renewed hope this Easter season. Stay connected with those you love.",
-        icon: "fa-egg",
-
-        color: "#9870d5",
-        dark: "#7046ad",
-        soft: "#f3edff",
-        rgb: "152,112,213",
-
-        page: "#f8f4ff",
-        nav: "#ffffff",
-        panel: "#ffffff",
-
-        brandStart: "#39235e",
-        brandEnd: "#7652a2",
-        brandAccent: "#e5caff",
-        brandEyebrow: "#e9d8ff",
-
-        eyebrow: "A SEASON OF HOPE",
-        heading: "Celebrate Hope.<br><span>Stay Connected.</span>",
-        description: "May this Easter bring renewed hope, happiness and special moments with family and friends. Enjoy staying connected."
+        title:"Happy Easter!",
+        message:"Wishing you peace, joy and renewed hope this Easter season. Stay connected with those you love.",
+        icon:"fa-egg",
+        color:"#9870d5",
+        dark:"#7046ad",
+        soft:"#f3edff",
+        rgb:"152,112,213",
+        page:"#f8f4ff",
+        nav:"#ffffff",
+        panel:"#ffffff",
+        brandStart:"#39235e",
+        brandEnd:"#7652a2",
+        brandAccent:"#e5caff",
+        brandEyebrow:"#e9d8ff",
+        eyebrow:"A SEASON OF HOPE",
+        heading:"Celebrate Hope.<br><span>Stay Connected.</span>",
+        description:"May this Easter bring renewed hope, happiness and special moments with family and friends. Enjoy staying connected."
     },
 
     breastcancer: {
-        title: "Breast Cancer Awareness Month",
-        message: "Together, we support awareness, early detection, education and hope. Remember to encourage regular health checks.",
-        icon: "fa-ribbon",
-
-        color: "#df5795",
-        dark: "#b83272",
-        soft: "#fff0f7",
-        rgb: "223,87,149",
-
-        page: "#fff5fa",
-        nav: "#fffafd",
-        panel: "#ffffff",
-
-        brandStart: "#652347",
-        brandEnd: "#a44d7c",
-        brandAccent: "#ffb5d7",
-        brandEyebrow: "#ffd0e5",
-
-        eyebrow: "AWARENESS. SUPPORT. HOPE.",
-        heading: "Together We Can<br><span>Make a Difference.</span>",
-        description: "This month, Asante Mampong WiFi stands with everyone supporting breast cancer awareness, early detection and hope."
+        title:"Breast Cancer Awareness Month",
+        message:"Together, we support awareness, early detection, education and hope. Remember to encourage regular health checks.",
+        icon:"fa-ribbon",
+        color:"#df5795",
+        dark:"#b83272",
+        soft:"#fff0f7",
+        rgb:"223,87,149",
+        page:"#fff5fa",
+        nav:"#fffafd",
+        panel:"#ffffff",
+        brandStart:"#652347",
+        brandEnd:"#a44d7c",
+        brandAccent:"#ffb5d7",
+        brandEyebrow:"#ffd0e5",
+        eyebrow:"AWARENESS. SUPPORT. HOPE.",
+        heading:"Together We Can<br><span>Make a Difference.</span>",
+        description:"This month, Asante Mampong WiFi stands with everyone supporting breast cancer awareness, early detection and hope."
     },
 
     menshealth: {
-        title: "Men's Health Awareness Month",
-        message: "Promoting men's health, awareness and early detection. Make your health a priority and encourage others to do the same.",
-        icon: "fa-ribbon",
-
-        color: "#2878c7",
-        dark: "#15599e",
-        soft: "#eaf4ff",
-        rgb: "40,120,199",
-
-        page: "#f2f8ff",
-        nav: "#ffffff",
-        panel: "#ffffff",
-
-        brandStart: "#102f59",
-        brandEnd: "#205b91",
-        brandAccent: "#8bc8ff",
-        brandEyebrow: "#b5ddff",
-
-        eyebrow: "MEN'S HEALTH MATTERS",
-        heading: "Awareness Today.<br><span>A Healthier Tomorrow.</span>",
-        description: "This November, we encourage conversations about men's health, regular check-ups and early detection. Your health matters."
+        title:"Men's Health Awareness Month",
+        message:"Promoting men's health, awareness and early detection. Make your health a priority and encourage others to do the same.",
+        icon:"fa-ribbon",
+        color:"#2878c7",
+        dark:"#15599e",
+        soft:"#eaf4ff",
+        rgb:"40,120,199",
+        page:"#f2f8ff",
+        nav:"#ffffff",
+        panel:"#ffffff",
+        brandStart:"#102f59",
+        brandEnd:"#205b91",
+        brandAccent:"#8bc8ff",
+        brandEyebrow:"#b5ddff",
+        eyebrow:"MEN'S HEALTH MATTERS",
+        heading:"Awareness Today.<br><span>A Healthier Tomorrow.</span>",
+        description:"This November, we encourage conversations about men's health, regular check-ups and early detection. Your health matters."
     },
 
     christmas: {
-        title: "Merry Christmas!",
-        message: "Celebrate the season with joy, peace and togetherness. Stay connected with the people you love.",
-        icon: "fa-tree",
-
-        color: "#a51e2b",
-        dark: "#79131e",
-        soft: "#fff1ed",
-        rgb: "165,30,43",
-
-        page: "#fff8f4",
-        nav: "#fffdfb",
-        panel: "#ffffff",
-
-        brandStart: "#7e1421",
-        brandEnd: "#651323",
-        brandAccent: "#ffdb83",
-        brandEyebrow: "#ffdf9a",
-
-        eyebrow: "DECEMBER FESTIVE SEASON",
-        heading: "Celebrate More.<br><span>Connect Better.</span>",
-        description: "Make this Christmas more memorable. Enjoy fast, reliable internet access, share special moments and stay connected with the people who matter."
+        title:"Merry Christmas!",
+        message:"Celebrate the season with joy, peace and togetherness. Stay connected with the people you love.",
+        icon:"fa-tree",
+        color:"#a51e2b",
+        dark:"#79131e",
+        soft:"#fff1ed",
+        rgb:"165,30,43",
+        page:"#fff8f4",
+        nav:"#fffdfb",
+        panel:"#ffffff",
+        brandStart:"#7e1421",
+        brandEnd:"#651323",
+        brandAccent:"#ffdb83",
+        brandEyebrow:"#ffdf9a",
+        eyebrow:"DECEMBER FESTIVE SEASON",
+        heading:"Celebrate More.<br><span>Connect Better.</span>",
+        description:"Make this Christmas more memorable. Enjoy fast, reliable internet access, share special moments and stay connected with the people who matter."
     }
 };
 
 
-/* =====================================================
-   11. DETERMINE THE ACTIVE SEASON
-===================================================== */
-
 function getCurrentSeasonalTheme() {
 
-    if (
-        SEASONAL_OVERRIDE &&
-        SEASONAL_THEMES[SEASONAL_OVERRIDE]
-    ) {
+    if (SEASONAL_OVERRIDE && SEASONAL_THEMES[SEASONAL_OVERRIDE]) {
         return SEASONAL_THEMES[SEASONAL_OVERRIDE];
     }
 
     const now = new Date();
-
     const month = now.getMonth() + 1;
     const day = now.getDate();
 
-    /* New Year: December 27 – January 2. */
-    if (
-        (month === 12 && day >= 27) ||
-        (month === 1 && day <= 2)
-    ) {
+    if ((month === 12 && day >= 27) || (month === 1 && day <= 2)) {
         return SEASONAL_THEMES.newyear;
     }
 
-    /* Valentine's Day: February. */
-    if (month === 2) {
-        return SEASONAL_THEMES.valentine;
-    }
+    if (month === 2) return SEASONAL_THEMES.valentine;
 
-    /* Easter weekend takes priority over Ghana Month. */
-    if (isEasterPeriod(now)) {
-        return SEASONAL_THEMES.easter;
-    }
+    if (isEasterPeriod(now)) return SEASONAL_THEMES.easter;
 
-    /* Ghana Month. */
-    if (month === 3) {
-        return SEASONAL_THEMES.ghana;
-    }
+    if (month === 3) return SEASONAL_THEMES.ghana;
 
-    /* Breast Cancer Awareness Month. */
-    if (month === 10) {
-        return SEASONAL_THEMES.breastcancer;
-    }
+    if (month === 10) return SEASONAL_THEMES.breastcancer;
 
-    /* Men's Health Awareness Month. */
-    if (month === 11) {
-        return SEASONAL_THEMES.menshealth;
-    }
+    if (month === 11) return SEASONAL_THEMES.menshealth;
 
-    /* Christmas: December 1–26. */
-    if (month === 12 && day <= 26) {
-        return SEASONAL_THEMES.christmas;
-    }
+    if (month === 12 && day <= 26) return SEASONAL_THEMES.christmas;
 
     return SEASONAL_THEMES.default;
 }
@@ -2395,12 +1803,11 @@ function createSnowflakes() {
 
     snowAnimationCreated = true;
 
-    const reducedMotion =
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
 
-    if (reducedMotion) return;
-
-    const symbols = ["❄", "✦", "❅", "•"];
+    const symbols = ["❄","✦","❅","•"];
 
     for (let i = 0; i < 24; i++) {
 
@@ -2411,18 +1818,10 @@ function createSnowflakes() {
             symbols[Math.floor(Math.random() * symbols.length)];
 
         snowflake.style.left = Math.random() * 100 + "%";
-
-        snowflake.style.animationDuration =
-            (7 + Math.random() * 11) + "s";
-
-        snowflake.style.animationDelay =
-            (-Math.random() * 15) + "s";
-
-        snowflake.style.fontSize =
-            (9 + Math.random() * 12) + "px";
-
-        snowflake.style.opacity =
-            (0.25 + Math.random() * 0.6).toString();
+        snowflake.style.animationDuration = (7 + Math.random() * 11) + "s";
+        snowflake.style.animationDelay = (-Math.random() * 15) + "s";
+        snowflake.style.fontSize = (9 + Math.random() * 12) + "px";
+        snowflake.style.opacity = (0.25 + Math.random() * 0.6).toString();
 
         container.appendChild(snowflake);
     }
@@ -2430,7 +1829,7 @@ function createSnowflakes() {
 
 
 /* =====================================================
-   13. APPLY THE SELECTED THEME
+   13. APPLY SEASONAL THEME
 ===================================================== */
 
 let lastAppliedTheme = null;
@@ -2442,10 +1841,8 @@ function applySeasonalTheme() {
     const root = document.documentElement;
     const body = document.body;
 
-    const isChristmas =
-        theme === SEASONAL_THEMES.christmas;
+    const isChristmas = theme === SEASONAL_THEMES.christmas;
 
-    /* Only rebuild the theme when it changes. */
     const themeName = Object.keys(SEASONAL_THEMES).find(
         key => SEASONAL_THEMES[key] === theme
     );
@@ -2468,41 +1865,27 @@ function applySeasonalTheme() {
     root.style.setProperty("--brand-accent", theme.brandAccent);
     root.style.setProperty("--brand-eyebrow", theme.brandEyebrow);
 
-    /* Activate or remove Christmas-specific styles. */
     body.classList.toggle("christmas-theme", isChristmas);
 
-    /* Update browser theme colour. */
-    const themeColor =
-        document.querySelector('meta[name="theme-color"]');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
 
     if (themeColor) {
         themeColor.setAttribute("content", theme.brandStart);
     }
 
-    /* Update the left promotional panel. */
-    document.getElementById("panelEyebrow").textContent =
-        theme.eyebrow;
+    document.getElementById("panelEyebrow").textContent = theme.eyebrow;
+    document.getElementById("panelHeading").innerHTML = theme.heading;
+    document.getElementById("panelDescription").textContent = theme.description;
 
-    document.getElementById("panelHeading").innerHTML =
-        theme.heading;
-
-    document.getElementById("panelDescription").textContent =
-        theme.description;
-
-    /* Update seasonal banner. */
-    const seasonBanner =
-        document.getElementById("seasonBanner");
+    const seasonBanner = document.getElementById("seasonBanner");
 
     if (theme.title) {
 
         document.getElementById("seasonIcon").innerHTML =
             `<i class="fa-solid ${theme.icon}"></i>`;
 
-        document.getElementById("seasonTitle").textContent =
-            theme.title;
-
-        document.getElementById("seasonMessage").textContent =
-            theme.message;
+        document.getElementById("seasonTitle").textContent = theme.title;
+        document.getElementById("seasonMessage").textContent = theme.message;
 
         seasonBanner.classList.add("show");
 
@@ -2511,17 +1894,11 @@ function applySeasonalTheme() {
         seasonBanner.classList.remove("show");
     }
 
-    /* Create Christmas snow only when needed. */
-    if (isChristmas) {
-        createSnowflakes();
-    }
+    if (isChristmas) createSnowflakes();
 }
 
-
-/* Run theme engine immediately. */
 applySeasonalTheme();
 
-/* Recheck periodically. */
 setInterval(applySeasonalTheme, 60 * 60 * 1000);
 
 
@@ -2531,40 +1908,114 @@ setInterval(applySeasonalTheme, 60 * 60 * 1000);
 
 async function checkExistingSession() {
 
-    const token =
-        sessionStorage.getItem("lerynova_session");
+    const token = sessionStorage.getItem("lerynova_session");
 
     if (!token) return;
+
+    /*
+       Prevent the login form from being submitted while
+       an existing session is being checked.
+    */
+
+    const signinButton = document.getElementById("signinButton");
+
+    setButtonLoading(
+        signinButton,
+        true,
+        "Checking session...",
+        "Sign in"
+    );
+
 
     try {
 
         const result = await callAccountAuth({
 
             action: "verify",
-
             token: token
 
         });
 
 
-        if (result.success && result.user) {
+        if (result.user) {
 
             sessionStorage.setItem(
                 "loggedInUser",
                 JSON.stringify(result.user)
             );
 
+            /*
+               Existing session is valid.
+               Continue to the dashboard.
+            */
+
             window.location.replace(getDashboardUrl());
+
+            return;
         }
+
+        /*
+           A successful response without a user is not
+           enough to prove that the token is invalid.
+           Keep the session and allow a fresh login attempt.
+        */
+
+        setButtonLoading(
+            signinButton,
+            false,
+            "Checking session...",
+            "Sign in"
+        );
+
 
     } catch (error) {
 
-        sessionStorage.removeItem("lerynova_session");
-        sessionStorage.removeItem("loggedInUser");
+        if (isDefinitelyInvalidSession(error)) {
+
+            /*
+               Clear only a session explicitly rejected
+               by the account-authentication backend.
+            */
+
+            sessionStorage.removeItem("lerynova_session");
+            sessionStorage.removeItem("loggedInUser");
+
+            showMessage(
+                loginMessage,
+                "Your previous session has expired. Please sign in again.",
+                "info"
+            );
+
+        } else {
+
+            /*
+               Network errors, server errors and temporary
+               failures must not destroy a customer session.
+            */
+
+            console.warn(
+                "Existing session verification could not be completed:",
+                error.message
+            );
+
+            showMessage(
+                loginMessage,
+                "We could not verify your previous session. Please check your connection and sign in if necessary.",
+                "info"
+            );
+        }
+
+        setButtonLoading(
+            signinButton,
+            false,
+            "Checking session...",
+            "Sign in"
+        );
     }
 }
 
 
+/* Run the existing session check once. */
 checkExistingSession();
 
 </script>
