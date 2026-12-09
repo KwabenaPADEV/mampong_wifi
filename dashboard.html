@@ -959,8 +959,6 @@ button { cursor: pointer; }
         </a>
     </section>
 
-    <!-- WIFI CONNECTION STATUS -->
-
     <section class="connection-card" aria-live="polite">
         <div class="connection-card-header">
             <div>
@@ -1030,8 +1028,8 @@ button { cursor: pointer; }
 
         <p class="connection-footer">
             Note: A provisioned MikroTik account does not necessarily mean this device
-            is already connected. Device login is submitted separately through the
-            MikroTik hotspot login page.
+            is already connected. Device authentication is confirmed separately after
+            the router redirects the browser following a successful login.
         </p>
     </section>
 
@@ -1191,9 +1189,6 @@ button { cursor: pointer; }
         </div>
     </section>
 
-    <!-- Recent Payments is intentionally hidden.
-         The JavaScript safely handles the missing paymentList element. -->
-
     <section class="account-card">
         <h2 class="section-heading">Account Information</h2>
 
@@ -1266,6 +1261,9 @@ let customerPayments = [];
 let dashboardLoadedSuccessfully = false;
 let hotspotConnectionStarted = false;
 let connectionCheckInProgress = false;
+
+// True only when this page detects the MikroTik success return.
+let mikrotikLoginConfirmedThisPage = false;
 
 
 // =====================================================
@@ -2280,7 +2278,46 @@ async function getHotspotStatus() {
 
 
 // =====================================================
-// 15. REFRESH CONNECTION STATUS
+// 15. DETECT SUCCESSFUL MIKROTIK LOGIN REDIRECT
+// =====================================================
+
+function detectSuccessfulMikrotikLogin() {
+    const currentURL = new URL(window.location.href);
+
+    if (
+        currentURL.searchParams.get("mikrotik_login") !== "success"
+    ) {
+        return false;
+    }
+
+    mikrotikLoginConfirmedThisPage = true;
+
+    setDeviceStatus(
+        "Authenticated",
+        "MikroTik redirected this device after accepting the hotspot login.",
+        "success"
+    );
+
+    showNotice(
+        "Your device has successfully authenticated with Asante Mampong WiFi.",
+        "success"
+    );
+
+    // Remove the marker so a normal refresh does not reuse it.
+    currentURL.searchParams.delete("mikrotik_login");
+
+    window.history.replaceState(
+        {},
+        document.title,
+        currentURL.pathname + currentURL.search + currentURL.hash
+    );
+
+    return true;
+}
+
+
+// =====================================================
+// 16. REFRESH CONNECTION STATUS
 // =====================================================
 
 async function refreshConnectionStatus(options = {}) {
@@ -2313,11 +2350,19 @@ async function refreshConnectionStatus(options = {}) {
 
         const parameters = getHotspotParameters();
 
-        if (parameters && hotspot.status === "active") {
+        if (mikrotikLoginConfirmedThisPage) {
+
+            setDeviceStatus(
+                "Authenticated",
+                "MikroTik redirected this device after accepting the hotspot login.",
+                "success"
+            );
+
+        } else if (parameters && hotspot.status === "active") {
 
             setDeviceStatus(
                 "Ready to retry",
-                "Your account is ready. The router login can now be retried.",
+                "Your account is ready. A fresh MikroTik login challenge is available.",
                 "success"
             );
 
@@ -2325,7 +2370,7 @@ async function refreshConnectionStatus(options = {}) {
 
             setDeviceStatus(
                 "Not confirmed",
-                "Device login is confirmed only after MikroTik accepts the login request.",
+                "Connect through the WiFi login page to authenticate this device.",
                 "pending"
             );
         }
@@ -2375,7 +2420,7 @@ async function refreshConnectionStatus(options = {}) {
 
 
 // =====================================================
-// 16. SUBMIT LOGIN TO MIKROTIK
+// 17. SUBMIT LOGIN TO MIKROTIK
 // =====================================================
 
 function submitMikrotikLogin(parameters, credentials) {
@@ -2423,9 +2468,17 @@ function submitMikrotikLogin(parameters, credentials) {
         );
     }
 
-    // Return to the clean dashboard after successful authentication.
-    const destination =
-        window.location.origin + window.location.pathname;
+    // MikroTik should redirect to this URL after successful authentication.
+    const destinationURL = new URL(
+        window.location.origin + window.location.pathname
+    );
+
+    destinationURL.searchParams.set(
+        "mikrotik_login",
+        "success"
+    );
+
+    const destination = destinationURL.toString();
 
     // Diagnostic information only. Never log the password or digest.
     console.info("MikroTik CHAP diagnostics:", {
@@ -2463,7 +2516,7 @@ function submitMikrotikLogin(parameters, credentials) {
 
     setDeviceStatus(
         "Login submitted",
-        "MikroTik is processing your login request. Acceptance is confirmed after the router completes authentication.",
+        "MikroTik is processing your login request. Waiting for its response.",
         "pending"
     );
 
@@ -2477,7 +2530,7 @@ function submitMikrotikLogin(parameters, credentials) {
 
 
 // =====================================================
-// 17. MAIN HOTSPOT CONNECTION PROCESS
+// 18. MAIN HOTSPOT CONNECTION PROCESS
 // =====================================================
 
 async function connectHotspot() {
@@ -2486,7 +2539,6 @@ async function connectHotspot() {
 
     const parameters = getHotspotParameters();
 
-    // Normal dashboard visit: no hotspot authentication required.
     if (!parameters) {
         return;
     }
@@ -2497,6 +2549,12 @@ async function connectHotspot() {
         console.warn(
             "MikroTik supplied a hotspot error:",
             parameters.error
+        );
+
+        setDeviceStatus(
+            "Login rejected",
+            "MikroTik returned a login error. Check the connection and retry with a fresh challenge.",
+            "error"
         );
     }
 
@@ -2576,7 +2634,7 @@ async function connectHotspot() {
 
 
 // =====================================================
-// 18. RETRY CONNECTION BUTTON
+// 19. RETRY CONNECTION BUTTON
 // =====================================================
 
 const retryConnectionButton = element("retryConnectionButton");
@@ -2589,7 +2647,6 @@ if (retryConnectionButton) {
             return;
         }
 
-        // Refresh the account and provisioning status first.
         const hotspot = await refreshConnectionStatus({
             showNotice: false
         });
@@ -2598,8 +2655,6 @@ if (retryConnectionButton) {
             return;
         }
 
-        // Do not attempt login if the backend has not provisioned
-        // the customer's MikroTik account.
         if (hotspot.status !== "active") {
 
             showNotice(
@@ -2613,8 +2668,6 @@ if (retryConnectionButton) {
 
         const parameters = getHotspotParameters();
 
-        // A normal dashboard visit does not contain a fresh
-        // MikroTik CHAP challenge.
         if (!parameters) {
 
             showNotice(
@@ -2656,14 +2709,14 @@ if (retryConnectionButton) {
 
 
 // =====================================================
-// 19. FOOTER YEAR
+// 20. FOOTER YEAR
 // =====================================================
 
 setText("currentYear", new Date().getFullYear());
 
 
 // =====================================================
-// 20. START DASHBOARD AND HOTSPOT AUTHENTICATION
+// 21. START DASHBOARD AND HOTSPOT AUTHENTICATION
 // =====================================================
 
 async function startDashboard() {
@@ -2675,8 +2728,6 @@ async function startDashboard() {
 
     const loaded = await loadDashboard();
 
-    // Do not attempt hotspot authentication if the
-    // customer's dashboard data could not be loaded.
     if (!loaded || !dashboardLoadedSuccessfully) {
         setSupabaseStatus(
             false,
@@ -2686,15 +2737,28 @@ async function startDashboard() {
         return;
     }
 
-    // If redirected from MikroTik, verify account status
-    // and proceed with the CHAP login process.
+    // Detect MikroTik's successful login redirect first.
+    const loginConfirmed = detectSuccessfulMikrotikLogin();
+
+    if (loginConfirmed) {
+
+        // Refresh subscription and provisioning information.
+        // This will preserve the device's authenticated status.
+        await refreshConnectionStatus({
+            showNotice: false
+        });
+
+        return;
+    }
+
+    // If redirected from MikroTik's captive portal,
+    // verify the account and submit the CHAP login.
     const parameters = getHotspotParameters();
 
     if (parameters) {
         await connectHotspot();
     } else {
-        // On an ordinary dashboard visit, show the
-        // current account and MikroTik provisioning status.
+        // Normal dashboard visit.
         await refreshConnectionStatus({
             showNotice: false
         });
