@@ -28,654 +28,127 @@
     --red:#dc5353;
     --shadow:0 8px 28px rgba(16,36,58,.055);
 }
-
 *{margin:0;padding:0;box-sizing:border-box}
-
-body{
-    font-family:'DM Sans',sans-serif;
-    background:var(--background);
-    color:var(--text);
-    min-height:100vh;
-}
-
+body{font-family:'DM Sans',sans-serif;background:var(--background);color:var(--text);min-height:100vh}
 button,a{font:inherit}
 a{text-decoration:none;color:inherit}
 button{cursor:pointer}
 
-.navbar{
-    width:100%;
-    background:white;
-    border-bottom:1px solid var(--border);
-}
-
-.navbar-inner{
-    max-width:1120px;
-    min-height:76px;
-    padding:12px 22px;
-    margin:auto;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:15px;
-}
-
+.navbar{width:100%;background:white;border-bottom:1px solid var(--border)}
+.navbar-inner{max-width:1120px;min-height:76px;padding:12px 22px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
 .brand{display:flex;align-items:center;gap:12px}
-
-.brand-icon{
-    width:45px;height:45px;border-radius:13px;
-    background:var(--green-soft);
-    color:var(--green);
-    display:grid;place-items:center;
-    font-size:21px;
-}
-
-.brand-name{
-    font-family:'Manrope',sans-serif;
-    font-size:14px;font-weight:800;
-    color:var(--navy);
-    letter-spacing:.3px;
-}
-
-.brand-tagline{
-    font-size:11px;
-    color:var(--muted);
-    margin-top:3px;
-}
-
+.brand-icon{width:45px;height:45px;border-radius:13px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:21px}
+.brand-name{font-family:'Manrope',sans-serif;font-size:14px;font-weight:800;color:var(--navy);letter-spacing:.3px}
+.brand-tagline{font-size:11px;color:var(--muted);margin-top:3px}
 .nav-right{display:flex;align-items:center;gap:13px}
+.dashboard-label{font-size:13px;color:var(--muted);font-weight:600}
+.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:var(--green-soft);color:var(--green-dark);font-weight:800;font-size:14px}
 
-.dashboard-label{
-    font-size:13px;
-    color:var(--muted);
-    font-weight:600;
-}
+.container{width:min(1080px,calc(100% - 36px));margin:35px auto 55px}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:27px}
+.welcome h1{font-family:'Manrope',sans-serif;font-size:clamp(23px,4vw,30px);color:var(--navy);font-weight:800;letter-spacing:-.8px}
+.welcome p{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.6}
 
-.avatar{
-    width:39px;height:39px;border-radius:50%;
-    display:grid;place-items:center;
-    background:var(--green-soft);
-    color:var(--green-dark);
-    font-weight:800;font-size:14px;
-}
+.primary-button{border:none;border-radius:9px;background:var(--green);color:white;padding:12px 19px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:700;transition:.2s;white-space:nowrap}
+.primary-button:hover{background:var(--green-dark);transform:translateY(-1px)}
 
-.container{
-    width:min(1080px,calc(100% - 36px));
-    margin:35px auto 55px;
-}
-
-.welcome{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
-    margin-bottom:27px;
-}
-
-.welcome h1{
-    font-family:'Manrope',sans-serif;
-    font-size:clamp(23px,4vw,30px);
-    color:var(--navy);
-    font-weight:800;
-    letter-spacing:-.8px;
-}
-
-.welcome p{
-    color:var(--muted);
-    font-size:13px;
-    margin-top:7px;
-    line-height:1.6;
-}
-
-.primary-button{
-    border:none;border-radius:9px;
-    background:var(--green);color:white;
-    padding:12px 19px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:9px;
-    font-size:13px;font-weight:700;
-    transition:.2s;white-space:nowrap;
-}
-
-.primary-button:hover{
-    background:var(--green-dark);
-    transform:translateY(-1px);
-}
-
-.subscription-card{
-    position:relative;
-    overflow:hidden;
-    border-radius:18px;
-    padding:30px;
-    background:linear-gradient(125deg,#10243a 0%,#173953 100%);
-    color:white;
-    box-shadow:0 12px 32px rgba(16,36,58,.13);
-    margin-bottom:30px;
-}
-
-.subscription-card::before,
-.subscription-card::after{
-    content:"";
-    position:absolute;
-    border:1px solid rgba(255,255,255,.07);
-    border-radius:50%;
-    pointer-events:none;
-}
-
-.subscription-card::before{
-    width:330px;height:330px;
-    right:-90px;top:-180px;
-}
-
-.subscription-card::after{
-    width:230px;height:230px;
-    right:-40px;top:-130px;
-}
-
+.subscription-card{position:relative;overflow:hidden;border-radius:18px;padding:30px;background:linear-gradient(125deg,#10243a 0%,#173953 100%);color:white;box-shadow:0 12px 32px rgba(16,36,58,.13);margin-bottom:30px}
+.subscription-card::before,.subscription-card::after{content:"";position:absolute;border:1px solid rgba(255,255,255,.07);border-radius:50%;pointer-events:none}
+.subscription-card::before{width:330px;height:330px;right:-90px;top:-180px}
+.subscription-card::after{width:230px;height:230px;right:-40px;top:-130px}
 .subscription-content{position:relative;z-index:1}
-
-.subscription-top{
-    display:flex;
-    align-items:flex-start;
-    justify-content:space-between;
-    gap:15px;
-}
-
-.eyebrow{
-    color:rgba(255,255,255,.65);
-    font-size:11px;font-weight:700;
-    letter-spacing:1.3px;
-    text-transform:uppercase;
-}
-
-.package-name{
-    font-family:'Manrope',sans-serif;
-    font-size:24px;font-weight:800;
-    margin-top:9px;
-}
-
-.subscription-amount{
-    font-size:14px;
-    color:rgba(255,255,255,.75);
-    margin-top:7px;
-}
-
-.subscription-amount strong{
-    font-size:25px;color:white;
-    margin-right:3px;
-}
-
-.status-pill{
-    display:inline-flex;
-    align-items:center;gap:7px;
-    border-radius:30px;
-    padding:8px 13px;
-    background:rgba(22,168,117,.17);
-    color:#79e2b6;
-    font-size:11px;font-weight:800;
-    text-transform:uppercase;
-    letter-spacing:.4px;white-space:nowrap;
-}
-
-.status-dot{
-    width:7px;height:7px;
-    background:#50d69d;
-    border-radius:50%;
-}
-
-.countdown-heading{
-    margin-top:30px;margin-bottom:12px;
-    font-size:11px;
-    color:rgba(255,255,255,.65);
-    font-weight:700;
-    letter-spacing:1px;
-    text-transform:uppercase;
-}
-
-.countdown{
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:12px;max-width:470px;
-}
-
-.countdown-item{
-    border:1px solid rgba(255,255,255,.12);
-    background:rgba(255,255,255,.07);
-    border-radius:11px;
-    padding:13px 8px;
-    text-align:center;
-}
-
-.countdown-number{
-    font-family:'Manrope',sans-serif;
-    font-size:29px;font-weight:800;
-    line-height:1.2;
-}
-
-.countdown-label{
-    color:rgba(255,255,255,.65);
-    font-size:10px;margin-top:5px;
-    text-transform:uppercase;
-    letter-spacing:.7px;
-}
-
+.subscription-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.eyebrow{color:rgba(255,255,255,.65);font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
+.package-name{font-family:'Manrope',sans-serif;font-size:24px;font-weight:800;margin-top:9px}
+.subscription-amount{font-size:14px;color:rgba(255,255,255,.75);margin-top:7px}
+.subscription-amount strong{font-size:25px;color:white;margin-right:3px}
+.status-pill{display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:8px 13px;background:rgba(22,168,117,.17);color:#79e2b6;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+.status-dot{width:7px;height:7px;background:#50d69d;border-radius:50%}
+.countdown-heading{margin-top:30px;margin-bottom:12px;font-size:11px;color:rgba(255,255,255,.65);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:470px}
+.countdown-item{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);border-radius:11px;padding:13px 8px;text-align:center}
+.countdown-number{font-family:'Manrope',sans-serif;font-size:29px;font-weight:800;line-height:1.2}
+.countdown-label{color:rgba(255,255,255,.65);font-size:10px;margin-top:5px;text-transform:uppercase;letter-spacing:.7px}
 .progress-area{margin-top:25px}
+.progress-heading{display:flex;justify-content:space-between;gap:12px;color:rgba(255,255,255,.75);font-size:11px;margin-bottom:9px}
+.progress-track{height:7px;border-radius:20px;background:rgba(255,255,255,.15);overflow:hidden}
+.progress-fill{height:100%;width:0%;background:#36d69b;border-radius:inherit;transition:width .5s ease}
+.subscription-dates{display:flex;flex-wrap:wrap;gap:30px;margin-top:22px}
+.date-item{font-size:11px;color:rgba(255,255,255,.65)}
+.date-item strong{display:block;color:white;font-size:12px;margin-top:5px}
 
-.progress-heading{
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-    color:rgba(255,255,255,.75);
-    font-size:11px;margin-bottom:9px;
-}
+.empty-subscription{background:white;border:1px solid var(--border);border-radius:16px;padding:35px 20px;text-align:center;margin-bottom:30px;box-shadow:var(--shadow)}
+.empty-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:var(--green-soft);color:var(--green);font-size:23px;margin:0 auto 16px}
+.empty-subscription h2{font-family:'Manrope',sans-serif;color:var(--navy);font-size:19px}
+.empty-subscription p{color:var(--muted);font-size:13px;margin:8px auto 18px;line-height:1.6}
 
-.progress-track{
-    height:7px;border-radius:20px;
-    background:rgba(255,255,255,.15);
-    overflow:hidden;
-}
-
-.progress-fill{
-    height:100%;width:0%;
-    background:#36d69b;
-    border-radius:inherit;
-    transition:width .5s ease;
-}
-
-.subscription-dates{
-    display:flex;
-    flex-wrap:wrap;
-    gap:30px;
-    margin-top:22px;
-}
-
-.date-item{
-    font-size:11px;
-    color:rgba(255,255,255,.65);
-}
-
-.date-item strong{
-    display:block;
-    color:white;
-    font-size:12px;
-    margin-top:5px;
-}
-
-.empty-subscription{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:16px;
-    padding:35px 20px;
-    text-align:center;
-    margin-bottom:30px;
-    box-shadow:var(--shadow);
-}
-
-.empty-icon{
-    width:58px;height:58px;
-    display:grid;place-items:center;
-    border-radius:17px;
-    background:var(--green-soft);
-    color:var(--green);
-    font-size:23px;
-    margin:0 auto 16px;
-}
-
-.empty-subscription h2{
-    font-family:'Manrope',sans-serif;
-    color:var(--navy);
-    font-size:19px;
-}
-
-.empty-subscription p{
-    color:var(--muted);
-    font-size:13px;
-    margin:8px auto 18px;
-    line-height:1.6;
-}
-
-.section-heading{
-    font-family:'Manrope',sans-serif;
-    font-size:18px;font-weight:800;
-    color:var(--navy);
-    margin-bottom:16px;
-}
-
-.overview-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:16px;margin-bottom:32px;
-}
-
-.overview-card{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:13px;
-    padding:19px;
-    box-shadow:var(--shadow);
-    min-width:0;
-}
-
-.overview-icon{
-    width:37px;height:37px;
-    border-radius:11px;
-    display:grid;place-items:center;
-    background:var(--green-soft);
-    color:var(--green);
-    font-size:15px;
-    margin-bottom:15px;
-}
-
-.overview-label{
-    color:var(--muted);
-    font-size:11px;font-weight:600;
-}
-
-.overview-value{
-    font-family:'Manrope',sans-serif;
-    color:var(--navy);
-    font-size:19px;font-weight:800;
-    margin-top:5px;
-    overflow-wrap:anywhere;
-}
+.section-heading{font-family:'Manrope',sans-serif;font-size:18px;font-weight:800;color:var(--navy);margin-bottom:16px}
+.overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+.overview-card{background:white;border:1px solid var(--border);border-radius:13px;padding:19px;box-shadow:var(--shadow);min-width:0}
+.overview-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:var(--green-soft);color:var(--green);font-size:15px;margin-bottom:15px}
+.overview-label{color:var(--muted);font-size:11px;font-weight:600}
+.overview-value{font-family:'Manrope',sans-serif;color:var(--navy);font-size:19px;font-weight:800;margin-top:5px;overflow-wrap:anywhere}
 
 .pricing-section{margin-bottom:30px}
-
-.pricing-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:14px;
-}
-
-.price-card{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:13px;
-    padding:20px 16px;
-    text-align:center;
-    position:relative;
-    box-shadow:var(--shadow);
-}
-
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.price-card{background:white;border:1px solid var(--border);border-radius:13px;padding:20px 16px;text-align:center;position:relative;box-shadow:var(--shadow)}
 .price-card.featured{border:1.5px solid var(--green)}
+.best-value{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--green);color:white;font-size:9px;font-weight:800;border-radius:20px;padding:5px 11px;white-space:nowrap;letter-spacing:.4px}
+.price-duration{color:var(--muted);font-size:12px;font-weight:600}
+.price-amount{font-family:'Manrope',sans-serif;font-size:25px;color:var(--navy);font-weight:800;margin:10px 0 13px}
+.price-amount small{font-size:11px;color:var(--muted);font-weight:600}
+.price-button{display:block;width:100%;padding:9px 8px;border-radius:8px;background:var(--green-soft);color:var(--green-dark);font-size:11px;font-weight:800;transition:.2s}
+.price-button:hover{background:var(--green);color:white}
+.featured .price-button{background:var(--green);color:white}
+.featured .price-button:hover{background:var(--green-dark)}
 
-.best-value{
-    position:absolute;top:-11px;left:50%;
-    transform:translateX(-50%);
-    background:var(--green);
-    color:white;
-    font-size:9px;font-weight:800;
-    border-radius:20px;
-    padding:5px 11px;
-    white-space:nowrap;
-    letter-spacing:.4px;
-}
+.info-card{display:flex;align-items:flex-start;gap:14px;background:#edf5fb;border:1px solid #dcebf5;border-radius:13px;padding:18px;margin-bottom:30px}
+.info-icon{color:#2779ad;font-size:19px;margin-top:2px}
+.info-card h3{font-size:13px;color:var(--navy);margin-bottom:6px}
+.info-card p{color:#637687;font-size:12px;line-height:1.7}
 
-.price-duration{
-    color:var(--muted);
-    font-size:12px;font-weight:600;
-}
-
-.price-amount{
-    font-family:'Manrope',sans-serif;
-    font-size:25px;color:var(--navy);
-    font-weight:800;
-    margin:10px 0 13px;
-}
-
-.price-amount small{
-    font-size:11px;
-    color:var(--muted);
-    font-weight:600;
-}
-
-.price-button{
-    display:block;width:100%;
-    padding:9px 8px;
-    border-radius:8px;
-    background:var(--green-soft);
-    color:var(--green-dark);
-    font-size:11px;font-weight:800;
-    transition:.2s;
-}
-
-.price-button:hover{
-    background:var(--green);
-    color:white;
-}
-
-.featured .price-button{
-    background:var(--green);
-    color:white;
-}
-
-.featured .price-button:hover{
-    background:var(--green-dark);
-}
-
-.info-card{
-    display:flex;
-    align-items:flex-start;
-    gap:14px;
-    background:#edf5fb;
-    border:1px solid #dcebf5;
-    border-radius:13px;
-    padding:18px;
-    margin-bottom:30px;
-}
-
-.info-icon{
-    color:#2779ad;
-    font-size:19px;
-    margin-top:2px;
-}
-
-.info-card h3{
-    font-size:13px;
-    color:var(--navy);
-    margin-bottom:6px;
-}
-
-.info-card p{
-    color:#637687;
-    font-size:12px;
-    line-height:1.7;
-}
-
-.account-card{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:22px;
-    box-shadow:var(--shadow);
-}
-
-.account-details{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:18px;
-}
-
-.account-detail-label{
-    color:var(--muted);
-    font-size:11px;
-    margin-bottom:5px;
-}
-
-.account-detail-value{
-    color:var(--navy);
-    font-size:13px;
-    font-weight:700;
-    overflow-wrap:anywhere;
-}
-
-.account-actions{
-    display:flex;
-    justify-content:flex-end;
-    margin-top:22px;
-    padding-top:18px;
-    border-top:1px solid var(--border);
-}
-
-.logout-button{
-    border:1px solid #f0dada;
-    background:#fff7f7;
-    color:#c64b4b;
-    border-radius:8px;
-    padding:9px 14px;
-    font-size:11px;font-weight:800;
-}
-
+.account-card{background:white;border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.account-details{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.account-detail-label{color:var(--muted);font-size:11px;margin-bottom:5px}
+.account-detail-value{color:var(--navy);font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.account-actions{display:flex;justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.logout-button{border:1px solid #f0dada;background:#fff7f7;color:#c64b4b;border-radius:8px;padding:9px 14px;font-size:11px;font-weight:800}
 .logout-button:hover{background:#ffecec}
 
-.notice{
-    display:none;
-    border-radius:10px;
-    padding:13px 15px;
-    margin-bottom:20px;
-    font-size:12px;
-    line-height:1.6;
-}
+.notice{display:none;border-radius:10px;padding:13px 15px;margin-bottom:20px;font-size:12px;line-height:1.6}
+.notice.error{display:block;background:#fff0f0;color:#a83f3f;border:1px solid #f3d4d4}
+.notice.info{display:block;background:#edf5fb;color:#245d83;border:1px solid #d5e8f5}
+.notice.success{display:block;background:var(--green-soft);color:var(--green-dark);border:1px solid #cdebdc}
+.notice button{display:inline-block;margin-top:9px;padding:8px 13px;border:0;border-radius:7px;background:var(--green);color:white;font-weight:700}
 
-.notice.error{
-    display:block;
-    background:#fff0f0;
-    color:#a83f3f;
-    border:1px solid #f3d4d4;
-}
-
-.notice.info{
-    display:block;
-    background:#edf5fb;
-    color:#245d83;
-    border:1px solid #d5e8f5;
-}
-
-.notice.success{
-    display:block;
-    background:var(--green-soft);
-    color:var(--green-dark);
-    border:1px solid #cdebdc;
-}
-
-.notice button{
-    display:inline-block;
-    margin-top:9px;
-    padding:8px 13px;
-    border:0;border-radius:7px;
-    background:var(--green);
-    color:white;font-weight:700;
-}
-
-/* Temporary WiFi diagnostics */
-
-.diagnostic-card{
-    display:none;
-    background:white;
-    border:1px solid #dce5ec;
-    border-radius:13px;
-    padding:17px;
-    margin-bottom:20px;
-    box-shadow:var(--shadow);
-}
-
-.diagnostic-heading{
-    display:flex;
-    align-items:center;
-    gap:9px;
-    color:var(--navy);
-    font-size:13px;
-    font-weight:800;
-    margin-bottom:10px;
-}
-
+/* WiFi diagnostics */
+.diagnostic-card{display:none;background:white;border:1px solid #dce5ec;border-radius:13px;padding:17px;margin-bottom:20px;box-shadow:var(--shadow)}
+.diagnostic-heading{display:flex;align-items:center;gap:9px;color:var(--navy);font-size:13px;font-weight:800;margin-bottom:10px}
 .diagnostic-heading i{color:var(--green)}
-
-.diagnostic-intro{
-    font-size:11px;
-    color:var(--muted);
-    line-height:1.6;
-    margin-bottom:12px;
-}
-
-.diagnostic-content{
-    background:#f5f7f9;
-    border:1px solid var(--border);
-    border-radius:9px;
-    padding:12px;
-    color:#34495a;
-    font-family:monospace;
-    font-size:11px;
-    line-height:1.7;
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
-    max-height:330px;
-    overflow-y:auto;
-}
-
-.diagnostic-actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    margin-top:12px;
-}
-
-.diagnostic-button{
-    border:0;
-    border-radius:7px;
-    background:var(--navy);
-    color:white;
-    padding:9px 12px;
-    font-size:11px;
-    font-weight:700;
-}
-
-.diagnostic-button.secondary{
-    background:var(--green-soft);
-    color:var(--green-dark);
-}
+.diagnostic-intro{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.diagnostic-content{background:#f5f7f9;border:1px solid var(--border);border-radius:9px;padding:12px;color:#34495a;font-family:monospace;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow-y:auto}
+.diagnostic-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.diagnostic-button{border:0;border-radius:7px;background:var(--navy);color:white;padding:9px 12px;font-size:11px;font-weight:700}
+.diagnostic-button.secondary{background:var(--green-soft);color:var(--green-dark)}
 
 .loading{opacity:.65;pointer-events:none}
-
-.footer{
-    border-top:1px solid var(--border);
-    background:white;
-    padding:22px 15px;
-    text-align:center;
-    color:var(--muted);
-    font-size:11px;
-}
-
+.footer{border-top:1px solid var(--border);background:white;padding:22px 15px;text-align:center;color:var(--muted);font-size:11px}
 .footer strong{color:var(--navy)}
 
 @media(max-width:760px){
     .container{margin-top:25px}
     .overview-grid{grid-template-columns:repeat(2,1fr)}
-    .pricing-grid{
-        grid-template-columns:repeat(2,1fr);
-        row-gap:22px;
-    }
+    .pricing-grid{grid-template-columns:repeat(2,1fr);row-gap:22px}
     .subscription-card{padding:23px 19px}
 }
-
 @media(max-width:520px){
     .navbar-inner{padding:11px 15px}
     .brand-name{font-size:11px}
     .brand-tagline{font-size:10px}
-    .brand-icon{
-        width:39px;height:39px;
-        font-size:18px;
-    }
+    .brand-icon{width:39px;height:39px;font-size:18px}
     .dashboard-label{display:none}
-    .container{
-        width:calc(100% - 28px);
-        margin-top:23px;
-    }
-    .welcome{
-        align-items:flex-start;
-        flex-direction:column;
-    }
+    .container{width:calc(100% - 28px);margin-top:23px}
+    .welcome{align-items:flex-start;flex-direction:column}
     .welcome .primary-button{width:100%}
     .subscription-top{flex-direction:column}
     .countdown{gap:7px}
@@ -690,10 +163,7 @@ button{cursor:pointer}
     .price-card{padding:19px 12px 14px}
     .price-amount{font-size:22px}
     .account-card{padding:16px}
-    .account-details{
-        grid-template-columns:1fr;
-        gap:14px;
-    }
+    .account-details{grid-template-columns:1fr;gap:14px}
 }
 </style>
 </head>
@@ -709,7 +179,6 @@ button{cursor:pointer}
                 <div class="brand-tagline">Stay Connected. Stay Ahead.</div>
             </div>
         </a>
-
         <div class="nav-right">
             <span class="dashboard-label">Customer Dashboard</span>
             <div class="avatar" id="profileAvatar">--</div>
@@ -721,33 +190,24 @@ button{cursor:pointer}
 
     <div id="notice" class="notice" role="status" aria-live="polite"></div>
 
-    <!-- TEMPORARY WIFI DIAGNOSTIC PANEL -->
     <section class="diagnostic-card" id="wifiDiagnostics">
         <div class="diagnostic-heading">
             <i class="fa-solid fa-stethoscope"></i>
             WiFi Connection Diagnostics
         </div>
-
         <p class="diagnostic-intro">
             This information helps identify subscription and router
             provisioning problems. WiFi passwords and secret keys
             are never displayed here.
         </p>
-
         <div class="diagnostic-content" id="wifiDiagnosticContent">
             Waiting for diagnostic information...
         </div>
-
         <div class="diagnostic-actions">
-            <button type="button"
-                    class="diagnostic-button"
-                    id="copyDiagnosticButton">
+            <button type="button" class="diagnostic-button" id="copyDiagnosticButton">
                 <i class="fa-regular fa-copy"></i> Copy Diagnostics
             </button>
-
-            <button type="button"
-                    class="diagnostic-button secondary"
-                    id="hideDiagnosticButton">
+            <button type="button" class="diagnostic-button secondary" id="hideDiagnosticButton">
                 Hide Diagnostics
             </button>
         </div>
@@ -758,7 +218,6 @@ button{cursor:pointer}
             <h1>Hello, <span id="customerName">Customer</span> 👋</h1>
             <p>Welcome to your internet dashboard. Manage your subscription and stay connected.</p>
         </div>
-
         <a href="buy_data.html" class="primary-button">
             <i class="fa-solid fa-plus"></i> Buy Data
         </a>
@@ -776,14 +235,12 @@ button{cursor:pointer}
                             subscription payment
                         </div>
                     </div>
-
                     <div class="status-pill" id="subscriptionStatus">
                         <span class="status-dot"></span> Active
                     </div>
                 </div>
 
                 <div class="countdown-heading">Time Remaining</div>
-
                 <div class="countdown">
                     <div class="countdown-item">
                         <div class="countdown-number" id="days">00</div>
@@ -814,22 +271,14 @@ button{cursor:pointer}
                 </div>
 
                 <div class="subscription-dates">
-                    <div class="date-item">
-                        ACTIVATED ON
-                        <strong id="activationDate">--</strong>
-                    </div>
-                    <div class="date-item">
-                        EXPIRES ON
-                        <strong id="expiryDate">--</strong>
-                    </div>
+                    <div class="date-item">ACTIVATED ON<strong id="activationDate">--</strong></div>
+                    <div class="date-item">EXPIRES ON<strong id="expiryDate">--</strong></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="emptySubscriptionSection"
-             class="empty-subscription"
-             style="display:none;">
+    <section id="emptySubscriptionSection" class="empty-subscription" style="display:none;">
         <div class="empty-icon"><i class="fa-solid fa-wifi"></i></div>
         <h2>No Active Subscription</h2>
         <p>You currently do not have an active internet subscription. Purchase a package to get connected.</p>
@@ -840,20 +289,17 @@ button{cursor:pointer}
 
     <section>
         <h2 class="section-heading">Subscription Overview</h2>
-
         <div class="overview-grid">
             <div class="overview-card">
                 <div class="overview-icon"><i class="fa-regular fa-clock"></i></div>
                 <div class="overview-label">Package Duration</div>
                 <div class="overview-value" id="overviewDuration">--</div>
             </div>
-
             <div class="overview-card">
                 <div class="overview-icon"><i class="fa-solid fa-hourglass-half"></i></div>
                 <div class="overview-label">Time Remaining</div>
                 <div class="overview-value" id="overviewRemaining">--</div>
             </div>
-
             <div class="overview-card">
                 <div class="overview-icon"><i class="fa-solid fa-calendar-check"></i></div>
                 <div class="overview-label">Last Purchase</div>
@@ -864,27 +310,23 @@ button{cursor:pointer}
 
     <section class="pricing-section">
         <h2 class="section-heading">Choose Your Internet Package</h2>
-
         <div class="pricing-grid">
             <div class="price-card">
                 <div class="price-duration">12 Hours Access</div>
                 <div class="price-amount">GH₵3<small>.00</small></div>
                 <a href="buy_data.html" class="price-button">Buy Package</a>
             </div>
-
             <div class="price-card featured">
                 <div class="best-value">BEST VALUE</div>
                 <div class="price-duration">24 Hours Access</div>
                 <div class="price-amount">GH₵5<small>.00</small></div>
                 <a href="buy_data.html" class="price-button">Buy Package</a>
             </div>
-
             <div class="price-card">
                 <div class="price-duration">48 Hours Access</div>
                 <div class="price-amount">GH₵10<small>.00</small></div>
                 <a href="buy_data.html" class="price-button">Buy Package</a>
             </div>
-
             <div class="price-card">
                 <div class="price-duration">88 Hours Access</div>
                 <div class="price-amount">GH₵20<small>.00</small></div>
@@ -908,33 +350,26 @@ button{cursor:pointer}
 
     <section class="account-card">
         <h2 class="section-heading">Account Information</h2>
-
         <div class="account-details">
             <div>
                 <div class="account-detail-label">Full Name</div>
                 <div class="account-detail-value" id="accountName">--</div>
             </div>
-
             <div>
                 <div class="account-detail-label">Phone Number</div>
                 <div class="account-detail-value" id="accountPhone">--</div>
             </div>
-
             <div>
                 <div class="account-detail-label">Email Address</div>
                 <div class="account-detail-value" id="accountEmail">--</div>
             </div>
-
             <div>
                 <div class="account-detail-label">Account Status</div>
                 <div class="account-detail-value">Registered Customer</div>
             </div>
         </div>
-
         <div class="account-actions">
-            <button type="button"
-                    class="logout-button"
-                    id="logoutButton">
+            <button type="button" class="logout-button" id="logoutButton">
                 <i class="fa-solid fa-right-from-bracket"></i> Sign Out
             </button>
         </div>
@@ -944,8 +379,7 @@ button{cursor:pointer}
 
 <footer class="footer">
     © <span id="currentYear"></span>
-    <strong>Asante Mampong WiFi</strong>.
-    All rights reserved.
+    <strong>Asante Mampong WiFi</strong>. All rights reserved.
 </footer>
 
 <script>
@@ -955,8 +389,7 @@ button{cursor:pointer}
 // 1. CONFIGURATION
 // =====================================================
 
-const SUPABASE_URL =
-    "https://rpbzpsxaozsqqfwjmlps.supabase.co";
+const SUPABASE_URL = "https://rpbzpsxaozsqqfwjmlps.supabase.co";
 
 const SUPABASE_KEY =
     "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
@@ -967,8 +400,7 @@ const DASHBOARD_ENDPOINT =
 const ACCOUNT_AUTH_ENDPOINT =
     SUPABASE_URL + "/functions/v1/account-auth";
 
-const HOTSPOT_STORAGE_KEY =
-    "mampong_hotspot_context";
+const HOTSPOT_STORAGE_KEY = "mampong_hotspot_context";
 
 const accountToken =
     sessionStorage.getItem("lerynova_session");
@@ -1000,17 +432,12 @@ function wait(ms) {
 
 function formatMoney(amount) {
     const value = Number(amount);
-
-    return Number.isFinite(value)
-        ? "GH₵" + value.toFixed(2)
-        : "GH₵0.00";
+    return Number.isFinite(value) ? "GH₵" + value.toFixed(2) : "GH₵0.00";
 }
 
 function formatDate(value) {
     if (!value) return "--";
-
     const date = new Date(value);
-
     if (Number.isNaN(date.getTime())) return "--";
 
     return date.toLocaleString("en-GH", {
@@ -1024,9 +451,7 @@ function formatDate(value) {
 
 function formatShortDate(value) {
     if (!value) return "--";
-
     const date = new Date(value);
-
     if (Number.isNaN(date.getTime())) return "--";
 
     return date.toLocaleDateString("en-GH", {
@@ -1045,24 +470,14 @@ function getInitials(name) {
         return parts[0].substring(0, 2).toUpperCase();
     }
 
-    return (
-        parts[0][0] +
-        parts[parts.length - 1][0]
-    ).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
 function formatDuration(hours) {
     const duration = Number(hours);
 
-    if (!Number.isFinite(duration) || duration <= 0) {
-        return "--";
-    }
-
-    if (duration < 24) {
-        return duration + (
-            duration === 1 ? " Hour" : " Hours"
-        );
-    }
+    if (!Number.isFinite(duration) || duration <= 0) return "--";
+    if (duration < 24) return duration + (duration === 1 ? " Hour" : " Hours");
 
     const days = Math.floor(duration / 24);
     const remainingHours = duration % 24;
@@ -1073,18 +488,13 @@ function formatDuration(hours) {
 }
 
 function formatRemaining(seconds) {
-    const total = Math.max(
-        0,
-        Math.floor(Number(seconds) || 0)
-    );
-
+    const total = Math.max(0, Math.floor(Number(seconds) || 0));
     const days = Math.floor(total / 86400);
     const hours = Math.floor((total % 86400) / 3600);
     const minutes = Math.floor((total % 3600) / 60);
 
     if (days > 0) return days + "d " + hours + "h";
     if (hours > 0) return hours + "h " + minutes + "m";
-
     return minutes + "m";
 }
 
@@ -1094,7 +504,6 @@ function formatRemaining(seconds) {
 
 function showNotice(message, type = "error", retry = false) {
     const notice = element("notice");
-
     if (!notice) return;
 
     notice.className = "notice " + type;
@@ -1102,15 +511,11 @@ function showNotice(message, type = "error", retry = false) {
 
     if (retry) {
         const button = document.createElement("button");
-
         button.type = "button";
         button.textContent = "Retry WiFi Connection";
 
         button.addEventListener("click", async () => {
-            if (hotspotAuthenticationStarted || signingOut) {
-                return;
-            }
-
+            if (hotspotAuthenticationStarted || signingOut) return;
             hotspotAuthenticationStarted = false;
             await authenticateMikroTik();
         });
@@ -1122,7 +527,6 @@ function showNotice(message, type = "error", retry = false) {
 
 function hideNotice() {
     const notice = element("notice");
-
     if (!notice) return;
 
     notice.className = "notice";
@@ -1136,16 +540,12 @@ function showWifiDiagnostic(data) {
     if (!panel || !content) return;
 
     lastDiagnosticData = data;
-
     panel.style.display = "block";
-
-    // textContent prevents HTML injection from backend messages.
     content.textContent = JSON.stringify(data, null, 2);
 }
 
 function hideWifiDiagnostic() {
     const panel = element("wifiDiagnostics");
-
     if (panel) panel.style.display = "none";
 }
 
@@ -1163,16 +563,9 @@ element("copyDiagnosticButton").addEventListener(
 
         try {
             await navigator.clipboard.writeText(text);
-
-            showNotice(
-                "Diagnostic information copied. You can now send it to support.",
-                "success"
-            );
+            showNotice("Diagnostic information copied. You can now send it to support.", "success");
         } catch {
-            showNotice(
-                "Your browser could not copy the diagnostic information. Please select and copy it manually.",
-                "info"
-            );
+            showNotice("Your browser could not copy the diagnostic information. Please select and copy it manually.", "info");
         }
     }
 );
@@ -1198,7 +591,8 @@ function signOut() {
  * false = server confirmed invalid/expired session
  * null  = verification could not be completed
  *
- * Temporary errors never automatically delete the session.
+ * This request intentionally does not send the custom
+ * customer token in the Authorization header.
  */
 
 async function verifyAccountSession() {
@@ -1225,18 +619,11 @@ async function verifyAccountSession() {
             return null;
         }
 
-        if (
-            response.status === 401 ||
-            response.status === 403
-        ) {
+        if (response.status === 401 || response.status === 403) {
             return false;
         }
 
-        if (
-            response.ok &&
-            result.success === true &&
-            result.user
-        ) {
+        if (response.ok && result.success === true && result.user) {
             return true;
         }
 
@@ -1291,9 +678,7 @@ const hotspotContext = getHotspotContext();
 
 function decodeRouterOSBytes(value, fieldName) {
     if (typeof value !== "string" || !value.length) {
-        throw new Error(
-            "The router did not provide " + fieldName + "."
-        );
+        throw new Error("The router did not provide " + fieldName + ".");
     }
 
     if (
@@ -1303,10 +688,7 @@ function decodeRouterOSBytes(value, fieldName) {
         const output = new Uint8Array(16);
 
         for (let i = 0; i < 16; i++) {
-            output[i] = parseInt(
-                value.substring(i * 2, i * 2 + 2),
-                16
-            );
+            output[i] = parseInt(value.substring(i * 2, i * 2 + 2), 16);
         }
 
         return output;
@@ -1319,18 +701,13 @@ function decodeRouterOSBytes(value, fieldName) {
             const octal = value.substring(i + 1, i + 4);
 
             if (!/^[0-7]{3}$/.test(octal)) {
-                throw new Error(
-                    "The router " + fieldName +
-                    " contains an invalid octal escape."
-                );
+                throw new Error("The router " + fieldName + " contains an invalid octal escape.");
             }
 
             const byte = parseInt(octal, 8);
 
             if (byte < 0 || byte > 255) {
-                throw new Error(
-                    "Invalid router " + fieldName + "."
-                );
+                throw new Error("Invalid router " + fieldName + ".");
             }
 
             output.push(byte);
@@ -1341,9 +718,7 @@ function decodeRouterOSBytes(value, fieldName) {
         const byte = value.charCodeAt(i);
 
         if (byte > 255) {
-            throw new Error(
-                "Invalid router " + fieldName + "."
-            );
+            throw new Error("Invalid router " + fieldName + ".");
         }
 
         output.push(byte);
@@ -1351,16 +726,14 @@ function decodeRouterOSBytes(value, fieldName) {
     }
 
     if (!output.length) {
-        throw new Error(
-            "The router " + fieldName + " is empty."
-        );
+        throw new Error("The router " + fieldName + " is empty.");
     }
 
     return new Uint8Array(output);
 }
 
 // =====================================================
-// 7. MD5 IMPLEMENTATION FOR MIKROTIK HTTP-CHAP
+// 7. MD5 FOR MIKROTIK HTTP-CHAP
 // =====================================================
 
 function md5Bytes(message) {
@@ -1378,12 +751,7 @@ function md5Bytes(message) {
     const bitLength = bytes.length * 8;
 
     view.setUint32(length - 8, bitLength >>> 0, true);
-
-    view.setUint32(
-        length - 4,
-        Math.floor(bitLength / 4294967296),
-        true
-    );
+    view.setUint32(length - 4, Math.floor(bitLength / 4294967296), true);
 
     const shifts = [
         7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
@@ -1394,9 +762,7 @@ function md5Bytes(message) {
 
     const constants = Array.from(
         {length:64},
-        (_,i) => Math.floor(
-            Math.abs(Math.sin(i + 1)) * 4294967296
-        ) >>> 0
+        (_,i) => Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0
     );
 
     let a0 = 0x67452301;
@@ -1405,20 +771,14 @@ function md5Bytes(message) {
     let d0 = 0x10325476;
 
     function rotateLeft(value, amount) {
-        return (
-            (value << amount) |
-            (value >>> (32 - amount))
-        );
+        return (value << amount) | (value >>> (32 - amount));
     }
 
     for (let offset = 0; offset < length; offset += 64) {
         const words = [];
 
         for (let i = 0; i < 16; i++) {
-            words[i] = view.getUint32(
-                offset + i * 4,
-                true
-            );
+            words[i] = view.getUint32(offset + i * 4, true);
         }
 
         let A = a0;
@@ -1445,18 +805,11 @@ function md5Bytes(message) {
             }
 
             const previousD = D;
-
             D = C;
             C = B;
 
-            const sum = (
-                A + F + constants[i] + words[g]
-            ) >>> 0;
-
-            B = (
-                B + rotateLeft(sum, shifts[i])
-            ) >>> 0;
-
+            const sum = (A + F + constants[i] + words[g]) >>> 0;
+            B = (B + rotateLeft(sum, shifts[i])) >>> 0;
             A = previousD;
         }
 
@@ -1470,43 +823,25 @@ function md5Bytes(message) {
         let output = "";
 
         for (let i = 0; i < 4; i++) {
-            output += (
-                (word >>> (i * 8)) & 255
-            ).toString(16).padStart(2, "0");
+            output += ((word >>> (i * 8)) & 255).toString(16).padStart(2, "0");
         }
 
         return output;
     }
 
-    return (
-        wordToHex(a0) +
-        wordToHex(b0) +
-        wordToHex(c0) +
-        wordToHex(d0)
-    );
+    return wordToHex(a0) + wordToHex(b0) + wordToHex(c0) + wordToHex(d0);
 }
 
 function createChapResponse(chapId, chapChallenge, password) {
-    const idBytes = decodeRouterOSBytes(
-        chapId,
-        "CHAP ID"
-    );
-
-    const challengeBytes = decodeRouterOSBytes(
-        chapChallenge,
-        "CHAP challenge"
-    );
+    const idBytes = decodeRouterOSBytes(chapId, "CHAP ID");
+    const challengeBytes = decodeRouterOSBytes(chapChallenge, "CHAP challenge");
 
     if (idBytes.length !== 1) {
-        throw new Error(
-            "The router CHAP ID must contain exactly one byte."
-        );
+        throw new Error("The router CHAP ID must contain exactly one byte.");
     }
 
     if (challengeBytes.length !== 16) {
-        throw new Error(
-            "The router CHAP challenge must contain exactly 16 bytes. Reconnect to WiFi."
-        );
+        throw new Error("The router CHAP challenge must contain exactly 16 bytes. Reconnect to WiFi.");
     }
 
     const passwordBytes = new TextEncoder().encode(password);
@@ -1517,11 +852,7 @@ function createChapResponse(chapId, chapChallenge, password) {
 
     combined.set(idBytes, 0);
     combined.set(passwordBytes, 1);
-
-    combined.set(
-        challengeBytes,
-        1 + passwordBytes.length
-    );
+    combined.set(challengeBytes, 1 + passwordBytes.length);
 
     return md5Bytes(combined);
 }
@@ -1545,17 +876,11 @@ function renderCustomer(customer) {
 // =====================================================
 
 function getEstimatedServerTime() {
-    if (
-        serverTimeAtResponse === null ||
-        browserTimeAtResponse === null
-    ) {
+    if (serverTimeAtResponse === null || browserTimeAtResponse === null) {
         return Date.now();
     }
 
-    return (
-        serverTimeAtResponse +
-        (Date.now() - browserTimeAtResponse)
-    );
+    return serverTimeAtResponse + (Date.now() - browserTimeAtResponse);
 }
 
 function updateCountdown() {
@@ -1578,10 +903,7 @@ function updateCountdown() {
     setText("minutes", String(minutes).padStart(2, "0"));
     setText("seconds", String(seconds).padStart(2, "0"));
 
-    const totalDuration = Math.max(
-        1,
-        subscriptionExpiry - subscriptionStart
-    );
+    const totalDuration = Math.max(1, subscriptionExpiry - subscriptionStart);
 
     const elapsed = Math.max(
         0,
@@ -1596,32 +918,22 @@ function updateCountdown() {
     const progressFill = element("progressFill");
 
     if (progressFill) {
-        progressFill.style.width =
-            percentage.toFixed(2) + "%";
+        progressFill.style.width = percentage.toFixed(2) + "%";
     }
 
-    setText(
-        "progressPercentage",
-        Math.round(percentage) + "%"
-    );
+    setText("progressPercentage", Math.round(percentage) + "%");
 
     setText(
         "overviewRemaining",
-        remaining > 0
-            ? formatRemaining(remaining)
-            : "Expired"
+        remaining > 0 ? formatRemaining(remaining) : "Expired"
     );
 
     if (remaining <= 0) {
         const status = element("subscriptionStatus");
 
         if (status) {
-            status.innerHTML =
-                '<span class="status-dot"></span> Expired';
-
-            status.style.background =
-                "rgba(220,83,83,.2)";
-
+            status.innerHTML = '<span class="status-dot"></span> Expired';
+            status.style.background = "rgba(220,83,83,.2)";
             status.style.color = "#ffb0b0";
         }
 
@@ -1675,7 +987,6 @@ function renderSubscription(subscription) {
 
         subscriptionStart = null;
         subscriptionExpiry = null;
-
         return;
     }
 
@@ -1687,45 +998,22 @@ function renderSubscription(subscription) {
 
     setText(
         "packageName",
-        subscription.package_name ||
-        subscription.package_id ||
-        "Internet Package"
+        subscription.package_name || subscription.package_id || "Internet Package"
     );
 
-    setText(
-        "subscriptionAmount",
-        formatMoney(subscription.amount_ghs)
-    );
+    setText("subscriptionAmount", formatMoney(subscription.amount_ghs));
 
     const status = element("subscriptionStatus");
-
-    status.innerHTML =
-        '<span class="status-dot"></span> Active';
-
+    status.innerHTML = '<span class="status-dot"></span> Active';
     status.style.background = "";
     status.style.color = "";
 
-    setText(
-        "activationDate",
-        formatDate(subscription.starts_at)
-    );
-
-    setText(
-        "expiryDate",
-        formatDate(subscription.expires_at)
-    );
-
-    setText(
-        "overviewDuration",
-        formatDuration(subscription.duration_hours)
-    );
+    setText("activationDate", formatDate(subscription.starts_at));
+    setText("expiryDate", formatDate(subscription.expires_at));
+    setText("overviewDuration", formatDuration(subscription.duration_hours));
 
     updateCountdown();
-
-    countdownInterval = setInterval(
-        updateCountdown,
-        1000
-    );
+    countdownInterval = setInterval(updateCountdown, 1000);
 }
 
 // =====================================================
@@ -1742,15 +1030,12 @@ function renderPayments(payments) {
 
     setText(
         "overviewLastPurchase",
-        formatShortDate(
-            latestPayment.paid_at ||
-            latestPayment.verified_at
-        )
+        formatShortDate(latestPayment.paid_at || latestPayment.verified_at)
     );
 }
 
 // =====================================================
-// 12. GET HOTSPOT STATUS AND DIAGNOSTICS
+// 12. GET HOTSPOT STATUS
 // =====================================================
 
 async function getHotspotCredentials() {
@@ -1760,11 +1045,20 @@ async function getHotspotCredentials() {
     try {
         response = await fetch(ACCOUNT_AUTH_ENDPOINT, {
             method: "POST",
+
+            /*
+             * IMPORTANT:
+             * Do not send the custom customer session token
+             * as a Supabase Bearer JWT.
+             *
+             * The Edge Function verifies the custom token
+             * from the JSON request body below.
+             */
             headers: {
-                "Authorization": "Bearer " + accountToken,
                 "apikey": SUPABASE_KEY,
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify({
                 action: "hotspot_status",
                 token: accountToken
@@ -1775,11 +1069,12 @@ async function getHotspotCredentials() {
         showWifiDiagnostic({
             operation: "hotspot_status",
             network_error: true,
-            message: error.message || "Network request failed."
+            message: error.message || "Network request failed.",
+            checked_at: new Date().toISOString()
         });
 
         throw new Error(
-            "Unable to reach the WiFi account service. Check your internet connection and retry."
+            "Unable to reach the WiFi account service. Check your connection and retry."
         );
     }
 
@@ -1791,7 +1086,8 @@ async function getHotspotCredentials() {
             operation: "hotspot_status",
             http_status: response.status,
             response_valid_json: false,
-            message: "The server did not return valid JSON."
+            message: "The server did not return valid JSON.",
+            checked_at: new Date().toISOString()
         });
 
         throw new Error(
@@ -1801,16 +1097,11 @@ async function getHotspotCredentials() {
 
     const hotspot = result?.hotspot || {};
 
-    /*
-     * Never display actual credentials.
-     * Only report whether they are available.
-     */
-
     const diagnostic = {
         operation: "hotspot_status",
         http_status: response.status,
         response_success: result?.success === true,
-        backend_message: result?.message || null,
+        backend_message: result?.message || result?.error || null,
         hotspot_status: hotspot.status || null,
         hotspot_message: hotspot.message || null,
 
@@ -1829,10 +1120,7 @@ async function getHotspotCredentials() {
         checked_at: new Date().toISOString()
     };
 
-    if (
-        response.status === 401 ||
-        response.status === 403
-    ) {
+    if (response.status === 401 || response.status === 403) {
         const sessionValid = await verifyAccountSession();
 
         diagnostic.session_verification =
@@ -1895,26 +1183,20 @@ async function authenticateMikroTik() {
             "Your dashboard has not loaded successfully yet. Please resolve the dashboard connection issue before connecting to WiFi.",
             "error"
         );
-
         return;
     }
 
     hotspotAuthenticationStarted = true;
 
-    const {
-        login_url,
-        chap_id,
-        chap_challenge
-    } = hotspotContext;
+    const {login_url, chap_id, chap_challenge} = hotspotContext;
 
     if (!login_url || !chap_id || !chap_challenge) {
         hotspotAuthenticationStarted = false;
 
         showNotice(
-            "The WiFi login information is incomplete. Please disconnect and reconnect to the WiFi network to obtain a fresh router challenge.",
+            "The WiFi login information is incomplete. Please disconnect and reconnect to WiFi to obtain a fresh router challenge.",
             "error"
         );
-
         return;
     }
 
@@ -1922,15 +1204,9 @@ async function authenticateMikroTik() {
 
     try {
         routerLogin = new URL(login_url);
-
     } catch {
         hotspotAuthenticationStarted = false;
-
-        showNotice(
-            "Invalid MikroTik login address. Please reconnect to WiFi.",
-            "error"
-        );
-
+        showNotice("Invalid MikroTik login address. Please reconnect to WiFi.", "error");
         return;
     }
 
@@ -1950,35 +1226,19 @@ async function authenticateMikroTik() {
             "The router login address could not be verified. Please reconnect to WiFi.",
             "error"
         );
-
         return;
     }
 
-    // Validate the router challenge.
-
     try {
-        const idBytes = decodeRouterOSBytes(
-            chap_id,
-            "CHAP ID"
-        );
+        const idBytes = decodeRouterOSBytes(chap_id, "CHAP ID");
+        const challengeBytes = decodeRouterOSBytes(chap_challenge, "CHAP challenge");
 
-        const challengeBytes = decodeRouterOSBytes(
-            chap_challenge,
-            "CHAP challenge"
-        );
-
-        if (
-            idBytes.length !== 1 ||
-            challengeBytes.length !== 16
-        ) {
-            throw new Error(
-                "The router security challenge is invalid."
-            );
+        if (idBytes.length !== 1 || challengeBytes.length !== 16) {
+            throw new Error("The router security challenge is invalid.");
         }
 
     } catch (error) {
         hotspotAuthenticationStarted = false;
-
         sessionStorage.removeItem(HOTSPOT_STORAGE_KEY);
 
         showNotice(
@@ -1986,12 +1246,10 @@ async function authenticateMikroTik() {
             " Please disconnect and reconnect to Asante Mampong WiFi to obtain a fresh challenge.",
             "error"
         );
-
         return;
     }
 
-    const attemptKey =
-        "mampong_chap_attempt_" + chap_challenge;
+    const attemptKey = "mampong_chap_attempt_" + chap_challenge;
 
     if (sessionStorage.getItem(attemptKey)) {
         hotspotAuthenticationStarted = false;
@@ -2000,7 +1258,6 @@ async function authenticateMikroTik() {
             "This router login challenge has already been submitted. Please reconnect to WiFi to obtain a new security challenge.",
             "info"
         );
-
         return;
     }
 
@@ -2014,28 +1271,17 @@ async function authenticateMikroTik() {
         let latestStatus = "";
         let latestMessage = "";
 
-        /*
-         * Allow up to 30 seconds for provisioning.
-         * Pending status does not invalidate customer login.
-         */
-
         for (let attempt = 0; attempt < 10; attempt++) {
             const hotspotResult = await getHotspotCredentials();
 
-            latestStatus = String(
-                hotspotResult.status || ""
-            ).toLowerCase();
-
+            latestStatus = String(hotspotResult.status || "").toLowerCase();
             latestMessage = hotspotResult.message || "";
 
             if (latestStatus === "active") {
                 credentials = hotspotResult.hotspot || null;
             }
 
-            if (
-                credentials?.username &&
-                credentials?.password
-            ) {
+            if (credentials?.username && credentials?.password) {
                 break;
             }
 
@@ -2057,10 +1303,7 @@ async function authenticateMikroTik() {
             }
         }
 
-        if (
-            !credentials?.username ||
-            !credentials?.password
-        ) {
+        if (!credentials?.username || !credentials?.password) {
             hotspotAuthenticationStarted = false;
 
             if (latestStatus === "payment_required") {
@@ -2068,7 +1311,6 @@ async function authenticateMikroTik() {
                     "You do not currently have an active WiFi subscription. Please purchase a package.",
                     "error"
                 );
-
                 return;
             }
 
@@ -2079,7 +1321,6 @@ async function authenticateMikroTik() {
                     "error",
                     true
                 );
-
                 return;
             }
 
@@ -2089,11 +1330,8 @@ async function authenticateMikroTik() {
                 "info",
                 true
             );
-
             return;
         }
-
-        // Calculate RouterOS HTTP-CHAP response.
 
         const responseHash = createChapResponse(
             chap_id,
@@ -2102,8 +1340,8 @@ async function authenticateMikroTik() {
         );
 
         const destination =
-            window.location.origin +
-            window.location.pathname;
+            hotspotContext.original_url ||
+            (window.location.origin + window.location.pathname);
 
         const form = document.createElement("form");
 
@@ -2119,21 +1357,16 @@ async function authenticateMikroTik() {
 
         for (const [name, value] of Object.entries(fields)) {
             const input = document.createElement("input");
-
             input.type = "hidden";
             input.name = name;
             input.value = value;
-
             form.appendChild(input);
         }
 
         sessionStorage.setItem(attemptKey, "submitted");
-
         sessionStorage.removeItem(HOTSPOT_STORAGE_KEY);
 
         document.body.appendChild(form);
-
-        // RouterOS requires a browser form POST.
         form.submit();
 
     } catch (error) {
@@ -2141,9 +1374,7 @@ async function authenticateMikroTik() {
 
         console.error(
             "MikroTik authentication error:",
-            error instanceof Error
-                ? error.message
-                : "Unknown error"
+            error instanceof Error ? error.message : "Unknown error"
         );
 
         if (signingOut) return;
@@ -2172,6 +1403,11 @@ async function loadDashboard() {
         const response = await fetch(DASHBOARD_ENDPOINT, {
             method: "POST",
             headers: {
+                /*
+                 * Keep this header for paystack-payment.
+                 * That function uses the custom session token
+                 * through its own authentication logic.
+                 */
                 "Authorization": "Bearer " + accountToken,
                 "apikey": SUPABASE_KEY,
                 "Content-Type": "application/json"
@@ -2185,11 +1421,8 @@ async function loadDashboard() {
 
         try {
             result = await response.json();
-
         } catch {
-            throw new Error(
-                "The server returned an invalid response."
-            );
+            throw new Error("The server returned an invalid response.");
         }
 
         if (
@@ -2226,9 +1459,7 @@ async function loadDashboard() {
         }
 
         if (!result.customer) {
-            throw new Error(
-                "Your customer account information could not be found."
-            );
+            throw new Error("Your customer account information could not be found.");
         }
 
         serverTimeAtResponse = result.server_time
@@ -2242,7 +1473,6 @@ async function loadDashboard() {
         browserTimeAtResponse = Date.now();
 
         renderCustomer(result.customer);
-
         renderSubscription(result.subscription || null);
 
         renderPayments(
@@ -2257,7 +1487,6 @@ async function loadDashboard() {
         );
 
         dashboardLoadedSuccessfully = true;
-
         hideNotice();
 
         return true;
@@ -2265,9 +1494,7 @@ async function loadDashboard() {
     } catch (error) {
         console.error(
             "Dashboard loading error:",
-            error instanceof Error
-                ? error.message
-                : "Unknown error"
+            error instanceof Error ? error.message : "Unknown error"
         );
 
         dashboardLoadedSuccessfully = false;
@@ -2277,8 +1504,6 @@ async function loadDashboard() {
                 ? error.message
                 : "Unable to connect to the server. Please refresh."
         );
-
-        // Preserve saved customer information.
 
         const savedUser = sessionStorage.getItem("loggedInUser");
 
@@ -2291,7 +1516,6 @@ async function loadDashboard() {
                     phone: user.phone || "",
                     email: user.email || ""
                 });
-
             } catch {
                 // Ignore invalid saved information.
             }
@@ -2316,9 +1540,7 @@ async function startDashboard() {
 
     const dashboardLoaded = await loadDashboard();
 
-    if (!dashboardLoaded || signingOut) {
-        return;
-    }
+    if (!dashboardLoaded || signingOut) return;
 
     if (hotspotContext) {
         await authenticateMikroTik();
@@ -2330,6 +1552,8 @@ async function startDashboard() {
 // =====================================================
 
 setText("currentYear", new Date().getFullYear());
+
+element("logoutButton").addEventListener("click", signOut);
 
 startDashboard();
 
