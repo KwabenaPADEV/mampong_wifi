@@ -14,144 +14,784 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-:root{
---navy:#10243a;--navy-light:#1c354d;--green:#16a875;
---green-dark:#10885e;--green-soft:#eaf8f1;
---text:#202c38;--muted:#788694;--border:#e8edf1;
---background:#f5f7f9;--white:#fff;--red:#dc5353;
---shadow:0 8px 28px rgba(16,36,58,.055)
+:root {
+    --navy: #10243a;
+    --navy-light: #1c354d;
+    --green: #16a875;
+    --green-dark: #10885e;
+    --green-soft: #eaf8f1;
+    --text: #202c38;
+    --muted: #788694;
+    --border: #e8edf1;
+    --background: #f5f7f9;
+    --white: #ffffff;
+    --red: #dc5353;
+    --shadow: 0 8px 28px rgba(16, 36, 58, .055);
 }
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'DM Sans',sans-serif;background:var(--background);color:var(--text);min-height:100vh}
-button,a{font:inherit}a{text-decoration:none;color:inherit}button{cursor:pointer}
 
-.navbar{width:100%;background:white;border-bottom:1px solid var(--border)}
-.navbar-inner{max-width:1120px;min-height:76px;padding:12px 22px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{width:45px;height:45px;border-radius:13px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:21px}
-.brand-name{font-family:'Manrope',sans-serif;font-size:14px;font-weight:800;color:var(--navy);letter-spacing:.3px}
-.brand-tagline{font-size:11px;color:var(--muted);margin-top:3px}
-.nav-right{display:flex;align-items:center;gap:13px}
-.dashboard-label{font-size:13px;color:var(--muted);font-weight:600}
-.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:var(--green-soft);color:var(--green-dark);font-weight:800;font-size:14px}
-
-.container{width:min(1080px,calc(100% - 36px));margin:35px auto 55px}
-.welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:27px}
-.welcome h1{font-family:'Manrope',sans-serif;font-size:clamp(23px,4vw,30px);color:var(--navy);font-weight:800;letter-spacing:-.8px}
-.welcome p{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.6}
-.primary-button{border:none;border-radius:9px;background:var(--green);color:white;padding:12px 19px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:700;transition:.2s;white-space:nowrap}
-.primary-button:hover{background:var(--green-dark);transform:translateY(-1px)}
-
-.subscription-card{position:relative;overflow:hidden;border-radius:18px;padding:30px;background:linear-gradient(125deg,#10243a,#173953);color:white;box-shadow:0 12px 32px rgba(16,36,58,.13);margin-bottom:30px}
-.subscription-card:before,.subscription-card:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.07);border-radius:50%;pointer-events:none}
-.subscription-card:before{width:330px;height:330px;right:-90px;top:-180px}
-.subscription-card:after{width:230px;height:230px;right:-40px;top:-130px}
-.subscription-content{position:relative;z-index:1}
-.subscription-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
-.eyebrow{color:rgba(255,255,255,.65);font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
-.package-name{font-family:'Manrope',sans-serif;font-size:24px;font-weight:800;margin-top:9px}
-.subscription-amount{font-size:14px;color:rgba(255,255,255,.75);margin-top:7px}
-.subscription-amount strong{font-size:25px;color:white;margin-right:3px}
-.status-pill{display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:8px 13px;background:rgba(22,168,117,.17);color:#79e2b6;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
-.status-dot{width:7px;height:7px;background:#50d69d;border-radius:50%}
-.countdown-heading{margin-top:30px;margin-bottom:12px;font-size:11px;color:rgba(255,255,255,.65);font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:470px}
-.countdown-item{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);border-radius:11px;padding:13px 8px;text-align:center}
-.countdown-number{font-family:'Manrope',sans-serif;font-size:29px;font-weight:800;line-height:1.2}
-.countdown-label{color:rgba(255,255,255,.65);font-size:10px;margin-top:5px;text-transform:uppercase;letter-spacing:.7px}
-.progress-area{margin-top:25px}
-.progress-heading{display:flex;justify-content:space-between;gap:12px;color:rgba(255,255,255,.75);font-size:11px;margin-bottom:9px}
-.progress-track{height:7px;border-radius:20px;background:rgba(255,255,255,.15);overflow:hidden}
-.progress-fill{height:100%;width:0;background:#36d69b;border-radius:inherit;transition:width .5s ease}
-.subscription-dates{display:flex;flex-wrap:wrap;gap:30px;margin-top:22px}
-.date-item{font-size:11px;color:rgba(255,255,255,.65)}
-.date-item strong{display:block;color:white;font-size:12px;margin-top:5px}
-
-.empty-subscription{background:white;border:1px solid var(--border);border-radius:16px;padding:35px 20px;text-align:center;margin-bottom:30px;box-shadow:var(--shadow)}
-.empty-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:var(--green-soft);color:var(--green);font-size:23px;margin:0 auto 16px}
-.empty-subscription h2{font-family:'Manrope',sans-serif;color:var(--navy);font-size:19px}
-.empty-subscription p{color:var(--muted);font-size:13px;margin:8px auto 18px;line-height:1.6}
-
-.section-heading{font-family:'Manrope',sans-serif;font-size:18px;font-weight:800;color:var(--navy);margin-bottom:16px}
-.overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
-.overview-card{background:white;border:1px solid var(--border);border-radius:13px;padding:19px;box-shadow:var(--shadow);min-width:0}
-.overview-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:var(--green-soft);color:var(--green);font-size:15px;margin-bottom:15px}
-.overview-label{color:var(--muted);font-size:11px;font-weight:600}
-.overview-value{font-family:'Manrope',sans-serif;color:var(--navy);font-size:19px;font-weight:800;margin-top:5px;overflow-wrap:anywhere}
-
-.pricing-section{margin-bottom:30px}
-.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.price-card{background:white;border:1px solid var(--border);border-radius:13px;padding:20px 16px;text-align:center;position:relative;box-shadow:var(--shadow)}
-.price-card.featured{border:1.5px solid var(--green)}
-.best-value{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--green);color:white;font-size:9px;font-weight:800;border-radius:20px;padding:5px 11px;white-space:nowrap;letter-spacing:.4px}
-.price-duration{color:var(--muted);font-size:12px;font-weight:600}
-.price-amount{font-family:'Manrope',sans-serif;font-size:25px;color:var(--navy);font-weight:800;margin:10px 0 13px}
-.price-amount small{font-size:11px;color:var(--muted);font-weight:600}
-.price-button{display:block;width:100%;padding:9px 8px;border-radius:8px;background:var(--green-soft);color:var(--green-dark);font-size:11px;font-weight:800;transition:.2s}
-.price-button:hover{background:var(--green);color:white}
-.featured .price-button{background:var(--green);color:white}
-.featured .price-button:hover{background:var(--green-dark)}
-
-.info-card{display:flex;align-items:flex-start;gap:14px;background:#edf5fb;border:1px solid #dcebf5;border-radius:13px;padding:18px;margin-bottom:30px}
-.info-icon{color:#2779ad;font-size:19px;margin-top:2px}
-.info-card h3{font-size:13px;color:var(--navy);margin-bottom:6px}
-.info-card p{color:#637687;font-size:12px;line-height:1.7}
-
-.account-card{background:white;border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
-.account-details{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.account-detail-label{color:var(--muted);font-size:11px;margin-bottom:5px}
-.account-detail-value{color:var(--navy);font-size:13px;font-weight:700;overflow-wrap:anywhere}
-.account-actions{display:flex;justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
-.logout-button{border:1px solid #f0dada;background:#fff7f7;color:#c64b4b;border-radius:8px;padding:9px 14px;font-size:11px;font-weight:800}
-.logout-button:hover{background:#ffecec}
-
-.notice{display:none;border-radius:10px;padding:13px 15px;margin-bottom:20px;font-size:12px;line-height:1.6}
-.notice.error{display:block;background:#fff0f0;color:#a83f3f;border:1px solid #f3d4d4}
-.notice.info{display:block;background:#edf5fb;color:#245d83;border:1px solid #d5e8f5}
-.notice.success{display:block;background:var(--green-soft);color:var(--green-dark);border:1px solid #cdebdc}
-.notice button{display:inline-block;margin-top:9px;padding:8px 13px;border:0;border-radius:7px;background:var(--green);color:white;font-weight:700}
-
-.diagnostic-card{display:none;background:white;border:1px solid #dce5ec;border-radius:13px;padding:17px;margin-bottom:20px;box-shadow:var(--shadow)}
-.diagnostic-heading{display:flex;align-items:center;gap:9px;color:var(--navy);font-size:13px;font-weight:800;margin-bottom:10px}
-.diagnostic-heading i{color:var(--green)}
-.diagnostic-intro{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:12px}
-.diagnostic-content{background:#f5f7f9;border:1px solid var(--border);border-radius:9px;padding:12px;color:#34495a;font-family:monospace;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow-y:auto}
-.diagnostic-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.diagnostic-button{border:0;border-radius:7px;background:var(--navy);color:white;padding:9px 12px;font-size:11px;font-weight:700}
-.diagnostic-button.secondary{background:var(--green-soft);color:var(--green-dark)}
-.loading{opacity:.65;pointer-events:none}
-.footer{border-top:1px solid var(--border);background:white;padding:22px 15px;text-align:center;color:var(--muted);font-size:11px}
-.footer strong{color:var(--navy)}
-
-@media(max-width:760px){
-.container{margin-top:25px}
-.overview-grid{grid-template-columns:repeat(2,1fr)}
-.pricing-grid{grid-template-columns:repeat(2,1fr);row-gap:22px}
-.subscription-card{padding:23px 19px}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-@media(max-width:520px){
-.navbar-inner{padding:11px 15px}
-.brand-name{font-size:11px}
-.brand-tagline{font-size:10px}
-.brand-icon{width:39px;height:39px;font-size:18px}
-.dashboard-label{display:none}
-.container{width:calc(100% - 28px);margin-top:23px}
-.welcome{align-items:flex-start;flex-direction:column}
-.welcome .primary-button{width:100%}
-.subscription-top{flex-direction:column}
-.countdown{gap:7px}
-.countdown-item{padding:11px 4px}
-.countdown-number{font-size:23px}
-.countdown-label{font-size:8px}
-.subscription-dates{gap:18px}
-.overview-grid{gap:10px}
-.overview-card{padding:14px}
-.overview-value{font-size:17px}
-.pricing-grid{gap:12px;row-gap:22px}
-.price-card{padding:19px 12px 14px}
-.price-amount{font-size:22px}
-.account-card{padding:16px}
-.account-details{grid-template-columns:1fr;gap:14px}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, a { font: inherit; }
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button { cursor: pointer; }
+
+.navbar {
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
+    max-width: 1120px;
+    min-height: 76px;
+    padding: 12px 22px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: var(--green-soft);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.brand-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: .3px;
+}
+
+.brand-tagline {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.dashboard-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.container {
+    width: min(1080px, calc(100% - 36px));
+    margin: 35px auto 55px;
+}
+
+.welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+.welcome h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(23px, 4vw, 30px);
+    color: var(--navy);
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+    line-height: 1.6;
+}
+
+.primary-button {
+    border: none;
+    border-radius: 9px;
+    background: var(--green);
+    color: white;
+    padding: 12px 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.primary-button:hover {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+}
+
+.subscription-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 30px;
+    background: linear-gradient(125deg, #10243a 0%, #173953 100%);
+    color: white;
+    box-shadow: 0 12px 32px rgba(16,36,58,.13);
+    margin-bottom: 30px;
+}
+
+.subscription-card::before,
+.subscription-card::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.subscription-card::before {
+    width: 330px;
+    height: 330px;
+    right: -90px;
+    top: -180px;
+}
+
+.subscription-card::after {
+    width: 230px;
+    height: 230px;
+    right: -40px;
+    top: -130px;
+}
+
+.subscription-content {
+    position: relative;
+    z-index: 1;
+}
+
+.subscription-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.eyebrow {
+    color: rgba(255,255,255,.65);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.package-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    margin-top: 9px;
+}
+
+.subscription-amount {
+    font-size: 14px;
+    color: rgba(255,255,255,.75);
+    margin-top: 7px;
+}
+
+.subscription-amount strong {
+    font-size: 25px;
+    color: white;
+    margin-right: 3px;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 30px;
+    padding: 8px 13px;
+    background: rgba(22,168,117,.17);
+    color: #79e2b6;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #50d69d;
+    border-radius: 50%;
+}
+
+.countdown-heading {
+    margin-top: 30px;
+    margin-bottom: 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,.65);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 470px;
+}
+
+.countdown-item {
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.07);
+    border-radius: 11px;
+    padding: 13px 8px;
+    text-align: center;
+}
+
+.countdown-number {
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.countdown-label {
+    color: rgba(255,255,255,.65);
+    font-size: 10px;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+.progress-area { margin-top: 25px; }
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: rgba(255,255,255,.75);
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.progress-track {
+    height: 7px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.15);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #36d69b;
+    border-radius: inherit;
+    transition: width .5s ease;
+}
+
+.subscription-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 22px;
+}
+
+.date-item {
+    font-size: 11px;
+    color: rgba(255,255,255,.65);
+}
+
+.date-item strong {
+    display: block;
+    color: white;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.empty-subscription {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 35px 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+}
+
+.empty-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 23px;
+    margin: 0 auto 16px;
+}
+
+.empty-subscription h2 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--navy);
+    font-size: 19px;
+}
+
+.empty-subscription p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px auto 18px;
+    line-height: 1.6;
+}
+
+.section-heading {
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 16px;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.overview-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 19px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.overview-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.overview-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.overview-value {
+    font-family: 'Manrope', sans-serif;
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 800;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.pricing-section { margin-bottom: 30px; }
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.price-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px 16px;
+    text-align: center;
+    position: relative;
+    box-shadow: var(--shadow);
+}
+
+.price-card.featured { border: 1.5px solid var(--green); }
+
+.best-value {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--green);
+    color: white;
+    font-size: 9px;
+    font-weight: 800;
+    border-radius: 20px;
+    padding: 5px 11px;
+    white-space: nowrap;
+    letter-spacing: .4px;
+}
+
+.price-duration {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.price-amount {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    color: var(--navy);
+    font-weight: 800;
+    margin: 10px 0 13px;
+}
+
+.price-amount small {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.price-button {
+    display: block;
+    width: 100%;
+    padding: 9px 8px;
+    border-radius: 8px;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.price-button:hover {
+    background: var(--green);
+    color: white;
+}
+
+.featured .price-button {
+    background: var(--green);
+    color: white;
+}
+
+.featured .price-button:hover { background: var(--green-dark); }
+
+.info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #edf5fb;
+    border: 1px solid #dcebf5;
+    border-radius: 13px;
+    padding: 18px;
+    margin-bottom: 30px;
+}
+
+.info-icon {
+    color: #2779ad;
+    font-size: 19px;
+    margin-top: 2px;
+}
+
+.info-card h3 {
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.info-card p {
+    color: #637687;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.payments-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.payment-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.payment-row:last-child { border-bottom: none; }
+
+.payment-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.payment-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    color: var(--green);
+    background: var(--green-soft);
+    flex-shrink: 0;
+}
+
+.payment-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+    overflow-wrap: anywhere;
+}
+
+.payment-date {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.payment-right {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.payment-amount {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.payment-status {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--green-dark);
+    background: var(--green-soft);
+    border-radius: 20px;
+    padding: 4px 8px;
+    text-transform: uppercase;
+}
+
+.payment-status.failed,
+.payment-status.abandoned,
+.payment-status.pending {
+    color: #a66b22;
+    background: #fff5e5;
+}
+
+.no-payments {
+    padding: 24px 10px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.account-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.account-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.account-detail-label {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.account-detail-value {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.account-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.logout-button {
+    border: 1px solid #f0dada;
+    background: #fff7f7;
+    color: #c64b4b;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.logout-button:hover { background: #ffecec; }
+
+.notice {
+    display: none;
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.notice.error {
+    display: block;
+    background: #fff0f0;
+    color: #a83f3f;
+    border: 1px solid #f3d4d4;
+}
+
+.loading {
+    opacity: .65;
+    pointer-events: none;
+}
+
+.footer {
+    border-top: 1px solid var(--border);
+    background: white;
+    padding: 22px 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.footer strong { color: var(--navy); }
+
+@media (max-width: 760px) {
+    .container { margin-top: 25px; }
+
+    .overview-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 22px;
+    }
+
+    .subscription-card { padding: 23px 19px; }
+}
+
+@media (max-width: 520px) {
+    .navbar-inner { padding: 11px 15px; }
+
+    .brand-name { font-size: 11px; }
+
+    .brand-tagline { font-size: 10px; }
+
+    .brand-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 18px;
+    }
+
+    .dashboard-label { display: none; }
+
+    .container {
+        width: calc(100% - 28px);
+        margin-top: 23px;
+    }
+
+    .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome .primary-button { width: 100%; }
+
+    .subscription-top { flex-direction: column; }
+
+    .countdown { gap: 7px; }
+
+    .countdown-item { padding: 11px 4px; }
+
+    .countdown-number { font-size: 23px; }
+
+    .countdown-label { font-size: 8px; }
+
+    .subscription-dates { gap: 18px; }
+
+    .overview-grid { gap: 10px; }
+
+    .overview-card { padding: 14px; }
+
+    .overview-value { font-size: 17px; }
+
+    .pricing-grid {
+        gap: 12px;
+        row-gap: 22px;
+    }
+
+    .price-card { padding: 19px 12px 14px; }
+
+    .price-amount { font-size: 22px; }
+
+    .payments-card,
+    .account-card { padding: 16px; }
+
+    .account-details {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
 }
 </style>
 </head>
@@ -159,1084 +799,438 @@ button,a{font:inherit}a{text-decoration:none;color:inherit}button{cursor:pointer
 <body>
 
 <header class="navbar">
-<div class="navbar-inner">
-<a href="dashboard.html" class="brand">
-<div class="brand-icon"><i class="fa-solid fa-wifi"></i></div>
-<div>
-<div class="brand-name">ASANTE MAMPONG WiFi</div>
-<div class="brand-tagline">Stay Connected. Stay Ahead.</div>
-</div>
-</a>
-<div class="nav-right">
-<span class="dashboard-label">Customer Dashboard</span>
-<div class="avatar" id="profileAvatar">--</div>
-</div>
-</div>
+    <div class="navbar-inner">
+        <a href="dashboard.html" class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-wifi"></i>
+            </div>
+            <div>
+                <div class="brand-name">ASANTE MAMPONG WiFi</div>
+                <div class="brand-tagline">Stay Connected. Stay Ahead.</div>
+            </div>
+        </a>
+
+        <div class="nav-right">
+            <span class="dashboard-label">Customer Dashboard</span>
+            <div class="avatar" id="profileAvatar">--</div>
+        </div>
+    </div>
 </header>
 
 <main class="container" id="dashboardContainer">
 
-<div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <div id="notice" class="notice"></div>
 
-<section class="diagnostic-card" id="wifiDiagnostics">
-<div class="diagnostic-heading"><i class="fa-solid fa-stethoscope"></i> WiFi Connection Diagnostics</div>
-<p class="diagnostic-intro">This information helps identify subscription and router provisioning problems. WiFi passwords and secret keys are never displayed here.</p>
-<div class="diagnostic-content" id="wifiDiagnosticContent">Waiting for diagnostic information...</div>
-<div class="diagnostic-actions">
-<button type="button" class="diagnostic-button" id="copyDiagnosticButton"><i class="fa-regular fa-copy"></i> Copy Diagnostics</button>
-<button type="button" class="diagnostic-button secondary" id="hideDiagnosticButton">Hide Diagnostics</button>
-</div>
-</section>
+    <section class="welcome">
+        <div>
+            <h1>Hello, <span id="customerName">Customer</span> 👋</h1>
+            <p>Welcome to your internet dashboard. Manage your subscription and stay connected.</p>
+        </div>
 
-<section class="welcome">
-<div>
-<h1>Hello, <span id="customerName">Customer</span> 👋</h1>
-<p>Welcome to your internet dashboard. Manage your subscription and stay connected.</p>
-</div>
-<a href="buy_data.html" class="primary-button"><i class="fa-solid fa-plus"></i> Buy Data</a>
-</section>
+        <a href="buy_data.html" class="primary-button">
+            <i class="fa-solid fa-plus"></i>
+            Buy Data
+        </a>
+    </section>
 
-<section id="activeSubscriptionSection" style="display:none">
-<div class="subscription-card">
-<div class="subscription-content">
-<div class="subscription-top">
-<div>
-<div class="eyebrow">Your Current Subscription</div>
-<div class="package-name" id="packageName">Internet Package</div>
-<div class="subscription-amount"><strong id="subscriptionAmount">GH₵0.00</strong> subscription payment</div>
-</div>
-<div class="status-pill" id="subscriptionStatus"><span class="status-dot"></span> Active</div>
-</div>
+    <section id="activeSubscriptionSection" style="display:none;">
+        <div class="subscription-card">
+            <div class="subscription-content">
 
-<div class="countdown-heading">Time Remaining</div>
-<div class="countdown">
-<div class="countdown-item"><div class="countdown-number" id="days">00</div><div class="countdown-label">Days</div></div>
-<div class="countdown-item"><div class="countdown-number" id="hours">00</div><div class="countdown-label">Hours</div></div>
-<div class="countdown-item"><div class="countdown-number" id="minutes">00</div><div class="countdown-label">Minutes</div></div>
-<div class="countdown-item"><div class="countdown-number" id="seconds">00</div><div class="countdown-label">Seconds</div></div>
-</div>
+                <div class="subscription-top">
+                    <div>
+                        <div class="eyebrow">Your Current Subscription</div>
+                        <div class="package-name" id="packageName">Internet Package</div>
+                        <div class="subscription-amount">
+                            <strong id="subscriptionAmount">GH₵0.00</strong>
+                            subscription payment
+                        </div>
+                    </div>
 
-<div class="progress-area">
-<div class="progress-heading"><span>Subscription time used</span><strong id="progressPercentage">0%</strong></div>
-<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-</div>
+                    <div class="status-pill" id="subscriptionStatus">
+                        <span class="status-dot"></span>
+                        Active
+                    </div>
+                </div>
 
-<div class="subscription-dates">
-<div class="date-item">ACTIVATED ON<strong id="activationDate">--</strong></div>
-<div class="date-item">EXPIRES ON<strong id="expiryDate">--</strong></div>
-</div>
-</div>
-</div>
-</section>
+                <div class="countdown-heading">Time Remaining</div>
 
-<section id="emptySubscriptionSection" class="empty-subscription" style="display:none">
-<div class="empty-icon"><i class="fa-solid fa-wifi"></i></div>
-<h2>No Active Subscription</h2>
-<p>You currently do not have an active internet subscription. Purchase a package to get connected.</p>
-<a href="buy_data.html" class="primary-button"><i class="fa-solid fa-cart-shopping"></i> Buy Internet Data</a>
-</section>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
 
-<section>
-<h2 class="section-heading">Subscription Overview</h2>
-<div class="overview-grid">
-<div class="overview-card"><div class="overview-icon"><i class="fa-regular fa-clock"></i></div><div class="overview-label">Package Duration</div><div class="overview-value" id="overviewDuration">--</div></div>
-<div class="overview-card"><div class="overview-icon"><i class="fa-solid fa-hourglass-half"></i></div><div class="overview-label">Time Remaining</div><div class="overview-value" id="overviewRemaining">--</div></div>
-<div class="overview-card"><div class="overview-icon"><i class="fa-solid fa-calendar-check"></i></div><div class="overview-label">Last Purchase</div><div class="overview-value" id="overviewLastPurchase">--</div></div>
-</div>
-</section>
+                <div class="progress-area">
+                    <div class="progress-heading">
+                        <span>Subscription time used</span>
+                        <strong id="progressPercentage">0%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
 
-<section class="pricing-section">
-<h2 class="section-heading">Choose Your Internet Package</h2>
-<div class="pricing-grid">
-<div class="price-card"><div class="price-duration">12 Hours Access</div><div class="price-amount">GH₵3<small>.00</small></div><a href="buy_data.html" class="price-button">Buy Package</a></div>
-<div class="price-card featured"><div class="best-value">BEST VALUE</div><div class="price-duration">24 Hours Access</div><div class="price-amount">GH₵5<small>.00</small></div><a href="buy_data.html" class="price-button">Buy Package</a></div>
-<div class="price-card"><div class="price-duration">48 Hours Access</div><div class="price-amount">GH₵10<small>.00</small></div><a href="buy_data.html" class="price-button">Buy Package</a></div>
-<div class="price-card"><div class="price-duration">88 Hours Access</div><div class="price-amount">GH₵20<small>.00</small></div><a href="buy_data.html" class="price-button">Buy Package</a></div>
-</div>
-</section>
+                <div class="subscription-dates">
+                    <div class="date-item">
+                        ACTIVATED ON
+                        <strong id="activationDate">--</strong>
+                    </div>
+                    <div class="date-item">
+                        EXPIRES ON
+                        <strong id="expiryDate">--</strong>
+                    </div>
+                </div>
 
-<section class="info-card">
-<div class="info-icon"><i class="fa-solid fa-circle-info"></i></div>
-<div>
-<h3>Important Subscription Information</h3>
-<p>If you purchase another package while your current subscription is active, the new package will extend your existing subscription from its current expiry time. If your subscription has expired, the new package will start after successful payment verification.</p>
-</div>
-</section>
+            </div>
+        </div>
+    </section>
 
-<section class="account-card">
-<h2 class="section-heading">Account Information</h2>
-<div class="account-details">
-<div><div class="account-detail-label">Full Name</div><div class="account-detail-value" id="accountName">--</div></div>
-<div><div class="account-detail-label">Phone Number</div><div class="account-detail-value" id="accountPhone">--</div></div>
-<div><div class="account-detail-label">Email Address</div><div class="account-detail-value" id="accountEmail">--</div></div>
-<div><div class="account-detail-label">Account Status</div><div class="account-detail-value">Registered Customer</div></div>
-</div>
-<div class="account-actions">
-<button type="button" class="logout-button" id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
-</div>
-</section>
+    <section id="emptySubscriptionSection" class="empty-subscription" style="display:none;">
+        <div class="empty-icon">
+            <i class="fa-solid fa-wifi"></i>
+        </div>
+        <h2>No Active Subscription</h2>
+        <p>You currently do not have an active internet subscription. Purchase a package to get connected.</p>
+        <a href="buy_data.html" class="primary-button">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Buy Internet Data
+        </a>
+    </section>
+
+    <section>
+        <h2 class="section-heading">Subscription Overview</h2>
+
+        <div class="overview-grid">
+            <div class="overview-card">
+                <div class="overview-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <div class="overview-label">Package Duration</div>
+                <div class="overview-value" id="overviewDuration">--</div>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-icon">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+                <div class="overview-label">Time Remaining</div>
+                <div class="overview-value" id="overviewRemaining">--</div>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div class="overview-label">Last Purchase</div>
+                <div class="overview-value" id="overviewLastPurchase">--</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <h2 class="section-heading">Choose Your Internet Package</h2>
+
+        <div class="pricing-grid">
+
+            <div class="price-card">
+                <div class="price-duration">12 Hours Access</div>
+                <div class="price-amount">GH₵3<small>.00</small></div>
+                <a href="buy_data.html" class="price-button">Buy Package</a>
+            </div>
+
+            <div class="price-card featured">
+                <div class="best-value">BEST VALUE</div>
+                <div class="price-duration">24 Hours Access</div>
+                <div class="price-amount">GH₵5<small>.00</small></div>
+                <a href="buy_data.html" class="price-button">Buy Package</a>
+            </div>
+
+            <div class="price-card">
+                <div class="price-duration">48 Hours Access</div>
+                <div class="price-amount">GH₵10<small>.00</small></div>
+                <a href="buy_data.html" class="price-button">Buy Package</a>
+            </div>
+
+            <div class="price-card">
+                <div class="price-duration">88 Hours Access</div>
+                <div class="price-amount">GH₵20<small>.00</small></div>
+                <a href="buy_data.html" class="price-button">Buy Package</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="info-card">
+        <div class="info-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <div>
+            <h3>Important Subscription Information</h3>
+            <p>
+                Your subscription begins immediately after successful payment and continues
+                running even when you are offline. If you purchase a new package while your
+                current subscription is active, the new package will be scheduled to begin
+                after your current subscription expires.
+            </p>
+        </div>
+    </section>
+
+    <!-- Recent Payments is intentionally hidden.
+         The JavaScript safely handles the missing paymentList element. -->
+
+    <section class="account-card">
+        <h2 class="section-heading">Account Information</h2>
+
+        <div class="account-details">
+            <div>
+                <div class="account-detail-label">Full Name</div>
+                <div class="account-detail-value" id="accountName">--</div>
+            </div>
+
+            <div>
+                <div class="account-detail-label">Phone Number</div>
+                <div class="account-detail-value" id="accountPhone">--</div>
+            </div>
+
+            <div>
+                <div class="account-detail-label">Email Address</div>
+                <div class="account-detail-value" id="accountEmail">--</div>
+            </div>
+
+            <div>
+                <div class="account-detail-label">Account Status</div>
+                <div class="account-detail-value">Registered Customer</div>
+            </div>
+        </div>
+
+        <div class="account-actions">
+            <button type="button" class="logout-button" id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sign Out
+            </button>
+        </div>
+    </section>
 
 </main>
 
 <footer class="footer">
-© <span id="currentYear"></span> <strong>Asante Mampong WiFi</strong>. All rights reserved.
+    © <span id="currentYear"></span> <strong>Asante Mampong WiFi</strong>.
+    All rights reserved.
 </footer>
 
 <script>
 "use strict";
 
 // =====================================================
-// 1. CONFIGURATION
+// 1. SUPABASE CONFIGURATION
 // =====================================================
 
-const SUPABASE_URL = "https://rpbzpsxaozsqqfwjmlps.supabase.co";
-const SUPABASE_KEY = "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
+const SUPABASE_URL =
+    "https://rpbzpsxaozsqqfwjmlps.supabase.co";
 
-const DASHBOARD_ENDPOINT = SUPABASE_URL + "/functions/v1/paystack-payment";
-const ACCOUNT_AUTH_ENDPOINT = SUPABASE_URL + "/functions/v1/account-auth";
+const SUPABASE_KEY =
+    "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
 
-const HOTSPOT_STORAGE_KEY = "mampong_hotspot_context";
+const DASHBOARD_ENDPOINT =
+    SUPABASE_URL + "/functions/v1/paystack-payment";
+
+const accountToken =
+    sessionStorage.getItem("lerynova_session");
 
 let countdownInterval = null;
-let subscriptionStart = null;
 let subscriptionExpiry = null;
-let serverTimeAtResponse = null;
-let browserTimeAtResponse = null;
-
-let hotspotAuthenticationStarted = false;
-let dashboardLoadedSuccessfully = false;
-let signingOut = false;
-let lastDiagnosticData = null;
-let dashboardLoading = false;
-
-// Always read the latest session token.
-// Do not rely on a token captured only once at page load.
-function getAccountToken() {
-    return sessionStorage.getItem("lerynova_session");
-}
+let subscriptionStart = null;
+let lastServerTime = null;
+let customerSubscription = null;
+let customerPayments = [];
 
 // =====================================================
 // 2. GENERAL HELPERS
 // =====================================================
 
-const el = id => document.getElementById(id);
+const element = (id) => document.getElementById(id);
 
 function setText(id, value) {
-    const target = el(id);
-    if (target) target.textContent = value ?? "--";
+    const target = element(id);
+    if (target) target.textContent = value;
 }
 
-function wait(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
+function showNotice(message, type = "error") {
+    const notice = element("notice");
+
+    if (!notice) return;
+
+    notice.className = "notice " + type;
+    notice.textContent = message;
+}
+
+function hideNotice() {
+    const notice = element("notice");
+
+    if (!notice) return;
+
+    notice.className = "notice";
+    notice.textContent = "";
 }
 
 function formatMoney(amount) {
     const value = Number(amount);
-    return Number.isFinite(value) ? "GH₵" + value.toFixed(2) : "GH₵0.00";
+
+    if (!Number.isFinite(value)) {
+        return "GH₵0.00";
+    }
+
+    return "GH₵" + value.toFixed(2);
 }
 
-function formatDate(value) {
-    if (!value) return "--";
-    const date = new Date(value);
+function formatDate(dateValue) {
+    if (!dateValue) return "--";
+
+    const date = new Date(dateValue);
+
     if (Number.isNaN(date.getTime())) return "--";
 
     return date.toLocaleString("en-GH", {
-        day:"2-digit",
-        month:"short",
-        year:"numeric",
-        hour:"2-digit",
-        minute:"2-digit"
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
     });
 }
 
-function formatShortDate(value) {
-    if (!value) return "--";
-    const date = new Date(value);
+function formatShortDate(dateValue) {
+    if (!dateValue) return "--";
+
+    const date = new Date(dateValue);
+
     if (Number.isNaN(date.getTime())) return "--";
 
     return date.toLocaleDateString("en-GH", {
-        day:"2-digit",
-        month:"short",
-        year:"numeric"
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
     });
 }
 
 function getInitials(name) {
     if (!name) return "CU";
+
     const parts = String(name).trim().split(/\s+/);
-    if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
-    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+
+    if (parts.length === 1) {
+        return parts[0].substring(0, 2).toUpperCase();
+    }
+
+    return (
+        parts[0][0] + parts[parts.length - 1][0]
+    ).toUpperCase();
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(character) {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[character];
+    });
 }
 
 function formatDuration(hours) {
     const duration = Number(hours);
-    if (!Number.isFinite(duration) || duration <= 0) return "--";
-    if (duration < 24) return duration + (duration === 1 ? " Hour" : " Hours");
+
+    if (!Number.isFinite(duration) || duration <= 0) {
+        return "--";
+    }
+
+    if (duration < 24) {
+        return duration + (duration === 1 ? " Hour" : " Hours");
+    }
 
     const days = Math.floor(duration / 24);
     const remainingHours = duration % 24;
 
-    return remainingHours === 0
-        ? days + (days === 1 ? " Day" : " Days")
-        : days + "d " + remainingHours + "h";
+    if (remainingHours === 0) {
+        return days + (days === 1 ? " Day" : " Days");
+    }
+
+    return days + "d " + remainingHours + "h";
 }
 
 function formatRemaining(seconds) {
     const total = Math.max(0, Math.floor(Number(seconds) || 0));
+
     const days = Math.floor(total / 86400);
     const hours = Math.floor((total % 86400) / 3600);
     const minutes = Math.floor((total % 3600) / 60);
 
-    if (days > 0) return days + "d " + hours + "h";
-    if (hours > 0) return hours + "h " + minutes + "m";
+    if (days > 0) {
+        return days + "d " + hours + "h";
+    }
+
+    if (hours > 0) {
+        return hours + "h " + minutes + "m";
+    }
+
     return minutes + "m";
 }
 
 // =====================================================
-// 3. NOTICES
+// 3. AUTHENTICATION
 // =====================================================
-
-function showNotice(message, type = "error", retry = false) {
-    const notice = el("notice");
-    if (!notice) return;
-
-    notice.className = "notice " + type;
-    notice.textContent = message;
-
-    if (retry) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = "Retry";
-
-        button.addEventListener("click", () => {
-            if (hotspotAuthenticationStarted || signingOut) return;
-            hotspotAuthenticationStarted = false;
-            authenticateMikroTik();
-        });
-
-        notice.appendChild(document.createElement("br"));
-        notice.appendChild(button);
-    }
-}
-
-function hideNotice() {
-    const notice = el("notice");
-    if (!notice) return;
-    notice.className = "notice";
-    notice.textContent = "";
-}
-
-// =====================================================
-// 4. DIAGNOSTICS
-// =====================================================
-
-function showWifiDiagnostic(data) {
-    lastDiagnosticData = data;
-    el("wifiDiagnostics").style.display = "block";
-    el("wifiDiagnosticContent").textContent = JSON.stringify(data, null, 2);
-}
-
-function hideWifiDiagnostic() {
-    el("wifiDiagnostics").style.display = "none";
-}
-
-el("hideDiagnosticButton").addEventListener("click", hideWifiDiagnostic);
-
-el("copyDiagnosticButton").addEventListener("click", async () => {
-    if (!lastDiagnosticData) return;
-
-    try {
-        await navigator.clipboard.writeText(
-            JSON.stringify(lastDiagnosticData, null, 2)
-        );
-        showNotice("Diagnostic information copied successfully.", "success");
-    } catch {
-        showNotice("Unable to copy diagnostics. Please copy the information manually.", "info");
-    }
-});
-
-// =====================================================
-// 5. SIGN OUT
-// =====================================================
-
-// This function is called only by the customer's
-// explicit sign-out action or confirmed invalid session.
 
 function signOut() {
-    if (signingOut) return;
-
-    signingOut = true;
-
     sessionStorage.removeItem("lerynova_session");
     sessionStorage.removeItem("loggedInUser");
-    sessionStorage.removeItem(HOTSPOT_STORAGE_KEY);
 
-    window.location.replace("index.html");
+    window.location.href = "index.html";
+}
+
+const logoutButton = element("logoutButton");
+
+if (logoutButton) {
+    logoutButton.addEventListener("click", signOut);
+}
+
+if (!accountToken) {
+    signOut();
 }
 
 // =====================================================
-// 6. VERIFY CUSTOMER SESSION
-// =====================================================
-
-async function verifyAccountSession() {
-    const token = getAccountToken();
-
-    if (!token) return false;
-
-    try {
-        const response = await fetch(ACCOUNT_AUTH_ENDPOINT, {
-            method: "POST",
-            headers: {
-                "apikey": SUPABASE_KEY,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                action: "verify",
-                token: token
-            })
-        });
-
-        let result;
-
-        try {
-            result = await response.json();
-        } catch {
-            return null;
-        }
-
-        // Confirmed HTTP authentication failure.
-        if (response.status === 401 || response.status === 403) {
-            return false;
-        }
-
-        if (response.ok && result.success === true && result.user) {
-            return true;
-        }
-
-        // Some implementations return HTTP 200 with
-        // success:false for invalid or expired tokens.
-        const message = String(
-            result.message || result.error || result.code || ""
-        ).toLowerCase();
-
-        if (
-            result.success === false &&
-            (
-                message.includes("invalid token") ||
-                message.includes("expired token") ||
-                message.includes("invalid session") ||
-                message.includes("session expired") ||
-                message.includes("token expired") ||
-                message.includes("unauthorized")
-            )
-        ) {
-            return false;
-        }
-
-        // Unknown failures must not log the customer out.
-        return null;
-
-    } catch (error) {
-        console.error("Session verification failed:", error);
-        return null;
-    }
-}
-
-// =====================================================
-// 7. HOTSPOT CONTEXT
-// =====================================================
-
-function getHotspotContext() {
-    const params = new URLSearchParams(window.location.search);
-
-    if (params.get("hotspot") === "1") {
-        const context = {
-            login_url: params.get("login_url") || "",
-            original_url: params.get("original_url") || "",
-            chap_id: params.get("chap_id") || "",
-            chap_challenge: params.get("chap_challenge") || "",
-            mac: params.get("mac") || "",
-            ip: params.get("ip") || "",
-            error: params.get("error") || ""
-        };
-
-        sessionStorage.setItem(
-            HOTSPOT_STORAGE_KEY,
-            JSON.stringify(context)
-        );
-
-        return context;
-    }
-
-    try {
-        return JSON.parse(
-            sessionStorage.getItem(HOTSPOT_STORAGE_KEY) || "null"
-        );
-    } catch {
-        return null;
-    }
-}
-
-const hotspotContext = getHotspotContext();
-
-// =====================================================
-// 8. ROUTEROS BYTE DECODING
-// =====================================================
-
-function decodeRouterOSBytes(value, fieldName) {
-    if (typeof value !== "string" || !value.length) {
-        throw new Error("The router did not provide " + fieldName + ".");
-    }
-
-    if (fieldName === "CHAP challenge" && /^[a-fA-F0-9]{32}$/.test(value)) {
-        const output = new Uint8Array(16);
-
-        for (let i = 0; i < 16; i++) {
-            output[i] = parseInt(value.substring(i * 2, i * 2 + 2), 16);
-        }
-
-        return output;
-    }
-
-    const output = [];
-
-    for (let i = 0; i < value.length;) {
-        if (value[i] === "\\") {
-            const octal = value.substring(i + 1, i + 4);
-
-            if (!/^[0-7]{3}$/.test(octal)) {
-                throw new Error("The router " + fieldName + " contains an invalid escape.");
-            }
-
-            output.push(parseInt(octal, 8));
-            i += 4;
-            continue;
-        }
-
-        const byte = value.charCodeAt(i);
-
-        if (byte > 255) {
-            throw new Error("Invalid router " + fieldName + ".");
-        }
-
-        output.push(byte);
-        i++;
-    }
-
-    if (!output.length) throw new Error("The router " + fieldName + " is empty.");
-
-    return new Uint8Array(output);
-}
-
-// =====================================================
-// 9. MD5 FOR MIKROTIK HTTP-CHAP
-// =====================================================
-
-function md5Bytes(message) {
-    const bytes = message instanceof Uint8Array
-        ? message
-        : new Uint8Array(message);
-
-    const length = Math.ceil((bytes.length + 9) / 64) * 64;
-    const buffer = new Uint8Array(length);
-
-    buffer.set(bytes);
-    buffer[bytes.length] = 0x80;
-
-    const view = new DataView(buffer.buffer);
-    const bitLength = bytes.length * 8;
-
-    view.setUint32(length - 8, bitLength >>> 0, true);
-    view.setUint32(length - 4, Math.floor(bitLength / 4294967296), true);
-
-    const shifts = [
-        7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,
-        5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,
-        4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,
-        6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21
-    ];
-
-    const constants = Array.from(
-        {length:64},
-        (_,i) => Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0
-    );
-
-    let a0 = 0x67452301;
-    let b0 = 0xefcdab89;
-    let c0 = 0x98badcfe;
-    let d0 = 0x10325476;
-
-    function rotateLeft(value, amount) {
-        return (value << amount) | (value >>> (32 - amount));
-    }
-
-    for (let offset = 0; offset < length; offset += 64) {
-        const words = [];
-
-        for (let i = 0; i < 16; i++) {
-            words[i] = view.getUint32(offset + i * 4, true);
-        }
-
-        let A = a0;
-        let B = b0;
-        let C = c0;
-        let D = d0;
-
-        for (let i = 0; i < 64; i++) {
-            let F, g;
-
-            if (i < 16) {
-                F = (B & C) | (~B & D);
-                g = i;
-            } else if (i < 32) {
-                F = (D & B) | (~D & C);
-                g = (5 * i + 1) % 16;
-            } else if (i < 48) {
-                F = B ^ C ^ D;
-                g = (3 * i + 5) % 16;
-            } else {
-                F = C ^ (B | ~D);
-                g = (7 * i) % 16;
-            }
-
-            const previousD = D;
-            D = C;
-            C = B;
-
-            const sum = (A + F + constants[i] + words[g]) >>> 0;
-            B = (B + rotateLeft(sum, shifts[i])) >>> 0;
-            A = previousD;
-        }
-
-        a0 = (a0 + A) >>> 0;
-        b0 = (b0 + B) >>> 0;
-        c0 = (c0 + C) >>> 0;
-        d0 = (d0 + D) >>> 0;
-    }
-
-    function wordToHex(word) {
-        let output = "";
-        for (let i = 0; i < 4; i++) {
-            output += ((word >>> (i * 8)) & 255).toString(16).padStart(2, "0");
-        }
-        return output;
-    }
-
-    return wordToHex(a0) + wordToHex(b0) + wordToHex(c0) + wordToHex(d0);
-}
-
-function createChapResponse(chapId, chapChallenge, password) {
-    const idBytes = decodeRouterOSBytes(chapId, "CHAP ID");
-    const challengeBytes = decodeRouterOSBytes(chapChallenge, "CHAP challenge");
-
-    if (idBytes.length !== 1) {
-        throw new Error("The router CHAP ID must contain exactly one byte.");
-    }
-
-    if (challengeBytes.length !== 16) {
-        throw new Error("The router CHAP challenge is invalid. Reconnect to WiFi.");
-    }
-
-    const passwordBytes = new TextEncoder().encode(password);
-
-    const combined = new Uint8Array(
-        1 + passwordBytes.length + challengeBytes.length
-    );
-
-    combined.set(idBytes, 0);
-    combined.set(passwordBytes, 1);
-    combined.set(challengeBytes, 1 + passwordBytes.length);
-
-    return md5Bytes(combined);
-}
-
-// =====================================================
-// 10. CUSTOMER INFORMATION
-// =====================================================
-
-function renderCustomer(customer) {
-    const name = customer.full_name || "Customer";
-
-    setText("customerName", name);
-    setText("accountName", name);
-    setText("accountPhone", customer.phone || "--");
-    setText("accountEmail", customer.email || "--");
-    setText("profileAvatar", getInitials(name));
-}
-
-// =====================================================
-// 11. SUBSCRIPTION COUNTDOWN
-// =====================================================
-
-function getEstimatedServerTime() {
-    if (serverTimeAtResponse === null || browserTimeAtResponse === null) {
-        return Date.now();
-    }
-
-    return serverTimeAtResponse + (Date.now() - browserTimeAtResponse);
-}
-
-function updateCountdown() {
-    if (!subscriptionExpiry || !subscriptionStart) return;
-
-    const now = getEstimatedServerTime();
-    const remaining = Math.max(0, Math.floor((subscriptionExpiry - now) / 1000));
-
-    const days = Math.floor(remaining / 86400);
-    const hours = Math.floor((remaining % 86400) / 3600);
-    const minutes = Math.floor((remaining % 3600) / 60);
-    const seconds = remaining % 60;
-
-    setText("days", String(days).padStart(2, "0"));
-    setText("hours", String(hours).padStart(2, "0"));
-    setText("minutes", String(minutes).padStart(2, "0"));
-    setText("seconds", String(seconds).padStart(2, "0"));
-
-    const totalDuration = Math.max(1, subscriptionExpiry - subscriptionStart);
-    const elapsed = Math.max(0, Math.min(totalDuration, now - subscriptionStart));
-    const percentage = Math.min(100, Math.max(0, elapsed / totalDuration * 100));
-
-    el("progressFill").style.width = percentage.toFixed(2) + "%";
-    setText("progressPercentage", Math.round(percentage) + "%");
-
-    setText(
-        "overviewRemaining",
-        remaining > 0 ? formatRemaining(remaining) : "Expired"
-    );
-
-    if (remaining <= 0) {
-        const status = el("subscriptionStatus");
-        status.innerHTML = '<span class="status-dot"></span> Expired';
-        status.style.background = "rgba(220,83,83,.2)";
-        status.style.color = "#ffb0b0";
-
-        clearInterval(countdownInterval);
-        countdownInterval = null;
-
-        el("activeSubscriptionSection").style.display = "none";
-        el("emptySubscriptionSection").style.display = "block";
-    }
-}
-
-// =====================================================
-// 12. RENDER SUBSCRIPTION
-// =====================================================
-
-function renderSubscription(subscription) {
-    const activeSection = el("activeSubscriptionSection");
-    const emptySection = el("emptySubscriptionSection");
-
-    if (countdownInterval) {
-        clearInterval(countdownInterval);
-        countdownInterval = null;
-    }
-
-    const now = getEstimatedServerTime();
-
-    const startTime = subscription?.starts_at
-        ? new Date(subscription.starts_at).getTime()
-        : NaN;
-
-    const expiryTime = subscription?.expires_at
-        ? new Date(subscription.expires_at).getTime()
-        : NaN;
-
-    const isActive =
-        subscription &&
-        Number.isFinite(startTime) &&
-        Number.isFinite(expiryTime) &&
-        startTime <= now &&
-        expiryTime > now &&
-        String(subscription.status || "").toLowerCase() === "active";
-
-    if (!isActive) {
-        activeSection.style.display = "none";
-        emptySection.style.display = "block";
-
-        setText("overviewDuration", "--");
-        setText("overviewRemaining", "Expired");
-
-        subscriptionStart = null;
-        subscriptionExpiry = null;
-        return;
-    }
-
-    activeSection.style.display = "block";
-    emptySection.style.display = "none";
-
-    subscriptionStart = startTime;
-    subscriptionExpiry = expiryTime;
-
-    setText("packageName", subscription.package_name || subscription.package_id || "Internet Package");
-    setText("subscriptionAmount", formatMoney(subscription.amount_ghs));
-    setText("activationDate", formatDate(subscription.starts_at));
-    setText("expiryDate", formatDate(subscription.expires_at));
-    setText("overviewDuration", formatDuration(subscription.duration_hours));
-
-    const status = el("subscriptionStatus");
-    status.innerHTML = '<span class="status-dot"></span> Active';
-    status.style.background = "";
-    status.style.color = "";
-
-    updateCountdown();
-    countdownInterval = setInterval(updateCountdown, 1000);
-}
-
-// =====================================================
-// 13. PAYMENT OVERVIEW
-// =====================================================
-
-function renderPayments(payments) {
-    if (!Array.isArray(payments) || payments.length === 0) {
-        setText("overviewLastPurchase", "--");
-        return;
-    }
-
-    const latestPayment = payments[0];
-
-    setText(
-        "overviewLastPurchase",
-        formatShortDate(latestPayment.paid_at || latestPayment.verified_at)
-    );
-}
-
-// =====================================================
-// 14. GET HOTSPOT STATUS
-// =====================================================
-
-async function getHotspotCredentials() {
-    const token = getAccountToken();
-
-    if (!token) {
-        throw new Error("Your customer session is unavailable. Please sign in again.");
-    }
-
-    let response;
-
-    try {
-        response = await fetch(ACCOUNT_AUTH_ENDPOINT, {
-            method: "POST",
-            headers: {
-                "apikey": SUPABASE_KEY,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                action: "hotspot_status",
-                token: token
-            })
-        });
-    } catch (error) {
-        showWifiDiagnostic({
-            operation: "hotspot_status",
-            network_error: true,
-            message: error.message || "Network request failed",
-            checked_at: new Date().toISOString()
-        });
-
-        throw new Error("Unable to reach the WiFi account service. Please retry.");
-    }
-
-    let result;
-
-    try {
-        result = await response.json();
-    } catch {
-        showWifiDiagnostic({
-            operation: "hotspot_status",
-            http_status: response.status,
-            response_valid_json: false,
-            checked_at: new Date().toISOString()
-        });
-
-        throw new Error("The WiFi account service returned an invalid response.");
-    }
-
-    const hotspot = result?.hotspot || {};
-
-    const diagnostic = {
-        operation: "hotspot_status",
-        http_status: response.status,
-        response_success: result?.success === true,
-        backend_message: result?.message || result?.error || null,
-        hotspot_status: hotspot.status || null,
-        hotspot_message: hotspot.message || null,
-        credentials_available: Boolean(
-            hotspot.hotspot?.username && hotspot.hotspot?.password
-        ),
-        checked_at: new Date().toISOString()
-    };
-
-    if (response.status === 401 || response.status === 403) {
-        const sessionValid = await verifyAccountSession();
-
-        diagnostic.session_verification =
-            sessionValid === true ? "valid" :
-            sessionValid === false ? "invalid_or_expired" :
-            "could_not_verify";
-
-        showWifiDiagnostic(diagnostic);
-
-        if (sessionValid === false) {
-            signOut();
-            throw new Error("Your customer session has expired. Please sign in again.");
-        }
-
-        throw new Error(
-            sessionValid === true
-                ? "Your customer login is valid, but the WiFi service rejected the request. Your session has been preserved."
-                : "The WiFi service could not verify your session. Your login has been preserved."
-        );
-    }
-
-    showWifiDiagnostic(diagnostic);
-
-    if (!response.ok || result?.success !== true) {
-        throw new Error(
-            result?.message ||
-            result?.error ||
-            "Unable to verify your WiFi account."
-        );
-    }
-
-    return hotspot;
-}
-
-// =====================================================
-// 15. MIKROTIK AUTHENTICATION
-// =====================================================
-
-async function authenticateMikroTik() {
-    if (
-        !hotspotContext ||
-        !getAccountToken() ||
-        hotspotAuthenticationStarted ||
-        signingOut
-    ) {
-        return;
-    }
-
-    if (!dashboardLoadedSuccessfully) return;
-
-    hotspotAuthenticationStarted = true;
-
-    const {login_url, chap_id, chap_challenge} = hotspotContext;
-
-    if (!login_url || !chap_id || !chap_challenge) {
-        hotspotAuthenticationStarted = false;
-
-        showNotice(
-            "The WiFi login information is incomplete. Disconnect and reconnect to WiFi to obtain a fresh router challenge.",
-            "error"
-        );
-        return;
-    }
-
-    let routerLogin;
-
-    try {
-        routerLogin = new URL(login_url);
-    } catch {
-        hotspotAuthenticationStarted = false;
-        showNotice("Invalid MikroTik login address. Reconnect to WiFi.", "error");
-        return;
-    }
-
-    const allowedHosts = [
-        "192.168.88.1",
-        "login.mampongwifi.com"
-    ];
-
-    if (
-        !["http:", "https:"].includes(routerLogin.protocol) ||
-        !allowedHosts.includes(routerLogin.hostname) ||
-        !/^\/login\/?$/.test(routerLogin.pathname)
-    ) {
-        hotspotAuthenticationStarted = false;
-        showNotice("The router login address could not be verified.", "error");
-        return;
-    }
-
-    try {
-        const idBytes = decodeRouterOSBytes(chap_id, "CHAP ID");
-        const challengeBytes = decodeRouterOSBytes(chap_challenge, "CHAP challenge");
-
-        if (idBytes.length !== 1 || challengeBytes.length !== 16) {
-            throw new Error("The router security challenge is invalid.");
-        }
-    } catch (error) {
-        hotspotAuthenticationStarted = false;
-        sessionStorage.removeItem(HOTSPOT_STORAGE_KEY);
-
-        showNotice(
-            error.message + " Please reconnect to WiFi to obtain a fresh challenge.",
-            "error"
-        );
-        return;
-    }
-
-    const attemptKey = "mampong_chap_attempt_" + chap_challenge;
-
-    if (sessionStorage.getItem(attemptKey)) {
-        hotspotAuthenticationStarted = false;
-        showNotice(
-            "This router challenge has already been submitted. Reconnect to WiFi for a new challenge.",
-            "info"
-        );
-        return;
-    }
-
-    showNotice("Checking your subscription and preparing your internet connection...", "info");
-
-    try {
-        let credentials = null;
-        let latestStatus = "";
-        let latestMessage = "";
-
-        for (let attempt = 0; attempt < 10; attempt++) {
-            const hotspotResult = await getHotspotCredentials();
-
-            latestStatus = String(hotspotResult.status || "").toLowerCase();
-            latestMessage = hotspotResult.message || "";
-
-            if (latestStatus === "active") {
-                credentials = hotspotResult.hotspot || null;
-            }
-
-            if (credentials?.username && credentials?.password) break;
-
-            if (
-                latestStatus === "payment_required" ||
-                latestStatus === "failed"
-            ) break;
-
-            if (attempt < 9) {
-                showNotice(
-                    "Your WiFi account is being prepared. Checking again (" +
-                    (attempt + 1) + "/10)...",
-                    "info"
-                );
-                await wait(3000);
-            }
-        }
-
-        if (!credentials?.username || !credentials?.password) {
-            hotspotAuthenticationStarted = false;
-
-            if (latestStatus === "payment_required") {
-                showNotice("You do not currently have an active WiFi subscription. Please purchase a package.", "error");
-                return;
-            }
-
-            if (latestStatus === "failed") {
-                showNotice(latestMessage || "Your WiFi account could not be prepared. Contact support.", "error", true);
-                return;
-            }
-
-            showNotice(
-                latestMessage || "Your WiFi account is not ready yet. Your customer login is still active. Please retry shortly.",
-                "info",
-                true
-            );
-            return;
-        }
-
-        const responseHash = createChapResponse(
-            chap_id,
-            chap_challenge,
-            credentials.password
-        );
-
-        const destination =
-            hotspotContext.original_url ||
-            (window.location.origin + window.location.pathname);
-
-        const form = document.createElement("form");
-        form.method = "POST";
-        form.action = routerLogin.href;
-        form.style.display = "none";
-
-        const fields = {
-            username: credentials.username,
-            response: responseHash,
-            dst: destination
-        };
-
-        for (const [name, value] of Object.entries(fields)) {
-            const input = document.createElement("input");
-            input.type = "hidden";
-            input.name = name;
-            input.value = value;
-            form.appendChild(input);
-        }
-
-        sessionStorage.setItem(attemptKey, "submitted");
-        sessionStorage.removeItem(HOTSPOT_STORAGE_KEY);
-
-        document.body.appendChild(form);
-        form.submit();
-
-    } catch (error) {
-        hotspotAuthenticationStarted = false;
-
-        console.error("MikroTik authentication error:", error);
-
-        if (signingOut) return;
-
-        showNotice(
-            error.message || "Unable to connect to the WiFi router.",
-            "error",
-            true
-        );
-    }
-}
-
-// =====================================================
-// 16. LOAD DASHBOARD
+// 4. LOAD DASHBOARD DATA FROM SUPABASE
 // =====================================================
 
 async function loadDashboard() {
-    if (dashboardLoading) return false;
+    const dashboardContainer = element("dashboardContainer");
 
-    dashboardLoading = true;
-    dashboardLoadedSuccessfully = false;
-
-    const container = el("dashboardContainer");
-    container.classList.add("loading");
-
-    const token = getAccountToken();
-
-    if (!token) {
-        container.classList.remove("loading");
-        dashboardLoading = false;
-
-        showNotice(
-            "No customer session was found in this browser. Please sign in to access your dashboard.",
-            "error"
-        );
-
-        const loginLink = document.createElement("a");
-        loginLink.href = "index.html";
-        loginLink.textContent = " Go to Sign In";
-        loginLink.style.display = "inline-block";
-        loginLink.style.marginTop = "10px";
-        loginLink.style.fontWeight = "800";
-
-        el("notice").appendChild(document.createElement("br"));
-        el("notice").appendChild(loginLink);
-
-        return false;
+    if (dashboardContainer) {
+        dashboardContainer.classList.add("loading");
     }
 
     try {
         const response = await fetch(DASHBOARD_ENDPOINT, {
             method: "POST",
             headers: {
-                /*
-                 * Retained for compatibility with the existing
-                 * paystack-payment dashboard authentication.
-                 * This is separate from account-auth verification.
-                 */
-                "Authorization": "Bearer " + token,
+                "Authorization": "Bearer " + accountToken,
                 "apikey": SUPABASE_KEY,
                 "Content-Type": "application/json"
             },
@@ -1250,87 +1244,50 @@ async function loadDashboard() {
         try {
             result = await response.json();
         } catch {
-            throw new Error("The dashboard server returned an invalid response.");
+            throw new Error("The server returned an invalid response. Please try again.");
         }
 
-        if (
-            response.status === 401 ||
-            response.status === 403
-        ) {
-            const sessionValid = await verifyAccountSession();
-
-            if (sessionValid === false) {
-                signOut();
-                return false;
-            }
-
-            if (sessionValid === true) {
-                throw new Error(
-                    result?.error ||
-                    result?.message ||
-                    "Your customer login is valid, but the dashboard service rejected the request. Your session has been preserved."
-                );
-            }
-
-            throw new Error(
-                "The dashboard service could not verify your request. Your login has been preserved. Please try again."
-            );
+        if (response.status === 401 || response.status === 403) {
+            signOut();
+            return;
         }
 
         if (!response.ok || !result || result.success === false) {
             throw new Error(
                 result?.error ||
                 result?.message ||
-                "Unable to load your dashboard."
+                "Unable to load your dashboard. Please try again."
             );
         }
 
         if (!result.customer) {
-            throw new Error("Your customer account information could not be found in the server response.");
+            throw new Error("Your customer account information could not be found.");
         }
 
-        serverTimeAtResponse = result.server_time
-            ? new Date(result.server_time).getTime()
-            : Date.now();
-
-        if (!Number.isFinite(serverTimeAtResponse)) {
-            serverTimeAtResponse = Date.now();
-        }
-
-        browserTimeAtResponse = Date.now();
-
-        renderCustomer(result.customer);
-        renderSubscription(result.subscription || null);
-
-        renderPayments(
-            Array.isArray(result.recent_payments)
-                ? result.recent_payments
-                : []
-        );
-
-        sessionStorage.setItem(
-            "loggedInUser",
-            JSON.stringify(result.customer)
-        );
-
-        dashboardLoadedSuccessfully = true;
         hideNotice();
 
-        return true;
+        customerSubscription = result.subscription || null;
+
+        customerPayments = Array.isArray(result.recent_payments)
+            ? result.recent_payments
+            : [];
+
+        if (result.server_time) {
+            lastServerTime = new Date(result.server_time).getTime();
+        } else {
+            lastServerTime = Date.now();
+        }
+
+        renderCustomer(result.customer);
+        renderSubscription(customerSubscription);
+        renderPayments(customerPayments);
 
     } catch (error) {
         console.error("Dashboard loading error:", error);
 
-        dashboardLoadedSuccessfully = false;
-
         showNotice(
-            error.message || "Unable to connect to the dashboard server.",
-            "error"
+            error.message || "Unable to connect to the server. Please refresh the page."
         );
-
-        // Do not clear the session here.
-        // A dashboard request failure does not prove that
-        // the customer authentication token has expired.
 
         const savedUser = sessionStorage.getItem("loggedInUser");
 
@@ -1344,44 +1301,296 @@ async function loadDashboard() {
                     email: user.email || ""
                 });
             } catch {
-                // Ignore damaged cached profile data.
+                // Ignore invalid local profile data.
             }
         }
 
-        return false;
+        // FIX: Recent Payments is currently hidden.
+        // Only update paymentList if that element exists.
+        const paymentList = element("paymentList");
+
+        if (paymentList) {
+            paymentList.innerHTML =
+                '<div class="no-payments">Payment history is currently unavailable.</div>';
+        }
 
     } finally {
-        container.classList.remove("loading");
-        dashboardLoading = false;
+        if (dashboardContainer) {
+            dashboardContainer.classList.remove("loading");
+        }
     }
 }
 
 // =====================================================
-// 17. START DASHBOARD
+// 5. CUSTOMER INFORMATION
 // =====================================================
 
-async function startDashboard() {
-    if (signingOut) return;
+function renderCustomer(customer) {
+    const name = customer.full_name || "Customer";
+    const phone = customer.phone || "--";
+    const email = customer.email || "--";
 
-    const loaded = await loadDashboard();
+    setText("customerName", name);
+    setText("accountName", name);
+    setText("accountPhone", phone);
+    setText("accountEmail", email);
+    setText("profileAvatar", getInitials(name));
+}
 
-    if (!loaded || signingOut) return;
+// =====================================================
+// 6. SUBSCRIPTION DISPLAY
+// =====================================================
 
-    if (hotspotContext) {
-        await authenticateMikroTik();
+function renderSubscription(subscription) {
+    const activeSection = element("activeSubscriptionSection");
+    const emptySection = element("emptySubscriptionSection");
+
+    if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+    }
+
+    const isValidSubscription = subscription &&
+        subscription.expires_at &&
+        subscription.starts_at &&
+        new Date(subscription.expires_at).getTime() > Date.now() &&
+        String(subscription.status || "").toLowerCase() === "active";
+
+    if (!isValidSubscription) {
+        if (activeSection) activeSection.style.display = "none";
+        if (emptySection) emptySection.style.display = "block";
+
+        setText("overviewDuration", "--");
+        setText("overviewRemaining", "Expired");
+
+        setText(
+            "overviewLastPurchase",
+            customerPayments.length > 0
+                ? formatShortDate(customerPayments[0].paid_at || customerPayments[0].verified_at)
+                : "--"
+        );
+
+        return;
+    }
+
+    if (activeSection) activeSection.style.display = "block";
+    if (emptySection) emptySection.style.display = "none";
+
+    const amount = subscription.amount_ghs;
+    const duration = Number(subscription.duration_hours) || 0;
+
+    subscriptionStart = new Date(subscription.starts_at).getTime();
+    subscriptionExpiry = new Date(subscription.expires_at).getTime();
+
+    setText(
+        "packageName",
+        subscription.package_name ||
+        subscription.package_id ||
+        "Internet Package"
+    );
+
+    setText("subscriptionAmount", formatMoney(amount));
+
+    const statusElement = element("subscriptionStatus");
+
+    if (statusElement) {
+        statusElement.innerHTML =
+            '<span class="status-dot"></span> Active';
+
+        statusElement.style.background = "";
+        statusElement.style.color = "";
+    }
+
+    setText("activationDate", formatDate(subscription.starts_at));
+    setText("expiryDate", formatDate(subscription.expires_at));
+    setText("overviewDuration", formatDuration(duration));
+
+    updateCountdown();
+
+    countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+// =====================================================
+// 7. LIVE SUBSCRIPTION COUNTDOWN
+// =====================================================
+
+function updateCountdown() {
+    if (!subscriptionExpiry || !subscriptionStart) return;
+
+    const elapsedSinceServerResponse = lastServerTime
+        ? Date.now() - lastServerTime
+        : 0;
+
+    const estimatedServerNow = lastServerTime
+        ? lastServerTime + elapsedSinceServerResponse
+        : Date.now();
+
+    const remaining = Math.max(
+        0,
+        Math.floor((subscriptionExpiry - estimatedServerNow) / 1000)
+    );
+
+    const days = Math.floor(remaining / 86400);
+    const hours = Math.floor((remaining % 86400) / 3600);
+    const minutes = Math.floor((remaining % 3600) / 60);
+    const seconds = remaining % 60;
+
+    setText("days", String(days).padStart(2, "0"));
+    setText("hours", String(hours).padStart(2, "0"));
+    setText("minutes", String(minutes).padStart(2, "0"));
+    setText("seconds", String(seconds).padStart(2, "0"));
+
+    const totalDuration = Math.max(
+        1,
+        subscriptionExpiry - subscriptionStart
+    );
+
+    const elapsed = Math.max(
+        0,
+        Math.min(totalDuration, estimatedServerNow - subscriptionStart)
+    );
+
+    const percentage = Math.min(
+        100,
+        Math.max(0, (elapsed / totalDuration) * 100)
+    );
+
+    const progressFill = element("progressFill");
+
+    if (progressFill) {
+        progressFill.style.width = percentage.toFixed(2) + "%";
+    }
+
+    setText("progressPercentage", Math.round(percentage) + "%");
+
+    setText(
+        "overviewRemaining",
+        remaining > 0 ? formatRemaining(remaining) : "Expired"
+    );
+
+    if (remaining <= 0) {
+        const statusElement = element("subscriptionStatus");
+
+        if (statusElement) {
+            statusElement.innerHTML =
+                '<span class="status-dot"></span> Expired';
+
+            statusElement.style.background = "rgba(220,83,83,.2)";
+            statusElement.style.color = "#ffb0b0";
+        }
+
+        if (countdownInterval) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+        }
+
+        setTimeout(() => {
+            const activeSection = element("activeSubscriptionSection");
+            const emptySection = element("emptySubscriptionSection");
+
+            if (activeSection) activeSection.style.display = "none";
+            if (emptySection) emptySection.style.display = "block";
+        }, 1000);
     }
 }
 
 // =====================================================
-// 18. INITIALIZATION
+// 8. RECENT PAYMENT HISTORY
+// =====================================================
+
+function renderPayments(payments) {
+    const paymentList = element("paymentList");
+
+    // FIX: The Recent Payments section is commented out in the HTML.
+    // Do not attempt to write to an element that does not exist.
+
+    if (!payments || payments.length === 0) {
+        if (paymentList) {
+            paymentList.innerHTML =
+                '<div class="no-payments">' +
+                '<i class="fa-regular fa-credit-card"></i><br><br>' +
+                'You have no payment transactions yet.' +
+                '</div>';
+        }
+
+        setText("overviewLastPurchase", "--");
+        return;
+    }
+
+    const latestPayment = payments[0];
+
+    setText(
+        "overviewLastPurchase",
+        formatShortDate(
+            latestPayment.paid_at || latestPayment.verified_at
+        )
+    );
+
+    // The overview still displays the latest purchase date.
+    // Payment history is rendered only if its HTML section is enabled.
+    if (!paymentList) return;
+
+    paymentList.innerHTML = payments.map(payment => {
+        const packageName =
+            payment.package_name ||
+            payment.package_id ||
+            "Internet Package";
+
+        const status = String(payment.status || "pending").toLowerCase();
+
+        const safeStatus = escapeHTML(status);
+        const safePackage = escapeHTML(packageName);
+
+        const reference = payment.reference
+            ? escapeHTML(payment.reference)
+            : "";
+
+        const paymentDate = formatDate(
+            payment.paid_at || payment.verified_at
+        );
+
+        return `
+            <div class="payment-row">
+                <div class="payment-left">
+                    <div class="payment-icon">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <div>
+                        <div class="payment-name">${safePackage}</div>
+                        <div class="payment-date">
+                            ${escapeHTML(paymentDate)}
+                            ${reference ? " · " + reference : ""}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-right">
+                    <div class="payment-amount">
+                        ${formatMoney(payment.amount_ghs)}
+                    </div>
+                    <span class="payment-status ${safeStatus}">
+                        ${safeStatus}
+                    </span>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+// =====================================================
+// 9. FOOTER YEAR
 // =====================================================
 
 setText("currentYear", new Date().getFullYear());
 
-el("logoutButton").addEventListener("click", signOut);
+// =====================================================
+// 10. START DASHBOARD
+// =====================================================
 
-startDashboard();
-
+if (accountToken) {
+    loadDashboard();
+}
 </script>
+
 </body>
 </html>
