@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-:root {
+:root{
     --navy:#10243a;
     --navy-light:#1c354d;
     --green:#16a875;
@@ -44,7 +44,7 @@ button{cursor:pointer}
 
 .navbar{
     width:100%;
-    background:var(--white);
+    background:white;
     border-bottom:1px solid var(--border);
 }
 
@@ -63,26 +63,38 @@ button{cursor:pointer}
 
 .brand-icon{
     width:45px;height:45px;border-radius:13px;
-    background:var(--green-soft);color:var(--green);
-    display:grid;place-items:center;font-size:21px;
+    background:var(--green-soft);
+    color:var(--green);
+    display:grid;place-items:center;
+    font-size:21px;
 }
 
 .brand-name{
     font-family:'Manrope',sans-serif;
     font-size:14px;font-weight:800;
-    color:var(--navy);letter-spacing:.3px;
+    color:var(--navy);
+    letter-spacing:.3px;
 }
 
-.brand-tagline{font-size:11px;color:var(--muted);margin-top:3px}
+.brand-tagline{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:3px;
+}
 
 .nav-right{display:flex;align-items:center;gap:13px}
 
-.dashboard-label{font-size:13px;color:var(--muted);font-weight:600}
+.dashboard-label{
+    font-size:13px;
+    color:var(--muted);
+    font-weight:600;
+}
 
 .avatar{
     width:39px;height:39px;border-radius:50%;
     display:grid;place-items:center;
-    background:var(--green-soft);color:var(--green-dark);
+    background:var(--green-soft);
+    color:var(--green-dark);
     font-weight:800;font-size:14px;
 }
 
@@ -92,193 +104,298 @@ button{cursor:pointer}
 }
 
 .welcome{
-    display:flex;align-items:center;
-    justify-content:space-between;gap:20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
     margin-bottom:27px;
 }
 
 .welcome h1{
     font-family:'Manrope',sans-serif;
     font-size:clamp(23px,4vw,30px);
-    color:var(--navy);font-weight:800;letter-spacing:-.8px;
+    color:var(--navy);
+    font-weight:800;
+    letter-spacing:-.8px;
 }
 
-.welcome p{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.6}
+.welcome p{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:7px;
+    line-height:1.6;
+}
 
 .primary-button{
     border:none;border-radius:9px;
     background:var(--green);color:white;
     padding:12px 19px;
-    display:inline-flex;align-items:center;justify-content:center;
-    gap:9px;font-size:13px;font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    font-size:13px;font-weight:700;
     transition:.2s;white-space:nowrap;
 }
 
-.primary-button:hover{background:var(--green-dark);transform:translateY(-1px)}
+.primary-button:hover{
+    background:var(--green-dark);
+    transform:translateY(-1px);
+}
 
 .subscription-card{
-    position:relative;overflow:hidden;border-radius:18px;
+    position:relative;
+    overflow:hidden;
+    border-radius:18px;
     padding:30px;
     background:linear-gradient(125deg,#10243a 0%,#173953 100%);
-    color:white;box-shadow:0 12px 32px rgba(16,36,58,.13);
+    color:white;
+    box-shadow:0 12px 32px rgba(16,36,58,.13);
     margin-bottom:30px;
 }
 
-.subscription-card::before,.subscription-card::after{
-    content:"";position:absolute;
+.subscription-card::before,
+.subscription-card::after{
+    content:"";
+    position:absolute;
     border:1px solid rgba(255,255,255,.07);
-    border-radius:50%;pointer-events:none;
+    border-radius:50%;
+    pointer-events:none;
 }
 
 .subscription-card::before{
-    width:330px;height:330px;right:-90px;top:-180px;
+    width:330px;height:330px;
+    right:-90px;top:-180px;
 }
 
 .subscription-card::after{
-    width:230px;height:230px;right:-40px;top:-130px;
+    width:230px;height:230px;
+    right:-40px;top:-130px;
 }
 
 .subscription-content{position:relative;z-index:1}
 
 .subscription-top{
-    display:flex;align-items:flex-start;
-    justify-content:space-between;gap:15px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:15px;
 }
 
 .eyebrow{
     color:rgba(255,255,255,.65);
     font-size:11px;font-weight:700;
-    letter-spacing:1.3px;text-transform:uppercase;
+    letter-spacing:1.3px;
+    text-transform:uppercase;
 }
 
 .package-name{
     font-family:'Manrope',sans-serif;
-    font-size:24px;font-weight:800;margin-top:9px;
+    font-size:24px;font-weight:800;
+    margin-top:9px;
 }
 
-.subscription-amount{font-size:14px;color:rgba(255,255,255,.75);margin-top:7px}
-.subscription-amount strong{font-size:25px;color:white;margin-right:3px}
+.subscription-amount{
+    font-size:14px;
+    color:rgba(255,255,255,.75);
+    margin-top:7px;
+}
+
+.subscription-amount strong{
+    font-size:25px;color:white;
+    margin-right:3px;
+}
 
 .status-pill{
-    display:inline-flex;align-items:center;gap:7px;
-    border-radius:30px;padding:8px 13px;
-    background:rgba(22,168,117,.17);color:#79e2b6;
+    display:inline-flex;
+    align-items:center;gap:7px;
+    border-radius:30px;
+    padding:8px 13px;
+    background:rgba(22,168,117,.17);
+    color:#79e2b6;
     font-size:11px;font-weight:800;
-    text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;
+    text-transform:uppercase;
+    letter-spacing:.4px;white-space:nowrap;
 }
 
-.status-dot{width:7px;height:7px;background:#50d69d;border-radius:50%}
+.status-dot{
+    width:7px;height:7px;
+    background:#50d69d;
+    border-radius:50%;
+}
 
 .countdown-heading{
     margin-top:30px;margin-bottom:12px;
-    font-size:11px;color:rgba(255,255,255,.65);
-    font-weight:700;letter-spacing:1px;text-transform:uppercase;
+    font-size:11px;
+    color:rgba(255,255,255,.65);
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
 }
 
 .countdown{
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
     gap:12px;max-width:470px;
 }
 
 .countdown-item{
     border:1px solid rgba(255,255,255,.12);
     background:rgba(255,255,255,.07);
-    border-radius:11px;padding:13px 8px;text-align:center;
+    border-radius:11px;
+    padding:13px 8px;
+    text-align:center;
 }
 
 .countdown-number{
     font-family:'Manrope',sans-serif;
-    font-size:29px;font-weight:800;line-height:1.2;
+    font-size:29px;font-weight:800;
+    line-height:1.2;
 }
 
 .countdown-label{
     color:rgba(255,255,255,.65);
     font-size:10px;margin-top:5px;
-    text-transform:uppercase;letter-spacing:.7px;
+    text-transform:uppercase;
+    letter-spacing:.7px;
 }
 
 .progress-area{margin-top:25px}
 
 .progress-heading{
-    display:flex;justify-content:space-between;gap:12px;
-    color:rgba(255,255,255,.75);font-size:11px;margin-bottom:9px;
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    color:rgba(255,255,255,.75);
+    font-size:11px;margin-bottom:9px;
 }
 
 .progress-track{
     height:7px;border-radius:20px;
-    background:rgba(255,255,255,.15);overflow:hidden;
+    background:rgba(255,255,255,.15);
+    overflow:hidden;
 }
 
 .progress-fill{
     height:100%;width:0%;
-    background:#36d69b;border-radius:inherit;transition:width .5s ease;
+    background:#36d69b;
+    border-radius:inherit;
+    transition:width .5s ease;
 }
 
-.subscription-dates{display:flex;flex-wrap:wrap;gap:30px;margin-top:22px}
+.subscription-dates{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    margin-top:22px;
+}
 
-.date-item{font-size:11px;color:rgba(255,255,255,.65)}
-.date-item strong{display:block;color:white;font-size:12px;margin-top:5px}
+.date-item{
+    font-size:11px;
+    color:rgba(255,255,255,.65);
+}
+
+.date-item strong{
+    display:block;
+    color:white;
+    font-size:12px;
+    margin-top:5px;
+}
 
 .empty-subscription{
-    background:white;border:1px solid var(--border);
-    border-radius:16px;padding:35px 20px;text-align:center;
-    margin-bottom:30px;box-shadow:var(--shadow);
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:35px 20px;
+    text-align:center;
+    margin-bottom:30px;
+    box-shadow:var(--shadow);
 }
 
 .empty-icon{
-    width:58px;height:58px;display:grid;place-items:center;
-    border-radius:17px;background:var(--green-soft);
-    color:var(--green);font-size:23px;margin:0 auto 16px;
+    width:58px;height:58px;
+    display:grid;place-items:center;
+    border-radius:17px;
+    background:var(--green-soft);
+    color:var(--green);
+    font-size:23px;
+    margin:0 auto 16px;
 }
 
 .empty-subscription h2{
-    font-family:'Manrope',sans-serif;color:var(--navy);font-size:19px;
+    font-family:'Manrope',sans-serif;
+    color:var(--navy);
+    font-size:19px;
 }
 
 .empty-subscription p{
-    color:var(--muted);font-size:13px;
-    margin:8px auto 18px;line-height:1.6;
+    color:var(--muted);
+    font-size:13px;
+    margin:8px auto 18px;
+    line-height:1.6;
 }
 
 .section-heading{
     font-family:'Manrope',sans-serif;
     font-size:18px;font-weight:800;
-    color:var(--navy);margin-bottom:16px;
+    color:var(--navy);
+    margin-bottom:16px;
 }
 
 .overview-grid{
-    display:grid;grid-template-columns:repeat(3,1fr);
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
     gap:16px;margin-bottom:32px;
 }
 
 .overview-card{
-    background:white;border:1px solid var(--border);
-    border-radius:13px;padding:19px;
-    box-shadow:var(--shadow);min-width:0;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:19px;
+    box-shadow:var(--shadow);
+    min-width:0;
 }
 
 .overview-icon{
-    width:37px;height:37px;border-radius:11px;
+    width:37px;height:37px;
+    border-radius:11px;
     display:grid;place-items:center;
-    background:var(--green-soft);color:var(--green);
-    font-size:15px;margin-bottom:15px;
+    background:var(--green-soft);
+    color:var(--green);
+    font-size:15px;
+    margin-bottom:15px;
 }
 
-.overview-label{color:var(--muted);font-size:11px;font-weight:600}
+.overview-label{
+    color:var(--muted);
+    font-size:11px;font-weight:600;
+}
 
 .overview-value{
-    font-family:'Manrope',sans-serif;color:var(--navy);
-    font-size:19px;font-weight:800;margin-top:5px;overflow-wrap:anywhere;
+    font-family:'Manrope',sans-serif;
+    color:var(--navy);
+    font-size:19px;font-weight:800;
+    margin-top:5px;
+    overflow-wrap:anywhere;
 }
 
 .pricing-section{margin-bottom:30px}
 
-.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pricing-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
 
 .price-card{
-    background:white;border:1px solid var(--border);
-    border-radius:13px;padding:20px 16px;text-align:center;
-    position:relative;box-shadow:var(--shadow);
+    background:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:20px 16px;
+    text-align:center;
+    position:relative;
+    box-shadow:var(--shadow);
 }
 
 .price-card.featured{border:1.5px solid var(--green)}
@@ -286,95 +403,248 @@ button{cursor:pointer}
 .best-value{
     position:absolute;top:-11px;left:50%;
     transform:translateX(-50%);
-    background:var(--green);color:white;
-    font-size:9px;font-weight:800;border-radius:20px;
-    padding:5px 11px;white-space:nowrap;letter-spacing:.4px;
+    background:var(--green);
+    color:white;
+    font-size:9px;font-weight:800;
+    border-radius:20px;
+    padding:5px 11px;
+    white-space:nowrap;
+    letter-spacing:.4px;
 }
 
-.price-duration{color:var(--muted);font-size:12px;font-weight:600}
+.price-duration{
+    color:var(--muted);
+    font-size:12px;font-weight:600;
+}
 
 .price-amount{
     font-family:'Manrope',sans-serif;
     font-size:25px;color:var(--navy);
-    font-weight:800;margin:10px 0 13px;
+    font-weight:800;
+    margin:10px 0 13px;
 }
 
-.price-amount small{font-size:11px;color:var(--muted);font-weight:600}
+.price-amount small{
+    font-size:11px;
+    color:var(--muted);
+    font-weight:600;
+}
 
 .price-button{
-    display:block;width:100%;padding:9px 8px;
-    border-radius:8px;background:var(--green-soft);
-    color:var(--green-dark);font-size:11px;font-weight:800;transition:.2s;
+    display:block;width:100%;
+    padding:9px 8px;
+    border-radius:8px;
+    background:var(--green-soft);
+    color:var(--green-dark);
+    font-size:11px;font-weight:800;
+    transition:.2s;
 }
 
-.price-button:hover{background:var(--green);color:white}
-.featured .price-button{background:var(--green);color:white}
-.featured .price-button:hover{background:var(--green-dark)}
+.price-button:hover{
+    background:var(--green);
+    color:white;
+}
+
+.featured .price-button{
+    background:var(--green);
+    color:white;
+}
+
+.featured .price-button:hover{
+    background:var(--green-dark);
+}
 
 .info-card{
-    display:flex;align-items:flex-start;gap:14px;
-    background:#edf5fb;border:1px solid #dcebf5;
-    border-radius:13px;padding:18px;margin-bottom:30px;
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    background:#edf5fb;
+    border:1px solid #dcebf5;
+    border-radius:13px;
+    padding:18px;
+    margin-bottom:30px;
 }
 
-.info-icon{color:#2779ad;font-size:19px;margin-top:2px}
-.info-card h3{font-size:13px;color:var(--navy);margin-bottom:6px}
-.info-card p{color:#637687;font-size:12px;line-height:1.7}
+.info-icon{
+    color:#2779ad;
+    font-size:19px;
+    margin-top:2px;
+}
+
+.info-card h3{
+    font-size:13px;
+    color:var(--navy);
+    margin-bottom:6px;
+}
+
+.info-card p{
+    color:#637687;
+    font-size:12px;
+    line-height:1.7;
+}
 
 .account-card{
-    background:white;border:1px solid var(--border);
-    border-radius:14px;padding:22px;box-shadow:var(--shadow);
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px;
+    box-shadow:var(--shadow);
 }
 
-.account-details{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.account-detail-label{color:var(--muted);font-size:11px;margin-bottom:5px}
-.account-detail-value{color:var(--navy);font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.account-details{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.account-detail-label{
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:5px;
+}
+
+.account-detail-value{
+    color:var(--navy);
+    font-size:13px;
+    font-weight:700;
+    overflow-wrap:anywhere;
+}
 
 .account-actions{
-    display:flex;justify-content:flex-end;
-    margin-top:22px;padding-top:18px;border-top:1px solid var(--border);
+    display:flex;
+    justify-content:flex-end;
+    margin-top:22px;
+    padding-top:18px;
+    border-top:1px solid var(--border);
 }
 
 .logout-button{
-    border:1px solid #f0dada;background:#fff7f7;color:#c64b4b;
-    border-radius:8px;padding:9px 14px;font-size:11px;font-weight:800;
+    border:1px solid #f0dada;
+    background:#fff7f7;
+    color:#c64b4b;
+    border-radius:8px;
+    padding:9px 14px;
+    font-size:11px;font-weight:800;
 }
 
 .logout-button:hover{background:#ffecec}
 
 .notice{
-    display:none;border-radius:10px;
-    padding:13px 15px;margin-bottom:20px;
-    font-size:12px;line-height:1.6;
+    display:none;
+    border-radius:10px;
+    padding:13px 15px;
+    margin-bottom:20px;
+    font-size:12px;
+    line-height:1.6;
 }
 
 .notice.error{
-    display:block;background:#fff0f0;
-    color:#a83f3f;border:1px solid #f3d4d4;
+    display:block;
+    background:#fff0f0;
+    color:#a83f3f;
+    border:1px solid #f3d4d4;
 }
 
 .notice.info{
-    display:block;background:#edf5fb;
-    color:#245d83;border:1px solid #d5e8f5;
+    display:block;
+    background:#edf5fb;
+    color:#245d83;
+    border:1px solid #d5e8f5;
 }
 
 .notice.success{
-    display:block;background:var(--green-soft);
-    color:var(--green-dark);border:1px solid #cdebdc;
+    display:block;
+    background:var(--green-soft);
+    color:var(--green-dark);
+    border:1px solid #cdebdc;
 }
 
 .notice button{
-    display:inline-block;margin-top:9px;
-    padding:8px 13px;border:0;border-radius:7px;
-    background:var(--green);color:white;font-weight:700;
+    display:inline-block;
+    margin-top:9px;
+    padding:8px 13px;
+    border:0;border-radius:7px;
+    background:var(--green);
+    color:white;font-weight:700;
+}
+
+/* Temporary WiFi diagnostics */
+
+.diagnostic-card{
+    display:none;
+    background:white;
+    border:1px solid #dce5ec;
+    border-radius:13px;
+    padding:17px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow);
+}
+
+.diagnostic-heading{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:var(--navy);
+    font-size:13px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.diagnostic-heading i{color:var(--green)}
+
+.diagnostic-intro{
+    font-size:11px;
+    color:var(--muted);
+    line-height:1.6;
+    margin-bottom:12px;
+}
+
+.diagnostic-content{
+    background:#f5f7f9;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:12px;
+    color:#34495a;
+    font-family:monospace;
+    font-size:11px;
+    line-height:1.7;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    max-height:330px;
+    overflow-y:auto;
+}
+
+.diagnostic-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
+}
+
+.diagnostic-button{
+    border:0;
+    border-radius:7px;
+    background:var(--navy);
+    color:white;
+    padding:9px 12px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.diagnostic-button.secondary{
+    background:var(--green-soft);
+    color:var(--green-dark);
 }
 
 .loading{opacity:.65;pointer-events:none}
 
 .footer{
-    border-top:1px solid var(--border);background:white;
-    padding:22px 15px;text-align:center;
-    color:var(--muted);font-size:11px;
+    border-top:1px solid var(--border);
+    background:white;
+    padding:22px 15px;
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
 }
 
 .footer strong{color:var(--navy)}
@@ -382,7 +652,10 @@ button{cursor:pointer}
 @media(max-width:760px){
     .container{margin-top:25px}
     .overview-grid{grid-template-columns:repeat(2,1fr)}
-    .pricing-grid{grid-template-columns:repeat(2,1fr);row-gap:22px}
+    .pricing-grid{
+        grid-template-columns:repeat(2,1fr);
+        row-gap:22px;
+    }
     .subscription-card{padding:23px 19px}
 }
 
@@ -390,10 +663,19 @@ button{cursor:pointer}
     .navbar-inner{padding:11px 15px}
     .brand-name{font-size:11px}
     .brand-tagline{font-size:10px}
-    .brand-icon{width:39px;height:39px;font-size:18px}
+    .brand-icon{
+        width:39px;height:39px;
+        font-size:18px;
+    }
     .dashboard-label{display:none}
-    .container{width:calc(100% - 28px);margin-top:23px}
-    .welcome{align-items:flex-start;flex-direction:column}
+    .container{
+        width:calc(100% - 28px);
+        margin-top:23px;
+    }
+    .welcome{
+        align-items:flex-start;
+        flex-direction:column;
+    }
     .welcome .primary-button{width:100%}
     .subscription-top{flex-direction:column}
     .countdown{gap:7px}
@@ -408,7 +690,10 @@ button{cursor:pointer}
     .price-card{padding:19px 12px 14px}
     .price-amount{font-size:22px}
     .account-card{padding:16px}
-    .account-details{grid-template-columns:1fr;gap:14px}
+    .account-details{
+        grid-template-columns:1fr;
+        gap:14px;
+    }
 }
 </style>
 </head>
@@ -435,6 +720,38 @@ button{cursor:pointer}
 <main class="container" id="dashboardContainer">
 
     <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+    <!-- TEMPORARY WIFI DIAGNOSTIC PANEL -->
+    <section class="diagnostic-card" id="wifiDiagnostics">
+        <div class="diagnostic-heading">
+            <i class="fa-solid fa-stethoscope"></i>
+            WiFi Connection Diagnostics
+        </div>
+
+        <p class="diagnostic-intro">
+            This information helps identify subscription and router
+            provisioning problems. WiFi passwords and secret keys
+            are never displayed here.
+        </p>
+
+        <div class="diagnostic-content" id="wifiDiagnosticContent">
+            Waiting for diagnostic information...
+        </div>
+
+        <div class="diagnostic-actions">
+            <button type="button"
+                    class="diagnostic-button"
+                    id="copyDiagnosticButton">
+                <i class="fa-regular fa-copy"></i> Copy Diagnostics
+            </button>
+
+            <button type="button"
+                    class="diagnostic-button secondary"
+                    id="hideDiagnosticButton">
+                Hide Diagnostics
+            </button>
+        </div>
+    </section>
 
     <section class="welcome">
         <div>
@@ -510,7 +827,9 @@ button{cursor:pointer}
         </div>
     </section>
 
-    <section id="emptySubscriptionSection" class="empty-subscription" style="display:none;">
+    <section id="emptySubscriptionSection"
+             class="empty-subscription"
+             style="display:none;">
         <div class="empty-icon"><i class="fa-solid fa-wifi"></i></div>
         <h2>No Active Subscription</h2>
         <p>You currently do not have an active internet subscription. Purchase a package to get connected.</p>
@@ -595,14 +914,17 @@ button{cursor:pointer}
                 <div class="account-detail-label">Full Name</div>
                 <div class="account-detail-value" id="accountName">--</div>
             </div>
+
             <div>
                 <div class="account-detail-label">Phone Number</div>
                 <div class="account-detail-value" id="accountPhone">--</div>
             </div>
+
             <div>
                 <div class="account-detail-label">Email Address</div>
                 <div class="account-detail-value" id="accountEmail">--</div>
             </div>
+
             <div>
                 <div class="account-detail-label">Account Status</div>
                 <div class="account-detail-value">Registered Customer</div>
@@ -610,7 +932,9 @@ button{cursor:pointer}
         </div>
 
         <div class="account-actions">
-            <button type="button" class="logout-button" id="logoutButton">
+            <button type="button"
+                    class="logout-button"
+                    id="logoutButton">
                 <i class="fa-solid fa-right-from-bracket"></i> Sign Out
             </button>
         </div>
@@ -619,7 +943,8 @@ button{cursor:pointer}
 </main>
 
 <footer class="footer">
-    © <span id="currentYear"></span> <strong>Asante Mampong WiFi</strong>.
+    © <span id="currentYear"></span>
+    <strong>Asante Mampong WiFi</strong>.
     All rights reserved.
 </footer>
 
@@ -630,7 +955,8 @@ button{cursor:pointer}
 // 1. CONFIGURATION
 // =====================================================
 
-const SUPABASE_URL = "https://rpbzpsxaozsqqfwjmlps.supabase.co";
+const SUPABASE_URL =
+    "https://rpbzpsxaozsqqfwjmlps.supabase.co";
 
 const SUPABASE_KEY =
     "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
@@ -641,9 +967,11 @@ const DASHBOARD_ENDPOINT =
 const ACCOUNT_AUTH_ENDPOINT =
     SUPABASE_URL + "/functions/v1/account-auth";
 
-const HOTSPOT_STORAGE_KEY = "mampong_hotspot_context";
+const HOTSPOT_STORAGE_KEY =
+    "mampong_hotspot_context";
 
-const accountToken = sessionStorage.getItem("lerynova_session");
+const accountToken =
+    sessionStorage.getItem("lerynova_session");
 
 let countdownInterval = null;
 let subscriptionStart = null;
@@ -653,6 +981,7 @@ let browserTimeAtResponse = null;
 let hotspotAuthenticationStarted = false;
 let dashboardLoadedSuccessfully = false;
 let signingOut = false;
+let lastDiagnosticData = null;
 
 // =====================================================
 // 2. GENERAL HELPERS
@@ -665,44 +994,13 @@ function setText(id, value) {
     if (target) target.textContent = value;
 }
 
-function showNotice(message, type = "error", retry = false) {
-    const notice = element("notice");
-    if (!notice) return;
-
-    notice.className = "notice " + type;
-    notice.textContent = message;
-
-    if (retry) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = "Retry WiFi Connection";
-
-        button.addEventListener("click", async () => {
-            if (hotspotAuthenticationStarted) return;
-
-            hotspotAuthenticationStarted = false;
-            await authenticateMikroTik();
-        });
-
-        notice.appendChild(document.createElement("br"));
-        notice.appendChild(button);
-    }
-}
-
-function hideNotice() {
-    const notice = element("notice");
-    if (!notice) return;
-
-    notice.className = "notice";
-    notice.textContent = "";
-}
-
 function wait(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
 function formatMoney(amount) {
     const value = Number(amount);
+
     return Number.isFinite(value)
         ? "GH₵" + value.toFixed(2)
         : "GH₵0.00";
@@ -712,6 +1010,7 @@ function formatDate(value) {
     if (!value) return "--";
 
     const date = new Date(value);
+
     if (Number.isNaN(date.getTime())) return "--";
 
     return date.toLocaleString("en-GH", {
@@ -727,6 +1026,7 @@ function formatShortDate(value) {
     if (!value) return "--";
 
     const date = new Date(value);
+
     if (Number.isNaN(date.getTime())) return "--";
 
     return date.toLocaleDateString("en-GH", {
@@ -789,7 +1089,96 @@ function formatRemaining(seconds) {
 }
 
 // =====================================================
-// 3. SESSION MANAGEMENT
+// 3. NOTICE AND DIAGNOSTICS
+// =====================================================
+
+function showNotice(message, type = "error", retry = false) {
+    const notice = element("notice");
+
+    if (!notice) return;
+
+    notice.className = "notice " + type;
+    notice.textContent = message;
+
+    if (retry) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = "Retry WiFi Connection";
+
+        button.addEventListener("click", async () => {
+            if (hotspotAuthenticationStarted || signingOut) {
+                return;
+            }
+
+            hotspotAuthenticationStarted = false;
+            await authenticateMikroTik();
+        });
+
+        notice.appendChild(document.createElement("br"));
+        notice.appendChild(button);
+    }
+}
+
+function hideNotice() {
+    const notice = element("notice");
+
+    if (!notice) return;
+
+    notice.className = "notice";
+    notice.textContent = "";
+}
+
+function showWifiDiagnostic(data) {
+    const panel = element("wifiDiagnostics");
+    const content = element("wifiDiagnosticContent");
+
+    if (!panel || !content) return;
+
+    lastDiagnosticData = data;
+
+    panel.style.display = "block";
+
+    // textContent prevents HTML injection from backend messages.
+    content.textContent = JSON.stringify(data, null, 2);
+}
+
+function hideWifiDiagnostic() {
+    const panel = element("wifiDiagnostics");
+
+    if (panel) panel.style.display = "none";
+}
+
+element("hideDiagnosticButton").addEventListener(
+    "click",
+    hideWifiDiagnostic
+);
+
+element("copyDiagnosticButton").addEventListener(
+    "click",
+    async () => {
+        if (!lastDiagnosticData) return;
+
+        const text = JSON.stringify(lastDiagnosticData, null, 2);
+
+        try {
+            await navigator.clipboard.writeText(text);
+
+            showNotice(
+                "Diagnostic information copied. You can now send it to support.",
+                "success"
+            );
+        } catch {
+            showNotice(
+                "Your browser could not copy the diagnostic information. Please select and copy it manually.",
+                "info"
+            );
+        }
+    }
+);
+
+// =====================================================
+// 4. SESSION MANAGEMENT
 // =====================================================
 
 function signOut() {
@@ -804,16 +1193,12 @@ function signOut() {
     window.location.replace("index.html");
 }
 
-element("logoutButton").addEventListener("click", signOut);
-
 /*
- * Returns:
  * true  = session confirmed valid
  * false = server confirmed invalid/expired session
  * null  = verification could not be completed
  *
- * A temporary server/network error must never automatically
- * delete a customer's saved session.
+ * Temporary errors never automatically delete the session.
  */
 
 async function verifyAccountSession() {
@@ -864,7 +1249,7 @@ async function verifyAccountSession() {
 }
 
 // =====================================================
-// 4. MIKROTIK REDIRECT PARAMETERS
+// 5. MIKROTIK REDIRECT PARAMETERS
 // =====================================================
 
 function getHotspotContext() {
@@ -901,7 +1286,7 @@ function getHotspotContext() {
 const hotspotContext = getHotspotContext();
 
 // =====================================================
-// 5. ROUTEROS BYTE DECODING
+// 6. ROUTEROS BYTE DECODING
 // =====================================================
 
 function decodeRouterOSBytes(value, fieldName) {
@@ -975,7 +1360,7 @@ function decodeRouterOSBytes(value, fieldName) {
 }
 
 // =====================================================
-// 6. MD5 IMPLEMENTATION FOR MIKROTIK HTTP-CHAP
+// 7. MD5 IMPLEMENTATION FOR MIKROTIK HTTP-CHAP
 // =====================================================
 
 function md5Bytes(message) {
@@ -1142,7 +1527,7 @@ function createChapResponse(chapId, chapChallenge, password) {
 }
 
 // =====================================================
-// 7. CUSTOMER INFORMATION
+// 8. CUSTOMER INFORMATION
 // =====================================================
 
 function renderCustomer(customer) {
@@ -1156,7 +1541,7 @@ function renderCustomer(customer) {
 }
 
 // =====================================================
-// 8. SUBSCRIPTION COUNTDOWN
+// 9. SUBSCRIPTION COUNTDOWN
 // =====================================================
 
 function getEstimatedServerTime() {
@@ -1251,7 +1636,7 @@ function updateCountdown() {
 }
 
 // =====================================================
-// 9. RENDER SUBSCRIPTION
+// 10. RENDER SUBSCRIPTION
 // =====================================================
 
 function renderSubscription(subscription) {
@@ -1344,7 +1729,7 @@ function renderSubscription(subscription) {
 }
 
 // =====================================================
-// 10. PAYMENT OVERVIEW
+// 11. PAYMENT OVERVIEW
 // =====================================================
 
 function renderPayments(payments) {
@@ -1365,45 +1750,99 @@ function renderPayments(payments) {
 }
 
 // =====================================================
-// 11. GET HOTSPOT CREDENTIALS
+// 12. GET HOTSPOT STATUS AND DIAGNOSTICS
 // =====================================================
 
 async function getHotspotCredentials() {
-    const response = await fetch(ACCOUNT_AUTH_ENDPOINT, {
-        method: "POST",
-        headers: {
-            "Authorization": "Bearer " + accountToken,
-            "apikey": SUPABASE_KEY,
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            action: "hotspot_status",
-            token: accountToken
-        })
-    });
-
+    let response;
     let result;
 
     try {
-        result = await response.json();
-    } catch {
+        response = await fetch(ACCOUNT_AUTH_ENDPOINT, {
+            method: "POST",
+            headers: {
+                "Authorization": "Bearer " + accountToken,
+                "apikey": SUPABASE_KEY,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                action: "hotspot_status",
+                token: accountToken
+            })
+        });
+
+    } catch (error) {
+        showWifiDiagnostic({
+            operation: "hotspot_status",
+            network_error: true,
+            message: error.message || "Network request failed."
+        });
+
         throw new Error(
-            "Invalid response from the Hotspot server."
+            "Unable to reach the WiFi account service. Check your internet connection and retry."
         );
     }
 
+    try {
+        result = await response.json();
+
+    } catch {
+        showWifiDiagnostic({
+            operation: "hotspot_status",
+            http_status: response.status,
+            response_valid_json: false,
+            message: "The server did not return valid JSON."
+        });
+
+        throw new Error(
+            "The WiFi account service returned an invalid response."
+        );
+    }
+
+    const hotspot = result?.hotspot || {};
+
     /*
-     * Do not automatically sign out just because the hotspot
-     * endpoint returned 401 or 403.
-     *
-     * First independently verify the account session.
+     * Never display actual credentials.
+     * Only report whether they are available.
      */
+
+    const diagnostic = {
+        operation: "hotspot_status",
+        http_status: response.status,
+        response_success: result?.success === true,
+        backend_message: result?.message || null,
+        hotspot_status: hotspot.status || null,
+        hotspot_message: hotspot.message || null,
+
+        subscription: hotspot.subscription
+            ? {
+                starts_at: hotspot.subscription.starts_at || null,
+                expires_at: hotspot.subscription.expires_at || null
+            }
+            : null,
+
+        credentials_available: Boolean(
+            hotspot.hotspot?.username &&
+            hotspot.hotspot?.password
+        ),
+
+        checked_at: new Date().toISOString()
+    };
 
     if (
         response.status === 401 ||
         response.status === 403
     ) {
         const sessionValid = await verifyAccountSession();
+
+        diagnostic.session_verification =
+            sessionValid === true
+                ? "valid"
+                : sessionValid === false
+                    ? "invalid_or_expired"
+                    : "could_not_verify";
+
+        showWifiDiagnostic(diagnostic);
 
         if (sessionValid === false) {
             signOut();
@@ -1415,28 +1854,30 @@ async function getHotspotCredentials() {
 
         if (sessionValid === true) {
             throw new Error(
-                "Your customer session is valid, but the WiFi account service rejected the request. Your login has been preserved. Please try again."
+                "Your customer session is valid, but the WiFi account service rejected the request. Your login has been preserved."
             );
         }
 
         throw new Error(
-            "The server could not verify your customer session. Your login has been preserved. Please try again."
+            "The server could not verify your customer session. Your login has been preserved."
         );
     }
 
-    if (!response.ok || result.success !== true) {
+    showWifiDiagnostic(diagnostic);
+
+    if (!response.ok || result?.success !== true) {
         throw new Error(
-            result.message ||
-            result.error ||
+            result?.message ||
+            result?.error ||
             "Unable to verify your WiFi account."
         );
     }
 
-    return result.hotspot || {};
+    return hotspot;
 }
 
 // =====================================================
-// 12. MIKROTIK HTTP-CHAP AUTHENTICATION
+// 13. MIKROTIK HTTP-CHAP AUTHENTICATION
 // =====================================================
 
 async function authenticateMikroTik() {
@@ -1454,6 +1895,7 @@ async function authenticateMikroTik() {
             "Your dashboard has not loaded successfully yet. Please resolve the dashboard connection issue before connecting to WiFi.",
             "error"
         );
+
         return;
     }
 
@@ -1480,6 +1922,7 @@ async function authenticateMikroTik() {
 
     try {
         routerLogin = new URL(login_url);
+
     } catch {
         hotspotAuthenticationStarted = false;
 
@@ -1511,7 +1954,8 @@ async function authenticateMikroTik() {
         return;
     }
 
-    // Validate the CHAP challenge before requesting credentials.
+    // Validate the router challenge.
+
     try {
         const idBytes = decodeRouterOSBytes(
             chap_id,
@@ -1535,7 +1979,6 @@ async function authenticateMikroTik() {
     } catch (error) {
         hotspotAuthenticationStarted = false;
 
-        // Do not offer retry with the same invalid challenge.
         sessionStorage.removeItem(HOTSPOT_STORAGE_KEY);
 
         showNotice(
@@ -1569,11 +2012,11 @@ async function authenticateMikroTik() {
     try {
         let credentials = null;
         let latestStatus = "";
+        let latestMessage = "";
 
         /*
-         * Give the backend time to finish MikroTik provisioning.
-         * A pending/provisioning status does not mean the customer
-         * should be signed out.
+         * Allow up to 30 seconds for provisioning.
+         * Pending status does not invalidate customer login.
          */
 
         for (let attempt = 0; attempt < 10; attempt++) {
@@ -1582,6 +2025,8 @@ async function authenticateMikroTik() {
             latestStatus = String(
                 hotspotResult.status || ""
             ).toLowerCase();
+
+            latestMessage = hotspotResult.message || "";
 
             if (latestStatus === "active") {
                 credentials = hotspotResult.hotspot || null;
@@ -1602,6 +2047,12 @@ async function authenticateMikroTik() {
             }
 
             if (attempt < 9) {
+                showNotice(
+                    "Your WiFi account is being prepared. Checking again (" +
+                    (attempt + 1) + "/10)...",
+                    "info"
+                );
+
                 await wait(3000);
             }
         }
@@ -1623,6 +2074,7 @@ async function authenticateMikroTik() {
 
             if (latestStatus === "failed") {
                 showNotice(
+                    latestMessage ||
                     "Your WiFi account could not be prepared. Please contact Asante Mampong WiFi support.",
                     "error",
                     true
@@ -1632,6 +2084,7 @@ async function authenticateMikroTik() {
             }
 
             showNotice(
+                latestMessage ||
                 "Your subscription is being checked, but your MikroTik account is not ready yet. Your customer login is still active. Please retry shortly.",
                 "info",
                 true
@@ -1641,16 +2094,12 @@ async function authenticateMikroTik() {
         }
 
         // Calculate RouterOS HTTP-CHAP response.
+
         const responseHash = createChapResponse(
             chap_id,
             chap_challenge,
             credentials.password
         );
-
-        /*
-         * Return to the dashboard after successful router
-         * authentication. The captive portal query is not reused.
-         */
 
         const destination =
             window.location.origin +
@@ -1678,20 +2127,13 @@ async function authenticateMikroTik() {
             form.appendChild(input);
         }
 
-        /*
-         * Mark this challenge as submitted only immediately
-         * before the actual router form submission.
-         */
-
         sessionStorage.setItem(attemptKey, "submitted");
 
-        // Clear captive context before redirecting to MikroTik.
         sessionStorage.removeItem(HOTSPOT_STORAGE_KEY);
 
         document.body.appendChild(form);
 
-        // A browser form POST is required for cross-origin
-        // MikroTik authentication. Do not replace with fetch().
+        // RouterOS requires a browser form POST.
         form.submit();
 
     } catch (error) {
@@ -1717,7 +2159,7 @@ async function authenticateMikroTik() {
 }
 
 // =====================================================
-// 13. LOAD CUSTOMER DASHBOARD
+// 14. LOAD CUSTOMER DASHBOARD
 // =====================================================
 
 async function loadDashboard() {
@@ -1743,17 +2185,12 @@ async function loadDashboard() {
 
         try {
             result = await response.json();
+
         } catch {
             throw new Error(
                 "The server returned an invalid response."
             );
         }
-
-        /*
-         * The payment function may return HTTP 400 for an
-         * invalid session. Verify the session independently
-         * before deciding whether to sign the customer out.
-         */
 
         if (
             response.status === 400 ||
@@ -1776,7 +2213,7 @@ async function loadDashboard() {
             }
 
             throw new Error(
-                "We could not verify your session because the server is temporarily unavailable. Your login has been preserved. Please try again."
+                "We could not verify your session because the server is temporarily unavailable. Your login has been preserved."
             );
         }
 
@@ -1814,7 +2251,6 @@ async function loadDashboard() {
                 : []
         );
 
-        // Keep the saved customer information updated.
         sessionStorage.setItem(
             "loggedInUser",
             JSON.stringify(result.customer)
@@ -1842,12 +2278,7 @@ async function loadDashboard() {
                 : "Unable to connect to the server. Please refresh."
         );
 
-        /*
-         * Display previously saved customer information
-         * if the dashboard service is temporarily unavailable.
-         *
-         * Do not delete the session here.
-         */
+        // Preserve saved customer information.
 
         const savedUser = sessionStorage.getItem("loggedInUser");
 
@@ -1862,7 +2293,7 @@ async function loadDashboard() {
                 });
 
             } catch {
-                // Ignore invalid saved customer information.
+                // Ignore invalid saved information.
             }
         }
 
@@ -1874,7 +2305,7 @@ async function loadDashboard() {
 }
 
 // =====================================================
-// 14. START DASHBOARD
+// 15. START DASHBOARD
 // =====================================================
 
 async function startDashboard() {
@@ -1884,12 +2315,6 @@ async function startDashboard() {
     }
 
     const dashboardLoaded = await loadDashboard();
-
-    /*
-     * Do not attempt MikroTik authentication if the dashboard
-     * request failed. This prevents one failure from triggering
-     * a second unrelated authentication request.
-     */
 
     if (!dashboardLoaded || signingOut) {
         return;
@@ -1901,7 +2326,7 @@ async function startDashboard() {
 }
 
 // =====================================================
-// 15. INITIALIZE
+// 16. INITIALIZE
 // =====================================================
 
 setText("currentYear", new Date().getFullYear());
