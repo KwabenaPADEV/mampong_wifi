@@ -32,28 +32,18 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{
-    min-height:100vh;
-    font-family:'DM Sans',sans-serif;
-    color:var(--text);
-    background:var(--background);
+    min-height:100vh;font-family:'DM Sans',sans-serif;
+    color:var(--text);background:var(--background);
     -webkit-font-smoothing:antialiased
 }
 .page-container{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:45px 18px;
-    position:relative;
-    overflow:hidden
+    min-height:100vh;display:flex;justify-content:center;
+    align-items:center;padding:45px 18px;position:relative;overflow:hidden
 }
 .background-circle{
-    position:fixed;
-    width:450px;
-    height:450px;
+    position:fixed;width:450px;height:450px;
     border:65px solid rgba(16,29,50,.035);
-    border-radius:50%;
-    pointer-events:none
+    border-radius:50%;pointer-events:none
 }
 .circle-one{top:-260px;left:-220px}
 .circle-two{bottom:-300px;right:-230px}
@@ -146,6 +136,7 @@ body{
 }
 .detail-value.reference{font-family:monospace;font-size:11px;letter-spacing:.2px}
 .detail-value.success{color:var(--green-dark)}
+.detail-value.pending{color:#b7791f}
 .dashed-divider{margin:26px 0;border-top:1px dashed #d9dfe6}
 .payment-section{
     display:flex;align-items:center;gap:13px;padding:15px;
@@ -258,8 +249,8 @@ body{
 
             <div class="verification-panel" id="loadingPanel">
                 <div class="loading-icon"><div class="spinner"></div></div>
-                <h2>Verifying Your Payment</h2>
-                <p>Please wait while we securely confirm your transaction with Paystack. Do not close this page.</p>
+                <h2 id="loadingTitle">Verifying Your Payment</h2>
+                <p id="loadingMessage">Please wait while we securely confirm your transaction with Paystack. Do not close this page.</p>
             </div>
 
             <div class="error-panel hidden" id="errorPanel">
@@ -298,37 +289,34 @@ body{
                             <span class="detail-label">Receipt Reference</span>
                             <strong class="detail-value reference" id="receiptReference">—</strong>
                         </div>
-
                         <div class="detail-row">
                             <span class="detail-label">WiFi Package</span>
                             <strong class="detail-value" id="packageName">—</strong>
                         </div>
-
                         <div class="detail-row">
                             <span class="detail-label">Payment Reference</span>
                             <strong class="detail-value reference" id="paymentReference">—</strong>
                         </div>
-
                         <div class="detail-row">
                             <span class="detail-label">Subscription Duration</span>
                             <strong class="detail-value" id="duration">—</strong>
                         </div>
-
                         <div class="detail-row">
                             <span class="detail-label">Subscription Started</span>
                             <strong class="detail-value" id="startDate">—</strong>
                         </div>
-
                         <div class="detail-row">
                             <span class="detail-label">Expiry Date</span>
                             <strong class="detail-value" id="expiryDate">—</strong>
                         </div>
-
                         <div class="detail-row">
                             <span class="detail-label">Subscription Status</span>
                             <strong class="detail-value success" id="subscriptionStatus">—</strong>
                         </div>
-
+                        <div class="detail-row">
+                            <span class="detail-label">MikroTik Status</span>
+                            <strong class="detail-value pending" id="hotspotStatus">Checking...</strong>
+                        </div>
                         <div class="detail-row">
                             <span class="detail-label">Payment Status</span>
                             <strong class="detail-value success" id="paymentStatus">Successful</strong>
@@ -359,14 +347,17 @@ body{
         </section>
 
         <div class="receipt-message hidden" id="receiptMessage">
-            <p><i class="fa-solid fa-wifi"></i> Thank you for connecting with us. Enjoy your Mampong WiFi experience!</p>
+            <p id="receiptMessageText">
+                <i class="fa-solid fa-wifi"></i>
+                Your payment is confirmed. Preparing your WiFi connection...
+            </p>
         </div>
 
         <div class="action-buttons hidden" id="actionButtons">
             <button type="button" class="action-button print-button" onclick="window.print()">
                 <i class="fa-solid fa-print"></i> Print / Save PDF
             </button>
-            <button type="button" class="action-button home-button" onclick="window.location.href='dashboard.html'">
+            <button type="button" class="action-button home-button" onclick="window.location.href='index.html'">
                 <i class="fa-solid fa-house"></i> WiFi Home
             </button>
         </div>
@@ -386,17 +377,28 @@ body{
 "use strict";
 
 // =====================================================
-// 1. SUPABASE CONFIGURATION
+// 1. CONFIGURATION
 // =====================================================
 
 const SUPABASE_FUNCTION_URL =
     "https://rpbzpsxaozsqqfwjmlps.supabase.co/functions/v1/paystack-payment";
 
+const ACCOUNT_AUTH_URL =
+    "https://rpbzpsxaozsqqfwjmlps.supabase.co/functions/v1/account-auth";
+
 const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
 
+const SESSION_KEY = "lerynova_session";
+
+// This key must also be used by dashboard.html.
+const HOTSPOT_CONTEXT_KEY = "mampong_hotspot_context";
+
+const PROVISION_POLL_INTERVAL = 2500;
+const PROVISION_MAX_ATTEMPTS = 30;
+
 // =====================================================
-// 2. GET PAYMENT REFERENCE FROM PAYSTACK CALLBACK
+// 2. PAYMENT REFERENCE
 // =====================================================
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -417,37 +419,21 @@ const receiptMessage = document.getElementById("receiptMessage");
 const actionButtons = document.getElementById("actionButtons");
 const retryButton = document.getElementById("retryButton");
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 
 // =====================================================
-// 4. PACKAGE NAMES
+// 4. HELPERS
 // =====================================================
 
-const PACKAGE_NAMES = {
-    hotspot_12h: "12 Hours Hotspot Access",
-    hotspot_24h: "24 Hours Hotspot Access",
-    custom_data: "Custom Data Purchase"
-};
+const sleep = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
 
-function getPackageName(packageId, suppliedName) {
-    if (suppliedName && String(suppliedName).trim()) {
-        return String(suppliedName).trim();
-    }
-
-    if (packageId && PACKAGE_NAMES[packageId]) {
-        return PACKAGE_NAMES[packageId];
-    }
-
-    if (packageId === "custom_data") {
-        return "Custom Data Purchase";
-    }
-
-    return packageId || "WiFi Subscription";
+function safeText(value, fallback = "Not available") {
+    return value === null || value === undefined || value === ""
+        ? fallback
+        : String(value);
 }
-
-// =====================================================
-// 5. FORMATTING HELPERS
-// =====================================================
 
 function formatDate(value) {
     if (!value) return "Not available";
@@ -464,21 +450,19 @@ function formatDate(value) {
     });
 }
 
-function formatAmount(amount, currency) {
+function formatAmount(amount, currency = "GHS") {
     const numericAmount = Number(amount);
 
     if (!Number.isFinite(numericAmount)) {
         return "Amount unavailable";
     }
 
-    const actualCurrency = currency || "GHS";
-
     try {
         return new Intl.NumberFormat("en-GH", {
             style: "currency",
-            currency: actualCurrency
+            currency
         }).format(numericAmount);
-    } catch (error) {
+    } catch {
         return "GH₵ " + numericAmount.toFixed(2);
     }
 }
@@ -490,41 +474,29 @@ function formatDuration(hours) {
         return "Not available";
     }
 
-    const wholeDays = Math.floor(totalHours / 24);
+    const days = Math.floor(totalHours / 24);
     const remainingHours = totalHours % 24;
 
-    if (wholeDays === 0) {
+    if (days === 0) {
         return totalHours + (totalHours === 1 ? " Hour" : " Hours");
     }
 
     if (remainingHours === 0) {
-        return wholeDays + (wholeDays === 1 ? " Day" : " Days") +
+        return days + (days === 1 ? " Day" : " Days") +
             " (" + totalHours + " Hours)";
     }
 
-    return wholeDays + (wholeDays === 1 ? " Day" : " Days") +
-        " " + remainingHours + (remainingHours === 1 ? " Hour" : " Hours") +
-        " (" + totalHours + " Hours)";
+    return days + (days === 1 ? " Day" : " Days") +
+        " " + remainingHours +
+        (remainingHours === 1 ? " Hour" : " Hours");
 }
 
-function safeText(value, fallback) {
-    if (value === null || value === undefined || value === "") {
-        return fallback || "Not available";
-    }
-
-    return String(value);
-}
-
-// =====================================================
-// 6. PAGE STATES
-// =====================================================
-
-function showLoading() {
+function setLoading(title, message) {
     loadingPanel.classList.remove("hidden");
     errorPanel.classList.add("hidden");
-    receiptContent.style.display = "none";
-    receiptMessage.classList.add("hidden");
-    actionButtons.classList.add("hidden");
+
+    document.getElementById("loadingTitle").textContent = title;
+    document.getElementById("loadingMessage").textContent = message;
 }
 
 function showError(message) {
@@ -535,7 +507,7 @@ function showError(message) {
     actionButtons.classList.add("hidden");
 
     document.getElementById("errorMessage").textContent =
-        message || "We could not verify your payment. Please try again.";
+        message || "We could not verify your payment. Please retry.";
 
     retryButton.disabled = false;
     retryButton.innerHTML =
@@ -543,21 +515,16 @@ function showError(message) {
 }
 
 // =====================================================
-// 7. GENERATE BARCODE
+// 5. BARCODE
 // =====================================================
 
 function generateBarcode(reference) {
-    const barcode = document.getElementById("barcode");
-
     document.getElementById("barcodeNumber").textContent = reference;
 
-    if (typeof JsBarcode === "undefined") {
-        barcode.innerHTML = "";
-        return;
-    }
+    if (typeof JsBarcode === "undefined") return;
 
     try {
-        JsBarcode(barcode, reference, {
+        JsBarcode("#barcode", reference, {
             format: "CODE128",
             lineColor: "#101d32",
             width: 1.7,
@@ -568,76 +535,55 @@ function generateBarcode(reference) {
         });
     } catch (error) {
         console.error("Barcode generation error:", error);
-        barcode.innerHTML = "";
     }
 }
 
 // =====================================================
-// 8. DISPLAY VERIFIED RECEIPT
+// 6. DISPLAY RECEIPT
 // =====================================================
 
-function showSuccess(result) {
+function showReceipt(result) {
     const payment = result.payment || {};
     const subscription = result.subscription || {};
 
-    // The payment must have been verified as successful.
     if (payment.status !== "successful") {
-        throw new Error("The payment has not been confirmed as successful.");
+        throw new Error("Paystack has not confirmed this payment.");
     }
 
-    // Use the payment reference returned by the backend.
-    const reference =
-        payment.reference ||
-        paymentReference ||
-        "Not available";
-
-    // Amount: use the GHS amount supplied by the backend.
-    const amount =
-        payment.amount_ghs !== undefined && payment.amount_ghs !== null
-            ? payment.amount_ghs
-            : payment.amount;
+    const reference = payment.reference || paymentReference;
 
     document.getElementById("amountPaid").textContent =
-        formatAmount(amount, payment.currency || "GHS");
+        formatAmount(
+            payment.amount_ghs ?? payment.amount,
+            payment.currency || "GHS"
+        );
 
-    // Receipt and payment references.
-    document.getElementById("receiptReference").textContent = reference;
-    document.getElementById("paymentReference").textContent = reference;
+    document.getElementById("receiptReference").textContent =
+        reference;
 
-    // Package name: prefer the name returned by the backend.
-    const packageId =
-        subscription.package_id ||
-        payment.package_id ||
-        "";
+    document.getElementById("paymentReference").textContent =
+        reference;
 
-    const packageName =
-        subscription.package_name ||
-        payment.package_name ||
-        getPackageName(packageId);
+    document.getElementById("packageName").textContent =
+        safeText(subscription.package_name || payment.package_name);
 
-    document.getElementById("packageName").textContent = packageName;
-
-    // Subscription duration.
     document.getElementById("duration").textContent =
         formatDuration(subscription.duration_hours);
 
-    // Subscription dates.
     document.getElementById("startDate").textContent =
         formatDate(subscription.starts_at);
 
     document.getElementById("expiryDate").textContent =
         formatDate(subscription.expires_at);
 
-    // Show the actual subscription status returned by the backend.
     document.getElementById("subscriptionStatus").textContent =
         safeText(subscription.status, "Processing");
 
-    document.getElementById("paymentStatus").textContent = "Successful";
+    document.getElementById("paymentStatus").textContent =
+        "Successful";
 
-    // Barcode.
     generateBarcode(reference);
 
-    // Display receipt.
     loadingPanel.classList.add("hidden");
     errorPanel.classList.add("hidden");
 
@@ -647,100 +593,297 @@ function showSuccess(result) {
 }
 
 // =====================================================
-// 9. VERIFY PAYMENT WITH SUPABASE
+// 7. VERIFY PAYMENT
+// =====================================================
+
+async function callPaymentVerification() {
+    const response = await fetch(SUPABASE_FUNCTION_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({
+            action: "verify_callback",
+            reference: paymentReference
+        })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.success !== true) {
+        throw new Error(
+            result.error ||
+            result.message ||
+            "Payment verification could not be completed."
+        );
+    }
+
+    if (!result.payment || result.payment.status !== "successful") {
+        throw new Error("Paystack has not confirmed this payment as successful.");
+    }
+
+    return result;
+}
+
+// =====================================================
+// 8. CHECK MIKROTIK PROVISIONING
+// =====================================================
+
+async function checkHotspotProvisioning() {
+    const accountToken = sessionStorage.getItem(SESSION_KEY);
+
+    if (!accountToken) {
+        return {
+            active: false,
+            unavailable: true,
+            message: "Your account session was not found."
+        };
+    }
+
+    const response = await fetch(ACCOUNT_AUTH_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": "Bearer " + accountToken
+        },
+        body: JSON.stringify({
+            action: "hotspot_status"
+        })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.success !== true) {
+        throw new Error(
+            result.error ||
+            result.message ||
+            "Unable to check MikroTik provisioning status."
+        );
+    }
+
+    const hotspot = result.hotspot || {};
+
+    return {
+        active: hotspot.status === "active",
+        status: hotspot.status || "pending",
+        message: hotspot.error_message || ""
+    };
+}
+
+// =====================================================
+// 9. RESTORE ORIGINAL MIKROTIK CHAP DETAILS
+// =====================================================
+
+function getSavedHotspotContext() {
+    try {
+        const saved = sessionStorage.getItem(HOTSPOT_CONTEXT_KEY);
+
+        if (!saved) return null;
+
+        const context = JSON.parse(saved);
+
+        if (!context || typeof context !== "object") {
+            return null;
+        }
+
+        return context;
+    } catch (error) {
+        console.error("Could not restore Hotspot context:", error);
+        return null;
+    }
+}
+
+function buildDashboardUrl() {
+    const dashboardUrl = new URL("dashboard.html", window.location.href);
+    const context = getSavedHotspotContext();
+
+    dashboardUrl.searchParams.set("payment", "successful");
+
+    if (paymentReference) {
+        dashboardUrl.searchParams.set("reference", paymentReference);
+    }
+
+    if (context) {
+        const allowedParameters = [
+            "hotspot",
+            "login_url",
+            "original_url",
+            "chap_id",
+            "chap_challenge",
+            "mac",
+            "ip"
+        ];
+
+        for (const key of allowedParameters) {
+            if (context[key] !== undefined && context[key] !== null) {
+                dashboardUrl.searchParams.set(key, String(context[key]));
+            }
+        }
+    }
+
+    return dashboardUrl.toString();
+}
+
+// =====================================================
+// 10. REDIRECT AFTER PROVISIONING
+// =====================================================
+
+let redirectStarted = false;
+
+function redirectToDashboard() {
+    if (redirectStarted) return;
+
+    redirectStarted = true;
+
+    document.getElementById("hotspotStatus").textContent =
+        "Active on MikroTik";
+
+    document.getElementById("hotspotStatus").className =
+        "detail-value success";
+
+    document.getElementById("receiptMessageText").innerHTML =
+        '<i class="fa-solid fa-circle-check"></i> Your WiFi account is ready. Connecting your device now...';
+
+    setTimeout(() => {
+        window.location.replace(buildDashboardUrl());
+    }, 1500);
+}
+
+// =====================================================
+// 11. WAIT FOR MIKROTIK PROVISIONING
+// =====================================================
+
+async function waitForProvisioning() {
+    const hotspotStatus = document.getElementById("hotspotStatus");
+
+    hotspotStatus.textContent = "Provisioning...";
+    hotspotStatus.className = "detail-value pending";
+
+    document.getElementById("receiptMessageText").innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Payment confirmed. Waiting for your MikroTik Hotspot account to become active...';
+
+    setLoading(
+        "Preparing Your WiFi Access",
+        "Your payment is confirmed. We are waiting for MikroTik to finish preparing your account."
+    );
+
+    // Keep the verified receipt visible while provisioning continues.
+    receiptContent.style.display = "block";
+    receiptMessage.classList.remove("hidden");
+    actionButtons.classList.remove("hidden");
+
+    loadingPanel.classList.remove("hidden");
+
+    for (let attempt = 1; attempt <= PROVISION_MAX_ATTEMPTS; attempt++) {
+        try {
+            const status = await checkHotspotProvisioning();
+
+            if (status.active) {
+                loadingPanel.classList.add("hidden");
+                redirectToDashboard();
+                return true;
+            }
+
+            if (status.unavailable) {
+                break;
+            }
+
+            hotspotStatus.textContent = "Provisioning...";
+            hotspotStatus.className = "detail-value pending";
+
+        } catch (error) {
+            console.warn("Provisioning check attempt failed:", error);
+        }
+
+        await sleep(PROVISION_POLL_INTERVAL);
+    }
+
+    loadingPanel.classList.add("hidden");
+
+    hotspotStatus.textContent = "Still processing";
+    hotspotStatus.className = "detail-value pending";
+
+    document.getElementById("receiptMessageText").innerHTML =
+        '<i class="fa-solid fa-clock"></i> Your payment is successful, but MikroTik is still preparing your account. Do not pay again. Please retry shortly or contact support if this continues.';
+
+    actionButtons.classList.remove("hidden");
+
+    return false;
+}
+
+// =====================================================
+// 12. MAIN VERIFICATION PROCESS
 // =====================================================
 
 let verificationInProgress = false;
+let verifiedResult = null;
 
 async function verifyPayment() {
-    if (verificationInProgress) return;
+    if (verificationInProgress || redirectStarted) return;
 
     if (!paymentReference) {
         showError(
             "No payment reference was received. Please return to the WiFi portal. If you have already paid, contact support."
         );
-        retryButton.classList.add("hidden");
         return;
     }
 
     verificationInProgress = true;
-    showLoading();
 
     retryButton.disabled = true;
     retryButton.innerHTML =
-        '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+        '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
 
     try {
-        const response = await fetch(SUPABASE_FUNCTION_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "apikey": SUPABASE_PUBLISHABLE_KEY
-            },
-            body: JSON.stringify({
-                action: "verify_callback",
-                reference: paymentReference
-            })
-        });
-
-        let result;
-
-        try {
-            result = await response.json();
-        } catch (error) {
-            throw new Error(
-                "The payment server returned an invalid response. Please retry."
+        if (!verifiedResult) {
+            setLoading(
+                "Verifying Your Payment",
+                "Please wait while we securely confirm your transaction with Paystack."
             );
+
+            verifiedResult = await callPaymentVerification();
+
+            showReceipt(verifiedResult);
         }
 
-        if (!response.ok) {
-            throw new Error(
-                result.error ||
-                result.message ||
-                "The payment server could not complete verification."
-            );
-        }
-
-        if (!result || result.success !== true) {
-            throw new Error(
-                result && (result.error || result.message)
-                    ? (result.error || result.message)
-                    : "We could not verify your payment. Please try again."
-            );
-        }
-
-        if (!result.payment) {
-            throw new Error(
-                "The payment was verified, but the receipt information was not returned. Please retry."
-            );
-        }
-
-        if (result.payment.status !== "successful") {
-            throw new Error(
-                "Paystack has not confirmed this payment as successful."
-            );
-        }
-
-        // A successful payment receipt can still be displayed when
-        // the subscription is being provisioned. The subscription
-        // status is shown separately on the receipt.
-        showSuccess(result);
+        await waitForProvisioning();
 
     } catch (error) {
-        console.error("Payment verification error:", error);
+        console.error("Payment callback error:", error);
 
-        showError(
-            error.message ||
-            "Unable to verify your payment. Please check your connection and retry."
-        );
+        if (verifiedResult) {
+            // Payment is already confirmed. Do not describe it as failed
+            // just because a later provisioning check encountered an error.
+            loadingPanel.classList.add("hidden");
+            receiptContent.style.display = "block";
+            receiptMessage.classList.remove("hidden");
+            actionButtons.classList.remove("hidden");
+
+            document.getElementById("hotspotStatus").textContent =
+                "Awaiting confirmation";
+
+            document.getElementById("receiptMessageText").textContent =
+                "Your payment is successful. We could not confirm MikroTik provisioning yet. Please retry shortly. Do not pay again.";
+        } else {
+            showError(
+                error.message ||
+                "Unable to verify your payment. Please check your connection and retry."
+            );
+        }
 
     } finally {
         verificationInProgress = false;
+
+        retryButton.disabled = false;
+        retryButton.innerHTML =
+            '<i class="fa-solid fa-rotate-right"></i> Retry Verification';
     }
 }
 
 // =====================================================
-// 10. START AUTOMATIC VERIFICATION
+// 13. START
 // =====================================================
 
 verifyPayment();
