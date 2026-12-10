@@ -390,12 +390,20 @@ const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
 
 const SESSION_KEY = "lerynova_session";
-
-// This key must also be used by dashboard.html.
 const HOTSPOT_CONTEXT_KEY = "mampong_hotspot_context";
 
 const PROVISION_POLL_INTERVAL = 2500;
 const PROVISION_MAX_ATTEMPTS = 30;
+
+const HOTSPOT_PARAMETERS = [
+    "hotspot",
+    "login_url",
+    "original_url",
+    "chap_id",
+    "chap_challenge",
+    "mac",
+    "ip"
+];
 
 // =====================================================
 // 2. PAYMENT REFERENCE
@@ -515,7 +523,59 @@ function showError(message) {
 }
 
 // =====================================================
-// 5. BARCODE
+// 5. PRESERVE HOTSPOT CONTEXT
+// =====================================================
+
+function saveHotspotContextFromUrl() {
+    const context = {};
+
+    for (const key of HOTSPOT_PARAMETERS) {
+        const value = urlParams.get(key);
+
+        if (value !== null && value !== "") {
+            context[key] = value;
+        }
+    }
+
+    if (context.hotspot === "1" && context.login_url &&
+        context.chap_id && context.chap_challenge) {
+        try {
+            sessionStorage.setItem(
+                HOTSPOT_CONTEXT_KEY,
+                JSON.stringify(context)
+            );
+        } catch (error) {
+            console.error("Could not save Hotspot context:", error);
+        }
+    }
+}
+
+function getSavedHotspotContext() {
+    try {
+        const saved = sessionStorage.getItem(HOTSPOT_CONTEXT_KEY);
+
+        if (!saved) return null;
+
+        const context = JSON.parse(saved);
+
+        if (!context || typeof context !== "object") {
+            return null;
+        }
+
+        return context;
+    } catch (error) {
+        console.error("Could not restore Hotspot context:", error);
+        return null;
+    }
+}
+
+// Save any context passed directly to the callback URL.
+// Normally dashboard.html should already have saved it before
+// the customer navigates to buy_data.html and Paystack.
+saveHotspotContextFromUrl();
+
+// =====================================================
+// 6. BARCODE
 // =====================================================
 
 function generateBarcode(reference) {
@@ -539,7 +599,7 @@ function generateBarcode(reference) {
 }
 
 // =====================================================
-// 6. DISPLAY RECEIPT
+// 7. DISPLAY RECEIPT
 // =====================================================
 
 function showReceipt(result) {
@@ -593,7 +653,7 @@ function showReceipt(result) {
 }
 
 // =====================================================
-// 7. VERIFY PAYMENT
+// 8. VERIFY PAYMENT
 // =====================================================
 
 async function callPaymentVerification() {
@@ -609,7 +669,13 @@ async function callPaymentVerification() {
         })
     });
 
-    const result = await response.json();
+    let result;
+
+    try {
+        result = await response.json();
+    } catch {
+        throw new Error("The payment verification service returned an invalid response.");
+    }
 
     if (!response.ok || result.success !== true) {
         throw new Error(
@@ -627,7 +693,8 @@ async function callPaymentVerification() {
 }
 
 // =====================================================
-// 8. CHECK MIKROTIK PROVISIONING
+// 9. CHECK MIKROTIK PROVISIONING
+// IMPORTANT: This request now matches dashboard.html.
 // =====================================================
 
 async function checkHotspotProvisioning() {
@@ -645,15 +712,21 @@ async function checkHotspotProvisioning() {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "apikey": SUPABASE_PUBLISHABLE_KEY,
-            "Authorization": "Bearer " + accountToken
+            "apikey": SUPABASE_PUBLISHABLE_KEY
         },
         body: JSON.stringify({
-            action: "hotspot_status"
+            action: "hotspot_status",
+            token: accountToken
         })
     });
 
-    const result = await response.json();
+    let result;
+
+    try {
+        result = await response.json();
+    } catch {
+        throw new Error("The account service returned an invalid response.");
+    }
 
     if (!response.ok || result.success !== true) {
         throw new Error(
@@ -668,35 +741,20 @@ async function checkHotspotProvisioning() {
     return {
         active: hotspot.status === "active",
         status: hotspot.status || "pending",
-        message: hotspot.error_message || ""
+        message: hotspot.message || hotspot.error_message || ""
     };
 }
 
 // =====================================================
-// 9. RESTORE ORIGINAL MIKROTIK CHAP DETAILS
+// 10. BUILD DASHBOARD URL
 // =====================================================
 
-function getSavedHotspotContext() {
-    try {
-        const saved = sessionStorage.getItem(HOTSPOT_CONTEXT_KEY);
-
-        if (!saved) return null;
-
-        const context = JSON.parse(saved);
-
-        if (!context || typeof context !== "object") {
-            return null;
-        }
-
-        return context;
-    } catch (error) {
-        console.error("Could not restore Hotspot context:", error);
-        return null;
-    }
-}
-
 function buildDashboardUrl() {
-    const dashboardUrl = new URL("dashboard.html", window.location.href);
+    const dashboardUrl = new URL(
+        "dashboard.html",
+        window.location.href
+    );
+
     const context = getSavedHotspotContext();
 
     dashboardUrl.searchParams.set("payment", "successful");
@@ -706,19 +764,14 @@ function buildDashboardUrl() {
     }
 
     if (context) {
-        const allowedParameters = [
-            "hotspot",
-            "login_url",
-            "original_url",
-            "chap_id",
-            "chap_challenge",
-            "mac",
-            "ip"
-        ];
-
-        for (const key of allowedParameters) {
-            if (context[key] !== undefined && context[key] !== null) {
-                dashboardUrl.searchParams.set(key, String(context[key]));
+        for (const key of HOTSPOT_PARAMETERS) {
+            if (context[key] !== undefined &&
+                context[key] !== null &&
+                context[key] !== "") {
+                dashboardUrl.searchParams.set(
+                    key,
+                    String(context[key])
+                );
             }
         }
     }
@@ -727,7 +780,7 @@ function buildDashboardUrl() {
 }
 
 // =====================================================
-// 10. REDIRECT AFTER PROVISIONING
+// 11. REDIRECT AFTER PROVISIONING
 // =====================================================
 
 let redirectStarted = false;
@@ -737,14 +790,29 @@ function redirectToDashboard() {
 
     redirectStarted = true;
 
-    document.getElementById("hotspotStatus").textContent =
-        "Active on MikroTik";
+    const context = getSavedHotspotContext();
 
-    document.getElementById("hotspotStatus").className =
-        "detail-value success";
+    const hotspotStatus = document.getElementById("hotspotStatus");
 
-    document.getElementById("receiptMessageText").innerHTML =
-        '<i class="fa-solid fa-circle-check"></i> Your WiFi account is ready. Connecting your device now...';
+    if (context &&
+        context.hotspot === "1" &&
+        context.login_url &&
+        context.chap_id &&
+        context.chap_challenge) {
+
+        hotspotStatus.textContent = "Provisioned";
+        hotspotStatus.className = "detail-value success";
+
+        document.getElementById("receiptMessageText").innerHTML =
+            '<i class="fa-solid fa-circle-check"></i> Your WiFi account is ready. Returning to the portal to connect your device...';
+
+    } else {
+        hotspotStatus.textContent = "Provisioned";
+        hotspotStatus.className = "detail-value success";
+
+        document.getElementById("receiptMessageText").innerHTML =
+            '<i class="fa-solid fa-circle-check"></i> Your WiFi account is ready. Open the WiFi portal to complete device login.';
+    }
 
     setTimeout(() => {
         window.location.replace(buildDashboardUrl());
@@ -752,7 +820,7 @@ function redirectToDashboard() {
 }
 
 // =====================================================
-// 11. WAIT FOR MIKROTIK PROVISIONING
+// 12. WAIT FOR MIKROTIK PROVISIONING
 // =====================================================
 
 async function waitForProvisioning() {
@@ -762,19 +830,16 @@ async function waitForProvisioning() {
     hotspotStatus.className = "detail-value pending";
 
     document.getElementById("receiptMessageText").innerHTML =
-        '<i class="fa-solid fa-spinner fa-spin"></i> Payment confirmed. Waiting for your MikroTik Hotspot account to become active...';
+        '<i class="fa-solid fa-spinner fa-spin"></i> Payment confirmed. Waiting for MikroTik to prepare your account...';
 
     setLoading(
         "Preparing Your WiFi Access",
         "Your payment is confirmed. We are waiting for MikroTik to finish preparing your account."
     );
 
-    // Keep the verified receipt visible while provisioning continues.
     receiptContent.style.display = "block";
     receiptMessage.classList.remove("hidden");
     actionButtons.classList.remove("hidden");
-
-    loadingPanel.classList.remove("hidden");
 
     for (let attempt = 1; attempt <= PROVISION_MAX_ATTEMPTS; attempt++) {
         try {
@@ -787,17 +852,32 @@ async function waitForProvisioning() {
             }
 
             if (status.unavailable) {
+                document.getElementById("receiptMessageText").textContent =
+                    status.message || "Your payment is successful, but your account session is unavailable. Please sign in again.";
                 break;
             }
 
-            hotspotStatus.textContent = "Provisioning...";
+            hotspotStatus.textContent =
+                status.status === "provisioning_required"
+                    ? "Provisioning..."
+                    : "Awaiting activation";
+
             hotspotStatus.className = "detail-value pending";
 
+            if (status.message) {
+                console.info("Hotspot status:", status.message);
+            }
+
         } catch (error) {
-            console.warn("Provisioning check attempt failed:", error);
+            console.warn(
+                "Provisioning check attempt " + attempt + " failed:",
+                error
+            );
         }
 
-        await sleep(PROVISION_POLL_INTERVAL);
+        if (attempt < PROVISION_MAX_ATTEMPTS) {
+            await sleep(PROVISION_POLL_INTERVAL);
+        }
     }
 
     loadingPanel.classList.add("hidden");
@@ -806,7 +886,7 @@ async function waitForProvisioning() {
     hotspotStatus.className = "detail-value pending";
 
     document.getElementById("receiptMessageText").innerHTML =
-        '<i class="fa-solid fa-clock"></i> Your payment is successful, but MikroTik is still preparing your account. Do not pay again. Please retry shortly or contact support if this continues.';
+        '<i class="fa-solid fa-clock"></i> Your payment is successful, but MikroTik is still preparing your account. Do not pay again. Press Retry Verification shortly.';
 
     actionButtons.classList.remove("hidden");
 
@@ -814,7 +894,7 @@ async function waitForProvisioning() {
 }
 
 // =====================================================
-// 12. MAIN VERIFICATION PROCESS
+// 13. MAIN VERIFICATION PROCESS
 // =====================================================
 
 let verificationInProgress = false;
@@ -837,6 +917,8 @@ async function verifyPayment() {
         '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
 
     try {
+        // Verify payment only once per page session.
+        // Provisioning retries must never initiate another payment.
         if (!verifiedResult) {
             setLoading(
                 "Verifying Your Payment",
@@ -854,8 +936,8 @@ async function verifyPayment() {
         console.error("Payment callback error:", error);
 
         if (verifiedResult) {
-            // Payment is already confirmed. Do not describe it as failed
-            // just because a later provisioning check encountered an error.
+            // Payment has already been confirmed.
+            // A provisioning error must never be presented as payment failure.
             loadingPanel.classList.add("hidden");
             receiptContent.style.display = "block";
             receiptMessage.classList.remove("hidden");
@@ -864,8 +946,12 @@ async function verifyPayment() {
             document.getElementById("hotspotStatus").textContent =
                 "Awaiting confirmation";
 
+            document.getElementById("hotspotStatus").className =
+                "detail-value pending";
+
             document.getElementById("receiptMessageText").textContent =
                 "Your payment is successful. We could not confirm MikroTik provisioning yet. Please retry shortly. Do not pay again.";
+
         } else {
             showError(
                 error.message ||
@@ -883,7 +969,7 @@ async function verifyPayment() {
 }
 
 // =====================================================
-// 13. START
+// 14. START
 // =====================================================
 
 verifyPayment();
