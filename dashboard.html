@@ -1763,22 +1763,27 @@ async function connectHotspot() {
   hotspotConnectionStarted = true;
 
   if (parameters.error) {
-    sessionStorage.removeItem(DEVICE_LOGIN_ATTEMPT_KEY);
+  sessionStorage.removeItem(DEVICE_LOGIN_ATTEMPT_KEY);
 
-    setDeviceStatus(
-      "Login rejected",
-      "MikroTik returned a login error. Reconnect to WiFi to obtain a fresh login challenge, then retry.",
-      "error"
-    );
+  const routerError = parameters.error;
 
-    showNotice(
-      "MikroTik did not accept the previous login attempt. Reconnect to Asante Mampong WiFi to obtain a fresh login challenge, then try again.",
-      "error"
-    );
+  console.error("MikroTik login rejection:", routerError);
 
-    hotspotConnectionStarted = false;
-    return;
-  }
+  setDeviceStatus(
+    "Login rejected",
+    "RouterOS error: " + routerError,
+    "error"
+  );
+
+  showNotice(
+    "MikroTik rejected your login: " + routerError +
+    ". Please reconnect to Asante Mampong WiFi for a fresh login challenge.",
+    "error"
+  );
+
+  hotspotConnectionStarted = false;
+  return;
+}
 
   if (
     !parameters.loginUrl ||
