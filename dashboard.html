@@ -510,19 +510,22 @@ button{cursor:pointer}
 <footer class="footer">
   © <span id="currentYear"></span> <strong>Asante Mampong WiFi</strong>. All rights reserved.
 </footer>
-
+  
 <script>
 "use strict";
 
-// ============================================================
-// 1. SUPABASE CONFIGURATION
-// ============================================================
+/* ============================================================
+   1. SUPABASE CONFIGURATION
+============================================================ */
 
 const SUPABASE_URL = "https://rpbzpsxaozsqqfwjmlps.supabase.co";
 const SUPABASE_KEY = "sb_publishable_rmdyaLpt_gTVUffLXFbkyw_5VB341ZR";
 
-const DASHBOARD_ENDPOINT = SUPABASE_URL + "/functions/v1/paystack-payment";
-const ACCOUNT_AUTH_ENDPOINT = SUPABASE_URL + "/functions/v1/account-auth";
+const DASHBOARD_ENDPOINT =
+  SUPABASE_URL + "/functions/v1/paystack-payment";
+
+const ACCOUNT_AUTH_ENDPOINT =
+  SUPABASE_URL + "/functions/v1/account-auth";
 
 const SESSION_KEY = "lerynova_session";
 const HOTSPOT_CONTEXT_KEY = "mampong_hotspot_context";
@@ -531,13 +534,15 @@ const CHAP_ATTEMPT_PREFIX = "mampong_wifi_chap_attempt_";
 
 const PROVISIONING_MAX_ATTEMPTS = 30;
 const PROVISIONING_RETRY_DELAY = 2500;
+const REQUEST_TIMEOUT = 20000;
 
 const accountToken = sessionStorage.getItem(SESSION_KEY);
 
 let countdownInterval = null;
 let subscriptionExpiry = null;
 let subscriptionStart = null;
-let lastServerTime = null;
+let serverClockOffset = 0;
+
 let customerPayments = [];
 let dashboardLoadedSuccessfully = false;
 let hotspotConnectionStarted = false;
@@ -546,9 +551,9 @@ let mikrotikLoginConfirmedThisPage = false;
 let redirectingToLogin = false;
 
 
-// ============================================================
-// 2. GENERAL HELPERS
-// ============================================================
+/* ============================================================
+   2. GENERAL HELPERS
+============================================================ */
 
 const element = id => document.getElementById(id);
 
@@ -567,43 +572,57 @@ function showNotice(message, type = "error") {
 
 function hideNotice() {
   const node = element("notice");
+
   if (node) {
     node.className = "notice";
     node.textContent = "";
   }
 }
 
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function getServerNow() {
+  return Date.now() + serverClockOffset;
+}
+
 function formatMoney(amount) {
   const number = Number(amount);
-  return Number.isFinite(number) ? "GH₵" + number.toFixed(2) : "GH₵0.00";
+
+  return Number.isFinite(number)
+    ? "GH₵" + number.toFixed(2)
+    : "GH₵0.00";
 }
 
 function formatDate(value) {
   if (!value) return "--";
+
   const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) return "--";
 
   return date.toLocaleString("en-GH", {
-    day:"2-digit",
-    month:"short",
-    year:"numeric",
-    hour:"2-digit",
-    minute:"2-digit"
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
   });
 }
 
 function formatShortDate(value) {
   if (!value) return "--";
+
   const date = new Date(value);
 
-  return Number.isNaN(date.getTime())
-    ? "--"
-    : date.toLocaleDateString("en-GH", {
-        day:"2-digit",
-        month:"short",
-        year:"numeric"
-      });
+  if (Number.isNaN(date.getTime())) return "--";
+
+  return date.toLocaleDateString("en-GH", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
 }
 
 function getInitials(name) {
@@ -612,87 +631,126 @@ function getInitials(name) {
     .split(/\s+/)
     .filter(Boolean);
 
-  return parts.length > 1
-    ? (parts[0][0] + parts[parts.length-1][0]).toUpperCase()
-    : parts[0].slice(0,2).toUpperCase();
+  if (parts.length > 1) {
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  return parts[0].slice(0, 2).toUpperCase();
 }
 
 function formatDuration(hours) {
-  const n = Number(hours);
-  if (!Number.isFinite(n) || n <= 0) return "--";
+  const number = Number(hours);
 
-  if (n < 24) return n + (n === 1 ? " Hour" : " Hours");
+  if (!Number.isFinite(number) || number <= 0) return "--";
 
-  const days = Math.floor(n/24);
-  const rest = n%24;
+  if (number < 24) {
+    return number + (number === 1 ? " Hour" : " Hours");
+  }
 
-  return rest === 0 ? days + (days === 1 ? " Day" : " Days") : days + "d " + rest + "h";
+  const days = Math.floor(number / 24);
+  const remainingHours = number % 24;
+
+  return remainingHours === 0
+    ? days + (days === 1 ? " Day" : " Days")
+    : days + "d " + remainingHours + "h";
 }
 
 function formatRemaining(seconds) {
-  const total = Math.max(0,Math.floor(Number(seconds)||0));
-  const days = Math.floor(total/86400);
-  const hours = Math.floor((total%86400)/3600);
-  const minutes = Math.floor((total%3600)/60);
+  const total = Math.max(0, Math.floor(Number(seconds) || 0));
 
-  return days > 0 ? days+"d "+hours+"h" : hours > 0 ? hours+"h "+minutes+"m" : minutes+"m";
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+
+  if (days > 0) return days + "d " + hours + "h";
+  if (hours > 0) return hours + "h " + minutes + "m";
+
+  return minutes + "m";
 }
 
-function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
+/*
+  Fetch helper with a timeout.
 
+  This does not change the API request format.
+*/
 
-// ============================================================
-// 3. PRESERVE MIKROTIK HOTSPOT CONTEXT
-// ============================================================
+async function fetchWithTimeout(url, options = {}) {
+  const controller = new AbortController();
 
-// Only preserve the known MikroTik login parameters.
-// This context must survive dashboard -> buy_data -> Paystack
-// -> payment-callback -> dashboard.
-function getHotspotParametersFromUrl() {
-  const p = new URLSearchParams(window.location.search);
-
-  if (p.get("hotspot") !== "1") return null;
-
-  return {
-    hotspot:"1",
-    login_url:p.get("login_url") || "",
-    original_url:p.get("original_url") || "",
-    chap_id:p.get("chap_id") || "",
-    chap_challenge:p.get("chap_challenge") || "",
-    mac:p.get("mac") || "",
-    ip:p.get("ip") || "",
-    error:p.get("error") || ""
-  };
-}
-
-function saveHotspotContext() {
-  const parameters = getHotspotParametersFromUrl();
-
-  if (!parameters) return false;
-
-  // Do not overwrite a previously saved valid context with
-  // an incomplete URL.
-  if (
-    !parameters.login_url ||
-    !parameters.chap_id ||
-    !parameters.chap_challenge
-  ) {
-    console.warn("Hotspot context is incomplete; existing context was preserved.");
-    return false;
-  }
+  const timeout = setTimeout(
+    () => controller.abort(),
+    REQUEST_TIMEOUT
+  );
 
   try {
-    sessionStorage.setItem(
-      HOTSPOT_CONTEXT_KEY,
-      JSON.stringify(parameters)
-    );
-    return true;
+    return await fetch(url, {
+      ...options,
+      signal: controller.signal
+    });
   } catch (error) {
-    console.error("Could not save hotspot context:", error);
-    return false;
+    if (error.name === "AbortError") {
+      throw new Error(
+        "The server took too long to respond. Please try again."
+      );
+    }
+
+    throw new Error(
+      "Unable to reach the server. Check your internet connection and try again."
+    );
+  } finally {
+    clearTimeout(timeout);
   }
+}
+
+async function readJsonResponse(response, fallbackMessage) {
+  try {
+    return await response.json();
+  } catch {
+    throw new Error(fallbackMessage);
+  }
+}
+
+
+/* ============================================================
+   3. HOTSPOT CONTEXT MANAGEMENT
+
+   Important:
+   Current URL context is accepted only when all required
+   MikroTik parameters are present.
+
+   An incomplete URL must never overwrite valid saved context.
+============================================================ */
+
+function isCompleteHotspotContext(context) {
+  return Boolean(
+    context &&
+    context.hotspot === "1" &&
+    typeof context.login_url === "string" &&
+    context.login_url.trim() &&
+    typeof context.chap_id === "string" &&
+    context.chap_id.length > 0 &&
+    typeof context.chap_challenge === "string" &&
+    context.chap_challenge.length > 0
+  );
+}
+
+function getHotspotParametersFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get("hotspot") !== "1") {
+    return null;
+  }
+
+  return {
+    hotspot: "1",
+    login_url: params.get("login_url") || "",
+    original_url: params.get("original_url") || "",
+    chap_id: params.get("chap_id") || "",
+    chap_challenge: params.get("chap_challenge") || "",
+    mac: params.get("mac") || "",
+    ip: params.get("ip") || "",
+    error: params.get("error") || ""
+  };
 }
 
 function getSavedHotspotContext() {
@@ -701,32 +759,73 @@ function getSavedHotspotContext() {
       sessionStorage.getItem(HOTSPOT_CONTEXT_KEY) || "null"
     );
 
-    if (
-      saved &&
-      saved.hotspot === "1" &&
-      saved.login_url &&
-      saved.chap_id &&
-      saved.chap_challenge
-    ) {
-      return saved;
-    }
+    return isCompleteHotspotContext(saved) ? saved : null;
+
   } catch (error) {
-    console.error("Saved hotspot context could not be read:", error);
+    console.error("Could not read saved hotspot context:", error);
+    return null;
+  }
+}
+
+/*
+  Save only complete current hotspot information.
+
+  If the current URL is incomplete, preserve the previously
+  saved valid context.
+*/
+
+function saveHotspotContext() {
+  const current = getHotspotParametersFromUrl();
+
+  if (!isCompleteHotspotContext(current)) {
+    console.warn(
+      "Incomplete hotspot URL. Existing saved context will be preserved."
+    );
+
+    return false;
   }
 
-  return null;
+  try {
+    sessionStorage.setItem(
+      HOTSPOT_CONTEXT_KEY,
+      JSON.stringify(current)
+    );
+
+    return true;
+
+  } catch (error) {
+    console.error("Could not save hotspot context:", error);
+    return false;
+  }
+}
+
+/*
+  This is the main context resolver.
+
+  Priority:
+  1. Complete current URL context.
+  2. Previously saved valid context.
+  3. No hotspot context.
+*/
+
+function getResolvedHotspotContext() {
+  const current = getHotspotParametersFromUrl();
+
+  if (isCompleteHotspotContext(current)) {
+    return current;
+  }
+
+  return getSavedHotspotContext();
 }
 
 function getSafeHotspotQuery() {
-  const parameters =
-    getHotspotParametersFromUrl() ||
-    getSavedHotspotContext();
+  const context = getResolvedHotspotContext();
 
-  if (!parameters) return "";
+  if (!context) return "";
 
   const safeParams = new URLSearchParams();
 
-  [
+  const allowedKeys = [
     "hotspot",
     "login_url",
     "original_url",
@@ -735,9 +834,16 @@ function getSafeHotspotQuery() {
     "mac",
     "ip",
     "error"
-  ].forEach(key => {
-    const value = parameters[key];
-    if (value !== null && value !== undefined && value !== "") {
+  ];
+
+  allowedKeys.forEach(key => {
+    const value = context[key];
+
+    if (
+      value !== undefined &&
+      value !== null &&
+      value !== ""
+    ) {
       safeParams.set(key, value);
     }
   });
@@ -745,20 +851,33 @@ function getSafeHotspotQuery() {
   return safeParams.toString();
 }
 
-// Save the context again immediately before navigating to
-// the purchase page. Navigation must remain in the same tab.
+/*
+  Preserve hotspot context when customers navigate to
+  buy_data.html.
+*/
+
 document.querySelectorAll(".buy-data-link").forEach(link => {
   link.addEventListener("click", () => {
     saveHotspotContext();
   });
 });
 
+
+/* ============================================================
+   4. SESSION MANAGEMENT
+============================================================ */
+
 function redirectToAccountLogin(preserveHotspot = true) {
   if (redirectingToLogin) return;
+
   redirectingToLogin = true;
 
-  const queryString = preserveHotspot ? getSafeHotspotQuery() : "";
-  const destination = "index.html" + (queryString ? "?" + queryString : "");
+  const query = preserveHotspot
+    ? getSafeHotspotQuery()
+    : "";
+
+  const destination =
+    "index.html" + (query ? "?" + query : "");
 
   window.location.replace(destination);
 }
@@ -767,6 +886,11 @@ function handleExpiredSession() {
   sessionStorage.removeItem(SESSION_KEY);
   sessionStorage.removeItem("loggedInUser");
   sessionStorage.removeItem(DEVICE_LOGIN_ATTEMPT_KEY);
+
+  /*
+    Do not delete saved hotspot context here.
+    The customer may need it after signing in again.
+  */
 
   redirectToAccountLogin(true);
 }
@@ -783,11 +907,17 @@ function signOut() {
 element("logoutButton")?.addEventListener("click", signOut);
 
 
-// ============================================================
-// 4. CONNECTION STATUS DISPLAY
-// ============================================================
+/* ============================================================
+   5. CONNECTION STATUS DISPLAY
+============================================================ */
 
-function setConnectionRow(stateId, detailId, state, detail, type="pending") {
+function setConnectionRow(
+  stateId,
+  detailId,
+  state,
+  detail,
+  type = "pending"
+) {
   const stateNode = element(stateId);
   const detailNode = element(detailId);
 
@@ -796,7 +926,9 @@ function setConnectionRow(stateId, detailId, state, detail, type="pending") {
     stateNode.className = "connection-state " + type;
   }
 
-  if (detailNode) detailNode.textContent = detail;
+  if (detailNode) {
+    detailNode.textContent = detail;
+  }
 }
 
 function setSupabaseStatus(ok, detail) {
@@ -809,11 +941,17 @@ function setSupabaseStatus(ok, detail) {
   );
 }
 
-function setDeviceStatus(state, detail, type="pending") {
-  setConnectionRow("deviceState", "deviceDetail", state, detail, type);
+function setDeviceStatus(state, detail, type = "pending") {
+  setConnectionRow(
+    "deviceState",
+    "deviceDetail",
+    state,
+    detail,
+    type
+  );
 }
 
-function updateHotspotMonitor(hotspot, apiReachable=true) {
+function updateHotspotMonitor(hotspot, apiReachable = true) {
   setSupabaseStatus(
     apiReachable,
     apiReachable
@@ -837,10 +975,13 @@ function updateHotspotMonitor(hotspot, apiReachable=true) {
       "Provisioning status could not be retrieved.",
       "error"
     );
+
     return;
   }
 
-  const status = String(hotspot?.status || "unknown").toLowerCase();
+  const status = String(
+    hotspot?.status || "unknown"
+  ).toLowerCase();
 
   if (status === "active") {
     setConnectionRow(
@@ -872,7 +1013,7 @@ function updateHotspotMonitor(hotspot, apiReachable=true) {
       "mikrotikState",
       "mikrotikDetail",
       "Preparing account",
-      hotspot.message || "MikroTik account provisioning is still pending.",
+      hotspot.message || "MikroTik provisioning is still pending.",
       "pending"
     );
 
@@ -889,7 +1030,7 @@ function updateHotspotMonitor(hotspot, apiReachable=true) {
       "mikrotikState",
       "mikrotikDetail",
       "Not provisioned",
-      "An active subscription is required before provisioning.",
+      "An active subscription is required.",
       "pending"
     );
 
@@ -947,32 +1088,35 @@ function updateHotspotMonitor(hotspot, apiReachable=true) {
 }
 
 
-// ============================================================
-// 5. LOAD CUSTOMER DASHBOARD
-// ============================================================
+/* ============================================================
+   6. LOAD CUSTOMER DASHBOARD
+============================================================ */
 
 async function loadDashboard() {
   const container = element("dashboardContainer");
+
   container?.classList.add("loading");
 
   try {
-    const response = await fetch(DASHBOARD_ENDPOINT, {
-      method:"POST",
-      headers:{
-        "Authorization":"Bearer " + accountToken,
-        "apikey":SUPABASE_KEY,
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify({ action:"dashboard" })
-    });
+    const response = await fetchWithTimeout(
+      DASHBOARD_ENDPOINT,
+      {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + accountToken,
+          "apikey": SUPABASE_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          action: "dashboard"
+        })
+      }
+    );
 
-    let result;
-
-    try {
-      result = await response.json();
-    } catch {
-      throw new Error("The server returned an invalid response. Please try again.");
-    }
+    const result = await readJsonResponse(
+      response,
+      "The server returned an invalid dashboard response."
+    );
 
     if (response.status === 401 || response.status === 403) {
       handleExpiredSession();
@@ -988,7 +1132,9 @@ async function loadDashboard() {
     }
 
     if (!result.customer) {
-      throw new Error("Your customer account information could not be found.");
+      throw new Error(
+        "Your customer account information could not be found."
+      );
     }
 
     hideNotice();
@@ -997,26 +1143,43 @@ async function loadDashboard() {
       ? result.recent_payments
       : [];
 
-    lastServerTime = result.server_time
-      ? new Date(result.server_time).getTime()
-      : Date.now();
+    /*
+      Keep the dashboard countdown aligned with server time
+      when the backend supplies server_time.
+    */
 
-    if (!Number.isFinite(lastServerTime)) lastServerTime = Date.now();
+    if (result.server_time) {
+      const serverTime = new Date(result.server_time).getTime();
+
+      if (Number.isFinite(serverTime)) {
+        serverClockOffset = serverTime - Date.now();
+      }
+    } else {
+      serverClockOffset = 0;
+    }
 
     renderCustomer(result.customer);
     renderSubscription(result.subscription || null);
     renderPayments(customerPayments);
 
     dashboardLoadedSuccessfully = true;
+
     return true;
 
   } catch (error) {
     console.error("Dashboard loading error:", error);
 
     showNotice(
-      error.message || "Unable to connect to the server. Please refresh the page.",
+      error.message ||
+      "Unable to load your dashboard. Please try again.",
       "error"
     );
+
+    /*
+      Use previously saved customer details only as a
+      temporary display fallback. This does not replace
+      server verification.
+    */
 
     try {
       const saved = JSON.parse(
@@ -1025,14 +1188,17 @@ async function loadDashboard() {
 
       if (saved) {
         renderCustomer({
-          full_name:saved.full_name || saved.name || "Customer",
-          phone:saved.phone || "",
-          email:saved.email || ""
+          full_name: saved.full_name || saved.name || "Customer",
+          phone: saved.phone || "",
+          email: saved.email || ""
         });
       }
-    } catch {}
+    } catch {
+      // Ignore invalid cached customer information.
+    }
 
     dashboardLoadedSuccessfully = false;
+
     return false;
 
   } finally {
@@ -1041,9 +1207,9 @@ async function loadDashboard() {
 }
 
 
-// ============================================================
-// 6. CUSTOMER INFORMATION
-// ============================================================
+/* ============================================================
+   7. CUSTOMER INFORMATION
+============================================================ */
 
 function renderCustomer(customer) {
   const name = customer.full_name || "Customer";
@@ -1056,20 +1222,23 @@ function renderCustomer(customer) {
 }
 
 
-// ============================================================
-// 7. SUBSCRIPTION INFORMATION
-// ============================================================
+/* ============================================================
+   8. SUBSCRIPTION INFORMATION
+============================================================ */
 
 function renderSubscription(subscription) {
-  const active = element("activeSubscriptionSection");
-  const empty = element("emptySubscriptionSection");
+  const activeSection = element("activeSubscriptionSection");
+  const emptySection = element("emptySubscriptionSection");
 
   if (countdownInterval) {
     clearInterval(countdownInterval);
     countdownInterval = null;
   }
 
-  const now = lastServerTime || Date.now();
+  subscriptionStart = null;
+  subscriptionExpiry = null;
+
+  const now = getServerNow();
 
   const expires = subscription?.expires_at
     ? new Date(subscription.expires_at).getTime()
@@ -1080,15 +1249,15 @@ function renderSubscription(subscription) {
     : NaN;
 
   const valid =
-    subscription &&
+    Boolean(subscription) &&
     Number.isFinite(expires) &&
     Number.isFinite(starts) &&
     expires > now &&
     String(subscription.status || "").toLowerCase() === "active";
 
   if (!valid) {
-    if (active) active.style.display = "none";
-    if (empty) empty.style.display = "block";
+    if (activeSection) activeSection.style.display = "none";
+    if (emptySection) emptySection.style.display = "block";
 
     setText("overviewDuration", "--");
     setText("overviewRemaining", "Expired");
@@ -1096,26 +1265,36 @@ function renderSubscription(subscription) {
     setText(
       "overviewLastPurchase",
       customerPayments.length
-        ? formatShortDate(customerPayments[0].paid_at || customerPayments[0].verified_at)
+        ? formatShortDate(
+            customerPayments[0].paid_at ||
+            customerPayments[0].verified_at
+          )
         : "--"
     );
+
     return;
   }
 
-  if (active) active.style.display = "block";
-  if (empty) empty.style.display = "none";
+  if (activeSection) activeSection.style.display = "block";
+  if (emptySection) emptySection.style.display = "none";
 
   subscriptionStart = starts;
   subscriptionExpiry = expires;
 
   setText(
     "packageName",
-    subscription.package_name || subscription.package_id || "Internet Package"
+    subscription.package_name ||
+    subscription.package_id ||
+    "Internet Package"
   );
 
-  setText("subscriptionAmount", formatMoney(subscription.amount_ghs));
+  setText(
+    "subscriptionAmount",
+    formatMoney(subscription.amount_ghs)
+  );
 
   const status = element("subscriptionStatus");
+
   if (status) {
     status.innerHTML = '<span class="status-dot"></span> Active';
     status.style.background = "";
@@ -1124,17 +1303,26 @@ function renderSubscription(subscription) {
 
   setText("activationDate", formatDate(subscription.starts_at));
   setText("expiryDate", formatDate(subscription.expires_at));
-  setText("overviewDuration", formatDuration(subscription.duration_hours));
+
+  setText(
+    "overviewDuration",
+    formatDuration(subscription.duration_hours)
+  );
 
   updateCountdown();
+
   countdownInterval = setInterval(updateCountdown, 1000);
 }
 
 function updateCountdown() {
   if (!subscriptionExpiry || !subscriptionStart) return;
 
-  const now = Date.now();
-  const remaining = Math.max(0, Math.floor((subscriptionExpiry - now) / 1000));
+  const now = getServerNow();
+
+  const remaining = Math.max(
+    0,
+    Math.floor((subscriptionExpiry - now) / 1000)
+  );
 
   const days = Math.floor(remaining / 86400);
   const hours = Math.floor((remaining % 86400) / 3600);
@@ -1146,18 +1334,37 @@ function updateCountdown() {
   setText("minutes", String(minutes).padStart(2, "0"));
   setText("seconds", String(seconds).padStart(2, "0"));
 
-  const total = Math.max(1, subscriptionExpiry - subscriptionStart);
-  const elapsed = Math.max(0, Math.min(total, now - subscriptionStart));
-  const percentage = Math.min(100, Math.max(0, elapsed / total * 100));
+  const total = Math.max(
+    1,
+    subscriptionExpiry - subscriptionStart
+  );
+
+  const elapsed = Math.max(
+    0,
+    Math.min(total, now - subscriptionStart)
+  );
+
+  const percentage = Math.min(
+    100,
+    Math.max(0, elapsed / total * 100)
+  );
 
   const fill = element("progressFill");
-  if (fill) fill.style.width = percentage.toFixed(2) + "%";
 
-  setText("progressPercentage", Math.round(percentage) + "%");
+  if (fill) {
+    fill.style.width = percentage.toFixed(2) + "%";
+  }
+
+  setText(
+    "progressPercentage",
+    Math.round(percentage) + "%"
+  );
 
   setText(
     "overviewRemaining",
-    remaining > 0 ? formatRemaining(remaining) : "Expired"
+    remaining > 0
+      ? formatRemaining(remaining)
+      : "Expired"
   );
 
   if (remaining <= 0) {
@@ -1174,14 +1381,11 @@ function updateCountdown() {
       countdownInterval = null;
     }
 
-    setTimeout(() => {
-      if (element("activeSubscriptionSection")) {
-        element("activeSubscriptionSection").style.display = "none";
-      }
-      if (element("emptySubscriptionSection")) {
-        element("emptySubscriptionSection").style.display = "block";
-      }
-    }, 1000);
+    const activeSection = element("activeSubscriptionSection");
+    const emptySection = element("emptySubscriptionSection");
+
+    if (activeSection) activeSection.style.display = "none";
+    if (emptySection) emptySection.style.display = "block";
   }
 }
 
@@ -1190,48 +1394,65 @@ function renderPayments(payments) {
 
   setText(
     "overviewLastPurchase",
-    latest ? formatShortDate(latest.paid_at || latest.verified_at) : "--"
+    latest
+      ? formatShortDate(latest.paid_at || latest.verified_at)
+      : "--"
   );
 }
 
 
-// ============================================================
-// 8. MIKROTIK CHAP BYTE CONVERSION
-// ============================================================
+/* ============================================================
+   9. MIKROTIK CHAP BYTE CONVERSION
+============================================================ */
 
 function mikrotikStringToBytes(value) {
   const bytes = [];
 
-  for (let i = 0; i < value.length;) {
+  const input = String(value || "");
+
+  for (let i = 0; i < input.length;) {
+    /*
+      MikroTik may represent binary characters using
+      three-digit octal escapes, for example \000.
+    */
+
     if (
-      value[i] === "\\" &&
-      /^[0-7]{3}$/.test(value.substring(i + 1, i + 4))
+      input[i] === "\\" &&
+      /^[0-7]{3}$/.test(input.substring(i + 1, i + 4))
     ) {
-      bytes.push(parseInt(value.substring(i + 1, i + 4), 8));
+      bytes.push(
+        parseInt(input.substring(i + 1, i + 4), 8)
+      );
+
       i += 4;
-    } else {
-      const cp = value.codePointAt(i);
-      const char = String.fromCodePoint(cp);
-
-      for (const byte of new TextEncoder().encode(char)) {
-        bytes.push(byte);
-      }
-
-      i += char.length;
+      continue;
     }
+
+    const codePoint = input.codePointAt(i);
+    const character = String.fromCodePoint(codePoint);
+
+    const encoded = new TextEncoder().encode(character);
+
+    for (const byte of encoded) {
+      bytes.push(byte);
+    }
+
+    i += character.length;
   }
 
   return new Uint8Array(bytes);
 }
 
 
-// ============================================================
-// 9. MD5 IMPLEMENTATION FOR MIKROTIK CHAP
-// ============================================================
+/* ============================================================
+   10. MD5 IMPLEMENTATION FOR MIKROTIK CHAP
+============================================================ */
 
 function md5Bytes(input) {
   const length = input.length;
+
   const paddedLength = Math.ceil((length + 9) / 64) * 64;
+
   const data = new Uint8Array(paddedLength);
 
   data.set(input);
@@ -1240,7 +1461,12 @@ function md5Bytes(input) {
   const bitLength = length * 8;
   const view = new DataView(data.buffer);
 
-  view.setUint32(paddedLength - 8, bitLength >>> 0, true);
+  view.setUint32(
+    paddedLength - 8,
+    bitLength >>> 0,
+    true
+  );
+
   view.setUint32(
     paddedLength - 4,
     Math.floor(bitLength / 4294967296),
@@ -1255,8 +1481,9 @@ function md5Bytes(input) {
   ];
 
   const constants = Array.from(
-    {length:64},
-    (_,i) => Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0
+    { length: 64 },
+    (_, i) =>
+      Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0
   );
 
   let a0 = 0x67452301;
@@ -1264,13 +1491,17 @@ function md5Bytes(input) {
   let c0 = 0x98badcfe;
   let d0 = 0x10325476;
 
-  const rol = (v,n) => ((v << n) | (v >>> (32 - n))) >>> 0;
+  const rotateLeft = (value, amount) =>
+    ((value << amount) | (value >>> (32 - amount))) >>> 0;
 
   for (let offset = 0; offset < paddedLength; offset += 64) {
     const words = new Uint32Array(16);
 
     for (let j = 0; j < 16; j++) {
-      words[j] = view.getUint32(offset + j * 4, true);
+      words[j] = view.getUint32(
+        offset + j * 4,
+        true
+      );
     }
 
     let a = a0;
@@ -1297,11 +1528,18 @@ function md5Bytes(input) {
       }
 
       const oldD = d;
+
       d = c;
       c = b;
 
-      const sum = (a + f + constants[i] + words[g]) >>> 0;
-      b = (b + rol(sum, shifts[i])) >>> 0;
+      const sum = (
+        a + f + constants[i] + words[g]
+      ) >>> 0;
+
+      b = (
+        b + rotateLeft(sum, shifts[i])
+      ) >>> 0;
+
       a = oldD;
     }
 
@@ -1311,110 +1549,126 @@ function md5Bytes(input) {
     d0 = (d0 + d) >>> 0;
   }
 
-  const out = new Uint8Array(16);
-  const outView = new DataView(out.buffer);
+  const output = new Uint8Array(16);
+  const outputView = new DataView(output.buffer);
 
-  outView.setUint32(0, a0, true);
-  outView.setUint32(4, b0, true);
-  outView.setUint32(8, c0, true);
-  outView.setUint32(12, d0, true);
+  outputView.setUint32(0, a0, true);
+  outputView.setUint32(4, b0, true);
+  outputView.setUint32(8, c0, true);
+  outputView.setUint32(12, d0, true);
 
-  return out;
+  return output;
 }
 
 function bytesToHex(bytes) {
   return Array.from(bytes)
-    .map(b => b.toString(16).padStart(2, "0"))
+    .map(byte => byte.toString(16).padStart(2, "0"))
     .join("");
 }
 
 function calculateMikrotikChap(chapId, password, challenge) {
-  const id = mikrotikStringToBytes(chapId);
-  const chall = mikrotikStringToBytes(challenge);
-  const pass = new TextEncoder().encode(password);
+  const idBytes = mikrotikStringToBytes(chapId);
+  const challengeBytes = mikrotikStringToBytes(challenge);
+  const passwordBytes = new TextEncoder().encode(password);
 
-  if (id.length !== 1) {
+  if (idBytes.length !== 1) {
     throw new Error("Invalid MikroTik CHAP ID.");
   }
 
-  if (chall.length !== 16) {
+  if (challengeBytes.length !== 16) {
     throw new Error("Invalid MikroTik CHAP challenge.");
   }
 
-  const combined = new Uint8Array(id.length + pass.length + chall.length);
+  const combined = new Uint8Array(
+    idBytes.length +
+    passwordBytes.length +
+    challengeBytes.length
+  );
 
-  combined.set(id, 0);
-  combined.set(pass, id.length);
-  combined.set(chall, id.length + pass.length);
+  combined.set(idBytes, 0);
+  combined.set(passwordBytes, idBytes.length);
+
+  combined.set(
+    challengeBytes,
+    idBytes.length + passwordBytes.length
+  );
 
   return bytesToHex(md5Bytes(combined));
 }
 
+/*
+  Verify the MD5 implementation against a known standard
+  test vector before attempting a MikroTik login.
+*/
 
-// ============================================================
-// 10. READ MIKROTIK LOGIN PARAMETERS
-// ============================================================
+function verifyMD5Implementation() {
+  const test = bytesToHex(
+    md5Bytes(new Uint8Array([]))
+  );
+
+  return test === "d41d8cd98f00b204e9800998ecf8427e";
+}
+
+
+/* ============================================================
+   11. READ HOTSPOT PARAMETERS
+============================================================ */
 
 function getHotspotParameters() {
-  const current = getHotspotParametersFromUrl();
+  /*
+    Always use the central resolver.
 
-  if (current) return {
-    loginUrl:current.login_url,
-    originalUrl:current.original_url,
-    chapId:current.chap_id,
-    chapChallenge:current.chap_challenge,
-    mac:current.mac,
-    ip:current.ip,
-    error:current.error
-  };
+    This prevents an incomplete current URL from replacing
+    valid saved login information.
+  */
 
-  // A callback may return to the dashboard after restoring
-  // the context from sessionStorage. Use it if the URL has
-  // no explicit hotspot query string.
-  const saved = getSavedHotspotContext();
+  const context = getResolvedHotspotContext();
 
-  if (!saved) return null;
+  if (!context) return null;
 
   return {
-    loginUrl:saved.login_url,
-    originalUrl:saved.original_url || "",
-    chapId:saved.chap_id,
-    chapChallenge:saved.chap_challenge,
-    mac:saved.mac || "",
-    ip:saved.ip || "",
-    error:saved.error || ""
+    loginUrl: context.login_url,
+    originalUrl: context.original_url || "",
+    chapId: context.chap_id,
+    chapChallenge: context.chap_challenge,
+    mac: context.mac || "",
+    ip: context.ip || "",
+    error: context.error || ""
   };
 }
 
 
-// ============================================================
-// 11. CHECK CUSTOMER HOTSPOT STATUS
-// ============================================================
+/* ============================================================
+   12. CHECK CUSTOMER HOTSPOT STATUS
+============================================================ */
 
 async function getHotspotStatus() {
-  const response = await fetch(ACCOUNT_AUTH_ENDPOINT, {
-    method:"POST",
-    headers:{
-      "apikey":SUPABASE_KEY,
-      "Content-Type":"application/json"
-    },
-    body:JSON.stringify({
-      action:"hotspot_status",
-      token:accountToken
-    })
-  });
+  const response = await fetchWithTimeout(
+    ACCOUNT_AUTH_ENDPOINT,
+    {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        action: "hotspot_status",
+        token: accountToken
+      })
+    }
+  );
 
-  let result;
-
-  try {
-    result = await response.json();
-  } catch {
-    throw new Error("Unable to read your WiFi account status.");
-  }
+  const result = await readJsonResponse(
+    response,
+    "Unable to read your WiFi account status."
+  );
 
   if (response.status === 401 || response.status === 403) {
     handleExpiredSession();
-    throw new Error("Your account session has expired. Please sign in again.");
+
+    throw new Error(
+      "Your account session has expired. Please sign in again."
+    );
   }
 
   if (!response.ok || result.success !== true) {
@@ -1426,29 +1680,34 @@ async function getHotspotStatus() {
   }
 
   if (!result.hotspot) {
-    throw new Error("The server did not return your WiFi account status.");
+    throw new Error(
+      "The server did not return your WiFi account status."
+    );
   }
 
   return result.hotspot;
 }
 
 
-// ============================================================
-// 12. WAIT FOR MIKROTIK PROVISIONING
-// ============================================================
+/* ============================================================
+   13. WAIT FOR MIKROTIK PROVISIONING
+============================================================ */
 
-// A successful payment does not mean the MikroTik user has
-// already been created or updated. Poll the account service
-// until it reports active, or until the bounded wait expires.
 async function waitForProvisioning() {
   let latestHotspot = null;
 
-  for (let attempt = 1; attempt <= PROVISIONING_MAX_ATTEMPTS; attempt++) {
+  for (
+    let attempt = 1;
+    attempt <= PROVISIONING_MAX_ATTEMPTS;
+    attempt++
+  ) {
     latestHotspot = await getHotspotStatus();
 
     updateHotspotMonitor(latestHotspot, true);
 
-    const status = String(latestHotspot.status || "").toLowerCase();
+    const status = String(
+      latestHotspot.status || ""
+    ).toLowerCase();
 
     if (status === "active") {
       return latestHotspot;
@@ -1469,7 +1728,10 @@ async function waitForProvisioning() {
       );
     }
 
-    if (status !== "provisioning_required" && status !== "pending") {
+    if (
+      status !== "provisioning_required" &&
+      status !== "pending"
+    ) {
       throw new Error(
         latestHotspot.message ||
         "Your WiFi account is not ready. Please try again."
@@ -1480,7 +1742,11 @@ async function waitForProvisioning() {
       "mikrotikState",
       "mikrotikDetail",
       "Preparing account",
-      "Waiting for MikroTik provisioning (" + attempt + " of " + PROVISIONING_MAX_ATTEMPTS + ").",
+      "Waiting for MikroTik provisioning (" +
+        attempt +
+        " of " +
+        PROVISIONING_MAX_ATTEMPTS +
+        ").",
       "pending"
     );
 
@@ -1500,36 +1766,43 @@ async function waitForProvisioning() {
 }
 
 
-// ============================================================
-// 13. MIKROTIK LOGIN ATTEMPT IDENTIFIER
-// ============================================================
+/* ============================================================
+   14. LOGIN ATTEMPT IDENTIFIER
+============================================================ */
 
 function makeAttemptId() {
-  if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+  if (window.crypto?.randomUUID) {
+    return window.crypto.randomUUID();
+  }
 
-  return Date.now().toString(36) +
+  return (
+    Date.now().toString(36) +
     "-" +
     Math.random().toString(36).slice(2) +
     "-" +
-    Math.random().toString(36).slice(2);
+    Math.random().toString(36).slice(2)
+  );
 }
 
 
-// ============================================================
-// 14. CONFIRM SUCCESSFUL MIKROTIK LOGIN
-// ============================================================
+/* ============================================================
+   15. CONFIRM SUCCESSFUL MIKROTIK LOGIN
+============================================================ */
 
 function detectSuccessfulMikrotikLogin() {
   const url = new URL(window.location.href);
+
   const marker = url.searchParams.get("mikrotik_login");
   const attempt = url.searchParams.get("attempt");
 
-  const pending = sessionStorage.getItem(DEVICE_LOGIN_ATTEMPT_KEY);
+  const pending = sessionStorage.getItem(
+    DEVICE_LOGIN_ATTEMPT_KEY
+  );
 
   const confirmed =
     marker === "success" &&
-    !!attempt &&
-    !!pending &&
+    Boolean(attempt) &&
+    Boolean(pending) &&
     attempt === pending;
 
   if (!confirmed) return false;
@@ -1538,8 +1811,11 @@ function detectSuccessfulMikrotikLogin() {
 
   sessionStorage.removeItem(DEVICE_LOGIN_ATTEMPT_KEY);
 
-  // The CHAP challenge has now been used successfully.
-  // Clear the saved challenge so it cannot be submitted again.
+  /*
+    The CHAP challenge has been accepted.
+    Remove it so it cannot be reused.
+  */
+
   sessionStorage.removeItem(HOTSPOT_CONTEXT_KEY);
 
   setDeviceStatus(
@@ -1556,15 +1832,19 @@ function detectSuccessfulMikrotikLogin() {
   url.searchParams.delete("mikrotik_login");
   url.searchParams.delete("attempt");
 
-  history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+  history.replaceState(
+    {},
+    document.title,
+    url.pathname + url.search + url.hash
+  );
 
   return true;
 }
 
 
-// ============================================================
-// 15. REFRESH CONNECTION STATUS
-// ============================================================
+/* ============================================================
+   16. REFRESH CONNECTION STATUS
+============================================================ */
 
 async function refreshConnectionStatus(options = {}) {
   if (connectionCheckInProgress) return null;
@@ -1572,14 +1852,19 @@ async function refreshConnectionStatus(options = {}) {
   connectionCheckInProgress = true;
 
   const button = element("retryConnectionButton");
-  const shouldShow = options.showNotice !== false;
+  const shouldShowNotice = options.showNotice !== false;
 
   if (button) {
     button.disabled = true;
-    button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking...';
+
+    button.innerHTML =
+      '<i class="fa-solid fa-spinner fa-spin"></i> Checking...';
   }
 
-  setSupabaseStatus(false, "Contacting the Supabase account service...");
+  setSupabaseStatus(
+    false,
+    "Contacting the Supabase account service..."
+  );
 
   try {
     const hotspot = await getHotspotStatus();
@@ -1600,8 +1885,11 @@ async function refreshConnectionStatus(options = {}) {
       );
     }
 
-    if (shouldShow) {
-      showNotice("Your WiFi account status has been refreshed.", "success");
+    if (shouldShowNotice) {
+      showNotice(
+        "Your WiFi account status has been refreshed.",
+        "success"
+      );
     }
 
     return hotspot;
@@ -1619,9 +1907,10 @@ async function refreshConnectionStatus(options = {}) {
       );
     }
 
-    if (shouldShow) {
+    if (shouldShowNotice && !redirectingToLogin) {
       showNotice(
-        error.message || "Unable to refresh your WiFi connection status.",
+        error.message ||
+        "Unable to refresh your WiFi connection status.",
         "error"
       );
     }
@@ -1633,17 +1922,25 @@ async function refreshConnectionStatus(options = {}) {
 
     if (button) {
       button.disabled = false;
-      button.innerHTML = '<i class="fa-solid fa-rotate"></i> Retry Connection';
+
+      button.innerHTML =
+        '<i class="fa-solid fa-rotate"></i> Retry Connection';
     }
   }
 }
 
 
-// ============================================================
-// 16. SUBMIT LOGIN TO MIKROTIK
-// ============================================================
+/* ============================================================
+   17. SUBMIT LOGIN TO MIKROTIK
+============================================================ */
 
 function submitMikrotikLogin(parameters, credentials) {
+  if (!verifyMD5Implementation()) {
+    throw new Error(
+      "The WiFi login security check failed. Please contact support."
+    );
+  }
+
   if (!parameters.loginUrl) {
     throw new Error("MikroTik login address is missing.");
   }
@@ -1656,19 +1953,33 @@ function submitMikrotikLogin(parameters, credentials) {
     throw new Error("The supplied WiFi login address is invalid.");
   }
 
+  const allowedHosts = [
+    "login.mampongwifi.com",
+    "192.168.88.1"
+  ];
+
   if (
     !["http:", "https:"].includes(loginURL.protocol) ||
-    !["login.mampongwifi.com", "192.168.88.1"].includes(loginURL.hostname.toLowerCase())
+    !allowedHosts.includes(loginURL.hostname.toLowerCase())
   ) {
-    throw new Error("The supplied WiFi login address is not recognised.");
+    throw new Error(
+      "The supplied WiFi login address is not recognised."
+    );
   }
 
   if (!parameters.chapId || !parameters.chapChallenge) {
-    throw new Error("MikroTik did not provide the required CHAP information.");
+    throw new Error(
+      "MikroTik did not provide the required CHAP information."
+    );
   }
 
-  if (!credentials?.username || !credentials?.password) {
-    throw new Error("Your WiFi login credentials are unavailable.");
+  if (
+    !credentials?.username ||
+    !credentials?.password
+  ) {
+    throw new Error(
+      "Your WiFi login credentials are unavailable."
+    );
   }
 
   const chapResponse = calculateMikrotikChap(
@@ -1678,35 +1989,58 @@ function submitMikrotikLogin(parameters, credentials) {
   );
 
   if (!/^[a-f0-9]{32}$/i.test(chapResponse)) {
-    throw new Error("The generated CHAP response is invalid.");
+    throw new Error(
+      "The generated CHAP response is invalid."
+    );
   }
 
-  const challengeKey = CHAP_ATTEMPT_PREFIX + chapResponse;
+  /*
+    Prevent submitting the same CHAP challenge repeatedly.
+  */
 
-  if (sessionStorage.getItem(challengeKey) === "submitted") {
+  const challengeKey =
+    CHAP_ATTEMPT_PREFIX + chapResponse;
+
+  if (
+    sessionStorage.getItem(challengeKey) === "submitted"
+  ) {
     throw new Error(
-      "This WiFi login challenge has already been submitted. Reconnect to Asante Mampong WiFi to obtain a fresh challenge, then retry."
+      "This WiFi login challenge has already been submitted. Reconnect to Asante Mampong WiFi to obtain a fresh challenge before trying again."
     );
   }
 
   const attemptId = makeAttemptId();
 
-  // The router must redirect back to this same dashboard
-  // with the one-time marker after accepting the CHAP login.
+  /*
+    MikroTik should redirect the browser to this dashboard
+    after accepting the login.
+  */
+
   const destinationURL = new URL(
     window.location.origin + window.location.pathname
   );
 
-  destinationURL.searchParams.set("mikrotik_login", "success");
-  destinationURL.searchParams.set("attempt", attemptId);
+  destinationURL.searchParams.set(
+    "mikrotik_login",
+    "success"
+  );
+
+  destinationURL.searchParams.set(
+    "attempt",
+    attemptId
+  );
 
   console.info("MikroTik CHAP diagnostics:", {
-    chapIdBytes:mikrotikStringToBytes(parameters.chapId).length,
-    challengeBytes:mikrotikStringToBytes(parameters.chapChallenge).length,
-    responseLength:chapResponse.length,
-    responseIsValidHex:/^[a-f0-9]{32}$/i.test(chapResponse),
-    loginHost:loginURL.hostname
+    chapIdBytes: mikrotikStringToBytes(parameters.chapId).length,
+    challengeBytes: mikrotikStringToBytes(parameters.chapChallenge).length,
+    responseLength: chapResponse.length,
+    loginHost: loginURL.hostname
   });
+
+  /*
+    Do not log the customer password or generated
+    authentication response.
+  */
 
   const form = document.createElement("form");
 
@@ -1715,13 +2049,15 @@ function submitMikrotikLogin(parameters, credentials) {
   form.target = "_self";
   form.style.display = "none";
 
-  const addField = (name, value) => {
+  function addField(name, value) {
     const input = document.createElement("input");
+
     input.type = "hidden";
     input.name = name;
     input.value = value;
+
     form.appendChild(input);
-  };
+  }
 
   addField("username", credentials.username);
   addField("password", chapResponse);
@@ -1730,9 +2066,16 @@ function submitMikrotikLogin(parameters, credentials) {
 
   document.body.appendChild(form);
 
-  // Mark this exact challenge as used immediately before submit.
+  /*
+    Save the attempt immediately before submission.
+  */
+
   sessionStorage.setItem(challengeKey, "submitted");
-  sessionStorage.setItem(DEVICE_LOGIN_ATTEMPT_KEY, attemptId);
+
+  sessionStorage.setItem(
+    DEVICE_LOGIN_ATTEMPT_KEY,
+    attemptId
+  );
 
   setDeviceStatus(
     "Login submitted",
@@ -1749,9 +2092,9 @@ function submitMikrotikLogin(parameters, credentials) {
 }
 
 
-// ============================================================
-// 17. AUTOMATIC HOTSPOT CONNECTION
-// ============================================================
+/* ============================================================
+   18. AUTOMATIC HOTSPOT CONNECTION
+============================================================ */
 
 async function connectHotspot() {
   if (hotspotConnectionStarted) return;
@@ -1762,28 +2105,36 @@ async function connectHotspot() {
 
   hotspotConnectionStarted = true;
 
+  /*
+    If MikroTik returned an error, do not submit the same
+    rejected challenge again.
+  */
+
   if (parameters.error) {
-  sessionStorage.removeItem(DEVICE_LOGIN_ATTEMPT_KEY);
+    sessionStorage.removeItem(DEVICE_LOGIN_ATTEMPT_KEY);
 
-  const routerError = parameters.error;
+    console.error(
+      "MikroTik login rejection:",
+      parameters.error
+    );
 
-  console.error("MikroTik login rejection:", routerError);
+    setDeviceStatus(
+      "Login rejected",
+      "RouterOS error: " + parameters.error,
+      "error"
+    );
 
-  setDeviceStatus(
-    "Login rejected",
-    "RouterOS error: " + routerError,
-    "error"
-  );
+    showNotice(
+      "MikroTik rejected your login: " +
+      parameters.error +
+      ". Reconnect to Asante Mampong WiFi to obtain a fresh login challenge.",
+      "error"
+    );
 
-  showNotice(
-    "MikroTik rejected your login: " + routerError +
-    ". Please reconnect to Asante Mampong WiFi for a fresh login challenge.",
-    "error"
-  );
+    hotspotConnectionStarted = false;
 
-  hotspotConnectionStarted = false;
-  return;
-}
+    return;
+  }
 
   if (
     !parameters.loginUrl ||
@@ -1802,6 +2153,7 @@ async function connectHotspot() {
       "The MikroTik login information is incomplete. Reconnect to Asante Mampong WiFi to obtain a fresh login page.",
       "error"
     );
+
     return;
   }
 
@@ -1811,29 +2163,44 @@ async function connectHotspot() {
   );
 
   try {
-    // Poll until the account-auth endpoint confirms that the
-    // MikroTik user is provisioned and the account is active.
+    /*
+      Wait until account-auth confirms the account is active.
+    */
+
     const hotspot = await waitForProvisioning();
 
-    if (hotspot.status !== "active") {
+    if (
+      String(hotspot.status || "").toLowerCase() !== "active"
+    ) {
       throw new Error(
-        hotspot.message || "Your WiFi account is not active yet."
+        hotspot.message ||
+        "Your WiFi account is not active yet."
       );
     }
 
-    // Preserve the existing account-auth response structure:
-    // result.hotspot.status
-    // result.hotspot.hotspot.username
-    // result.hotspot.hotspot.password
+    /*
+      Preserve the existing account-auth response structure:
+
+      result.hotspot.status
+      result.hotspot.hotspot.username
+      result.hotspot.hotspot.password
+    */
+
     const credentials = hotspot.hotspot;
 
-    if (!credentials?.username || !credentials?.password) {
+    if (
+      !credentials?.username ||
+      !credentials?.password
+    ) {
       throw new Error(
         "Your MikroTik login credentials were not returned by the server."
       );
     }
 
-    submitMikrotikLogin(parameters, credentials);
+    submitMikrotikLogin(
+      parameters,
+      credentials
+    );
 
   } catch (error) {
     console.error("WiFi connection error:", error);
@@ -1842,7 +2209,8 @@ async function connectHotspot() {
 
     if (!redirectingToLogin) {
       showNotice(
-        error.message || "We could not connect your device. Please try again.",
+        error.message ||
+        "We could not connect your device. Please try again.",
         "error"
       );
     }
@@ -1850,52 +2218,84 @@ async function connectHotspot() {
 }
 
 
-// ============================================================
-// 18. RETRY CONNECTION BUTTON
-// ============================================================
+/* ============================================================
+   19. RETRY CONNECTION BUTTON
+============================================================ */
 
-element("retryConnectionButton")?.addEventListener("click", async () => {
-  if (hotspotConnectionStarted || connectionCheckInProgress) return;
+element("retryConnectionButton")?.addEventListener(
+  "click",
+  async () => {
+    if (
+      hotspotConnectionStarted ||
+      connectionCheckInProgress
+    ) {
+      return;
+    }
 
-  const parameters = getHotspotParameters();
+    const parameters = getHotspotParameters();
 
-  if (parameters) {
-    await connectHotspot();
-    return;
-  }
+    /*
+      If valid hotspot login details exist, retry the
+      automatic connection process.
+    */
 
-  const hotspot = await refreshConnectionStatus({showNotice:false});
+    if (parameters) {
+      await connectHotspot();
+      return;
+    }
 
-  if (!hotspot) return;
+    /*
+      Otherwise, refresh account and provisioning status.
+    */
 
-  if (hotspot.status === "provisioning_required" || hotspot.status === "pending") {
+    const hotspot = await refreshConnectionStatus({
+      showNotice: false
+    });
+
+    if (!hotspot) return;
+
+    const status = String(
+      hotspot.status || ""
+    ).toLowerCase();
+
+    if (
+      status === "provisioning_required" ||
+      status === "pending"
+    ) {
+      showNotice(
+        "Your subscription is being prepared. Please retry in a moment.",
+        "info"
+      );
+
+      return;
+    }
+
+    if (status !== "active") {
+      showNotice(
+        hotspot.message ||
+        "Your WiFi account is not ready yet. Please try again shortly.",
+        "error"
+      );
+
+      return;
+    }
+
     showNotice(
-      "Your subscription is being prepared. Please retry in a moment.",
+      "Your account and MikroTik provisioning are ready. Reconnect to Asante Mampong WiFi to obtain a fresh login challenge before retrying device authentication.",
       "info"
     );
-    return;
   }
-
-  if (hotspot.status !== "active") {
-    showNotice(
-      hotspot.message || "Your WiFi account is not ready yet. Please try again shortly.",
-      "error"
-    );
-    return;
-  }
-
-  showNotice(
-    "Your account and MikroTik provisioning are ready. To retry device login, reconnect to Asante Mampong WiFi so MikroTik can issue a fresh login challenge.",
-    "info"
-  );
-});
+);
 
 
-// ============================================================
-// 19. DASHBOARD STARTUP
-// ============================================================
+/* ============================================================
+   20. DASHBOARD STARTUP
+============================================================ */
 
-setText("currentYear", new Date().getFullYear());
+setText(
+  "currentYear",
+  new Date().getFullYear()
+);
 
 async function startDashboard() {
   if (!accountToken) {
@@ -1903,8 +2303,11 @@ async function startDashboard() {
     return;
   }
 
-  // Save the original captive-portal parameters before any
-  // dashboard requests or navigation to the purchase page.
+  /*
+    Save the original hotspot details before making
+    any requests or navigating elsewhere.
+  */
+
   saveHotspotContext();
 
   const loaded = await loadDashboard();
@@ -1912,30 +2315,49 @@ async function startDashboard() {
   if (redirectingToLogin) return;
 
   if (!loaded || !dashboardLoadedSuccessfully) {
-    setSupabaseStatus(false, "The dashboard could not load the account data.");
+    setSupabaseStatus(
+      false,
+      "The dashboard could not load the account data."
+    );
+
     return;
   }
+
+  /*
+    First determine whether MikroTik has redirected this
+    browser following a successful login.
+  */
 
   const loginConfirmed = detectSuccessfulMikrotikLogin();
 
   if (loginConfirmed) {
-    await refreshConnectionStatus({showNotice:false});
+    await refreshConnectionStatus({
+      showNotice: false
+    });
+
     return;
   }
+
+  /*
+    If hotspot details are available, attempt automatic login.
+    Otherwise, display account and provisioning status only.
+  */
 
   const parameters = getHotspotParameters();
 
   if (parameters) {
     await connectHotspot();
   } else {
-    await refreshConnectionStatus({showNotice:false});
+    await refreshConnectionStatus({
+      showNotice: false
+    });
   }
 }
 
 
-// ============================================================
-// 20. INITIAL AUTHENTICATION GUARD
-// ============================================================
+/* ============================================================
+   21. INITIAL AUTHENTICATION GUARD
+============================================================ */
 
 if (accountToken) {
   startDashboard();
@@ -1943,11 +2365,15 @@ if (accountToken) {
   sessionStorage.removeItem("loggedInUser");
   sessionStorage.removeItem(DEVICE_LOGIN_ATTEMPT_KEY);
 
-  // Do not remove saved hotspot context here. The customer may
-  // need it after signing in again.
+  /*
+    Preserve saved hotspot context because the customer
+    may need it after signing in.
+  */
+
   redirectToAccountLogin(true);
 }
 
 </script>
+
 </body>
 </html>
